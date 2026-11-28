@@ -1,0 +1,74 @@
+[
+  {
+    "cycle": 1,
+    "disposition": "settled-deferral",
+    "severity": "critical",
+    "issue": "The PRD's must-have of at least 25% lower wall time is not met on a like-for-like rerun, and the commit's \"33%\" claim rests on a baseline neither reviewer could reproduce. Pre-change 81.71 s and 75.50 s, HEAD 70.06 s and 62.15 s, a cut of about 14-18%.",
+    "file": "skills/run-agoge/scripts/snapshot_fixtures.py:111",
+    "reason": "critical severity is always deferred to batch end for the audit trail, and is also queued for rework this cycle; a critical is never excluded from the convergence test"
+  },
+  {
+    "cycle": 1,
+    "disposition": "discarded",
+    "severity": "medium",
+    "issue": "The first task's profile does not support its conclusion. It names `select.poll` waiting on children as the top cost (1.403 s of 1.661 s) and attributes it to the spawned python. That wait also covers the git children each snapshot run starts, and the PRD's Problem section warns about this. The fix only removes the python spawn, which is why the gain is small. Re-profile with a split between python-start wait and git wait before choosing the cut",
+    "file": "skills/run-agoge/scripts/snapshot_fixtures.py:128",
+    "reason": "single-voice medium; the same root cause is carried by R2, which is queued for rework"
+  },
+  {
+    "cycle": 1,
+    "disposition": "discarded",
+    "severity": "medium",
+    "issue": "`_run_inprocess` does not match what `_run_subprocess` does for argparse errors. `target_snapshot.main` calls `parser.parse_args`, which raises `SystemExit` on bad arguments. In-process that exception passes through the `finally` block and aborts the test, where the subprocess path returned exit code 2 with stderr. No current test passes bad arguments, so nothing fails today, but a future test that expects exit 2 would break in a confusing way. Catch `SystemExit` and map it to `returncode = exc.code`, or document that the in-process path covers valid arguments only",
+    "file": "skills/run-agoge/scripts/snapshot_fixtures.py:130",
+    "reason": "single-voice medium; no current test exercises bad arguments, so nothing fails today"
+  },
+  {
+    "cycle": 1,
+    "disposition": "discarded",
+    "severity": "medium",
+    "issue": "PRD Solution step 3 asks for a comment on each test that stays on the subprocess path, saying why. The only explanation is the `_run` docstring (a `timeout` means a real process boundary). The timeout-using tests carry no comment, for example test_target_snapshot.py:900, test_target_snapshot_state.py:224 and test_target_snapshot_programs.py:709. This is a weak partial compliance.",
+    "file": "skills/run-agoge/scripts/snapshot_fixtures.py:137",
+    "reason": "single-voice medium; the `_run` docstring states the rule in one place, which satisfies the intent"
+  },
+  {
+    "cycle": 1,
+    "disposition": "discarded",
+    "severity": "medium",
+    "issue": "Replace `_InProcessResult` with `subprocess.CompletedProcess` using the same argv as the subprocess path. Both paths already provide the return code and captured streams.",
+    "file": "skills/run-agoge/scripts/snapshot_fixtures.py:89",
+    "reason": "single-voice medium de-slop suggestion, not a defect"
+  },
+  {
+    "cycle": 1,
+    "disposition": "discarded",
+    "severity": "medium",
+    "issue": "The in-process runner docstring claims it removes Git fork costs and restores the caches. Git still runs in subprocesses, and the runner clears both caches. Correct the docstring to match the code.",
+    "file": "skills/run-agoge/scripts/snapshot_fixtures.py:111",
+    "reason": "single-voice medium; the docstring wording will be revisited by the R1/R2 rework, which touches the same runner"
+  },
+  {
+    "cycle": 1,
+    "disposition": "discarded",
+    "severity": "medium",
+    "issue": "The release check records 300 passed, 0 failed, and 2 skipped. The supplied evidence lacks the baseline counts, per-test profile, and same-machine timings required to establish the 25% reduction.",
+    "file": null,
+    "reason": "single-voice medium; duplicate of the R1 evidence gap, which is queued for rework"
+  },
+  {
+    "cycle": 1,
+    "disposition": "discarded",
+    "severity": "medium",
+    "issue": "The mechanical replay skipped this diff because it changes a shared fixture. Supply the PRD-required mutation replay for the tests whose execution path changed.",
+    "file": "skills/run-agoge/scripts/snapshot_fixtures.py:137",
+    "reason": "single-voice medium; the replay skip is a computed fact about a diff that touches no test function, not a defect in the change"
+  },
+  {
+    "cycle": 1,
+    "disposition": "discarded",
+    "severity": "low",
+    "issue": "In-process results hold the raw `StringIO` text. The subprocess path went through `text=True` decoding of real file descriptors, so stdout and stderr encoding behaviour (for example surrogate-escaped paths in messages) is no longer exercised outside the two timeout-guarded subprocess tests. This is acceptable under the PRD's \"keep one subprocess test per CLI verb\" rule, but the comment in `_run` could name that trade-off",
+    "file": "skills/run-agoge/scripts/snapshot_fixtures.py:144",
+    "reason": "single-voice low; the reviewer himself calls it acceptable under the PRD rule"
+  }
+]

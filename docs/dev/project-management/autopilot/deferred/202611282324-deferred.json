@@ -1,0 +1,21 @@
+{
+  "batch_id": "202611282324",
+  "items": [
+    {
+      "type": "review-finding",
+      "issue": "R1: the PRD must-have of at least 25% lower wall time is not met on a like-for-like rerun (measured 14-18%); the commit 33% claim rests on an unreproducible 110.58 s baseline",
+      "severity": "critical",
+      "consensus": "2/4",
+      "cycle": 1,
+      "reason": "critical severity, always deferred to batch end; also queued for rework this cycle",
+      "prd": "00041-snapshot-tests-still-take-55-seconds-v1.md"
+    },
+    {
+      "type": "stall",
+      "site": "design_rework",
+      "detail": "rework design cycle 1 ended with 4 open blockers after 3 dispatches: docs/dev/project-management/designs/00041-snapshot-tests-still-take-55-seconds-v1-rework-1-design.md; open: (1) index-observation-point failure behaviour asserted, not tested; (2) per-call-site git census unbuildable as specified - _run_git's immediate caller is _git for both sites and cache hits never reach it; (3) step C's one-extra-edit limit blocks a jointly-sufficient cut, and Risks & edge cases still contradicts the new noise policy; (4) alternative D can turn a compare test into a self-comparison. No fix task created; R1 (critical) remains unresolved.",
+      "op_id": "75456a62d069",
+      "prd": "00041-snapshot-tests-still-take-55-seconds-v1.md"
+    }
+  ]
+}

@@ -909,3 +909,9 @@
 {"kind":"handoff","site":"done","edge":"leave","at":1795587041,"phase":"done","prd":"00040-gitdir-directory-symlink-unseen-v1.md"}
 {"kind":"handoff","site":"build","edge":"resume","at":1795904667,"phase":"build","prd":"00041-snapshot-tests-still-take-55-seconds-v1.md"}
 {"kind":"handoff","site":"build","edge":"leave","at":1795905833,"phase":"review","prd":"00041-snapshot-tests-still-take-55-seconds-v1.md"}
+{"kind":"handoff","site":"review","edge":"resume","at":1795905862,"phase":"review","prd":"00041-snapshot-tests-still-take-55-seconds-v1.md"}
+{"id":"90b9f386","kind":"bob","task":"review-00041c1","queued_at":1795905907,"prompt_bytes":13387}
+{"id":"1dacac17","kind":"carl","task":"review-00041c1","queued_at":1795905907,"prompt_bytes":6597}
+{"id":"90b9f386","ended_at":1795906309,"elapsed_s":402,"outcome":"ok","detail":null}
+{"id":"1dacac17","ended_at":1795906312,"elapsed_s":405,"outcome":"ok","detail":null}
+{"kind":"handoff","site":"build","edge":"leave","at":1795907202,"phase":"build","prd":"00041-snapshot-tests-still-take-55-seconds-v1.md"}
