@@ -1,10 +1,14 @@
+import contextlib
 import hashlib
+import io
 import json
 import os
 import shutil
 import subprocess
 import sys
 from pathlib import Path
+
+import target_snapshot
 
 SCRIPT = Path(__file__).resolve().parent / "target_snapshot.py"
 
@@ -82,7 +86,18 @@ def _copy_target(template, tmp_path, name="target"):
     return target, _env_for(tmp_path)
 
 
-def _run(tmp_path, env, *args, timeout=None):
+class _InProcessResult:
+    """Mimics the fields of `subprocess.CompletedProcess` that tests read."""
+
+    __slots__ = ("returncode", "stdout", "stderr")
+
+    def __init__(self, returncode, stdout, stderr):
+        self.returncode = returncode
+        self.stdout = stdout
+        self.stderr = stderr
+
+
+def _run_subprocess(tmp_path, env, *args, timeout=None):
     return subprocess.run(
         [sys.executable, str(SCRIPT), *args],
         cwd=tmp_path,
@@ -91,6 +106,46 @@ def _run(tmp_path, env, *args, timeout=None):
         text=True,
         timeout=timeout,
     )
+
+
+def _run_inprocess(tmp_path, env, *args):
+    """Call `target_snapshot.main` directly: no python-start or git-fork cost
+    per call. Saves and restores cwd, `os.environ` and the module's two
+    caches, so no state leaks to the next test; `main` never reads
+    `sys.argv`, so there is nothing to isolate there.
+    """
+    saved_cwd = os.getcwd()
+    saved_environ = dict(os.environ)
+    out, err = io.StringIO(), io.StringIO()
+    target_snapshot._is_symlink_escaping.cache_clear()
+    target_snapshot._filter_override_cache.clear()
+    try:
+        os.chdir(tmp_path)
+        os.environ.clear()
+        os.environ.update(env)
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            returncode = target_snapshot.main(["target_snapshot.py", *args])
+    finally:
+        os.chdir(saved_cwd)
+        os.environ.clear()
+        os.environ.update(saved_environ)
+        target_snapshot._is_symlink_escaping.cache_clear()
+        target_snapshot._filter_override_cache.clear()
+    return _InProcessResult(returncode, out.getvalue(), err.getvalue())
+
+
+def _run(tmp_path, env, *args, timeout=None):
+    """Run one `target_snapshot.py` CLI call for a test.
+
+    In-process by default (git.py calls inside it still spawn real `git`
+    subprocesses; only the python-interpreter-per-call cost is cut). A
+    `timeout` means the test needs a real process boundary to enforce it
+    (killing a hung call) or to measure it from outside, so it keeps the
+    subprocess path.
+    """
+    if timeout is not None:
+        return _run_subprocess(tmp_path, env, *args, timeout=timeout)
+    return _run_inprocess(tmp_path, env, *args)
 
 
 def _snap(tmp_path, target, env, name="before.json"):
