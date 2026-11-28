@@ -915,3 +915,5 @@
 {"id":"90b9f386","ended_at":1795906309,"elapsed_s":402,"outcome":"ok","detail":null}
 {"id":"1dacac17","ended_at":1795906312,"elapsed_s":405,"outcome":"ok","detail":null}
 {"kind":"handoff","site":"build","edge":"leave","at":1795907202,"phase":"build","prd":"00041-snapshot-tests-still-take-55-seconds-v1.md"}
+{"kind":"handoff","site":"build","edge":"resume","at":1795907226,"phase":"build","prd":"00043-split-oversized-snapshot-test-modules-v1.md"}
+{"kind":"handoff","site":"build","edge":"leave","at":1795908485,"phase":"review","prd":"00043-split-oversized-snapshot-test-modules-v1.md"}
