@@ -37,6 +37,7 @@ TEST_ENV = {
 SHARED_PREFIX = b"x" * 20
 NOTES_V1 = SHARED_PREFIX + b"v1\n"
 NOTES_V2 = SHARED_PREFIX + b"v2\n"
+STAGED = SHARED_PREFIX + b"staged edit\n"
 
 
 def _env_for(tmp_path):
@@ -212,6 +213,12 @@ def _pair_env(env, *pairs):
         extra[f"GIT_CONFIG_KEY_{index}"] = key
         extra[f"GIT_CONFIG_VALUE_{index}"] = str(value)
     return {**env, **extra}
+
+
+def _commit_gitignore(target, env, *rules):
+    (target / ".gitignore").write_text("".join(f"{rule}\n" for rule in rules))
+    _git(target, env, "add", ".gitignore")
+    _git(target, env, "commit", "-q", "-m", "ignore")
 
 
 def _assert_scratch_ignored(snapshot, dropped):
