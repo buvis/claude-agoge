@@ -907,3 +907,5 @@
 {"kind":"handoff","site":"build","edge":"leave","at":1795586870,"phase":"done","prd":"00040-gitdir-directory-symlink-unseen-v1.md"}
 {"kind":"handoff","site":"done","edge":"resume","at":1795586965,"phase":"done","prd":"00040-gitdir-directory-symlink-unseen-v1.md"}
 {"kind":"handoff","site":"done","edge":"leave","at":1795587041,"phase":"done","prd":"00040-gitdir-directory-symlink-unseen-v1.md"}
+{"kind":"handoff","site":"build","edge":"resume","at":1795904667,"phase":"build","prd":"00041-snapshot-tests-still-take-55-seconds-v1.md"}
+{"kind":"handoff","site":"build","edge":"leave","at":1795905833,"phase":"review","prd":"00041-snapshot-tests-still-take-55-seconds-v1.md"}
