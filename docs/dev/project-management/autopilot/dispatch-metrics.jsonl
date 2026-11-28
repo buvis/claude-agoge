@@ -926,3 +926,9 @@
 {"id":"f03ba3c6","ended_at":1795909231,"elapsed_s":609,"outcome":"ok","detail":null}
 {"kind":"handoff","site":"review","edge":"leave","at":1795909251,"phase":"review","prd":"00043-split-oversized-snapshot-test-modules-v1.md"}
 {"kind":"handoff","site":"review","edge":"leave","at":1795909697,"phase":"review","prd":"00043-split-oversized-snapshot-test-modules-v1.md"}
+{"kind":"handoff","site":"review","edge":"resume","at":1795909715,"phase":"review","prd":"00043-split-oversized-snapshot-test-modules-v1.md"}
+{"id":"28d07498","kind":"bob","task":"review-00043-c2","queued_at":1795909865,"prompt_bytes":18292}
+{"id":"bf9bc4d5","kind":"carl","task":"review-00043-c2","queued_at":1795909865,"prompt_bytes":11315}
+{"id":"28d07498","ended_at":1795910116,"elapsed_s":251,"outcome":"ok","detail":null}
+{"id":"bf9bc4d5","ended_at":1795910116,"elapsed_s":251,"outcome":"ok","detail":null}
+{"kind":"handoff","site":"review","edge":"leave","at":1795910255,"phase":"build","prd":"00043-split-oversized-snapshot-test-modules-v1.md"}

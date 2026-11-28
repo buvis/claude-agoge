@@ -22,5 +22,53 @@
     "issue": "The module-scoped template fixture now builds once in each of five modules instead of three. The PRD asked for this to be measured and reported, and I could not find that measurement.",
     "file": "skills/run-agoge/scripts/conftest.py",
     "reason": "single-voice; the wall-time measurement it asks for is covered by the R1 fix task"
+  },
+  {
+    "cycle": 2,
+    "disposition": "discarded",
+    "severity": "medium",
+    "issue": "The rename to `gitdir_limits` still leaves both ref restore tests under an unrelated filename. Move them to the compare module, which already covers ref restoration.",
+    "file": "skills/run-agoge/scripts/test_target_snapshot_gitdir_limits.py:65",
+    "reason": "single-voice; moving test bodies between modules is a topic-placement preference and the PRD asks only for a split by topic under the line cap"
+  },
+  {
+    "cycle": 2,
+    "disposition": "discarded",
+    "severity": "medium",
+    "issue": "Both dispatch logs record two successful completions with different elapsed times for each of the same two dispatch IDs. This can double-count successful dispatches and skew latency reports.",
+    "file": "docs/dev/project-management/autopilot/dispatch-metrics.jsonl:925",
+    "reason": "single-voice and out of scope; the autopilot dispatch ledger is harness telemetry, not this PRD's test-module split"
+  },
+  {
+    "cycle": 2,
+    "disposition": "discarded",
+    "severity": "low",
+    "issue": "No before pass/skip counts were recorded. The after figures (300 passed, 2 skipped) match the 302 collected both times. The two skips are filesystem-dependent non-UTF-8 name tests, so they should match on this host.",
+    "file": "docs/dev/tmp/gate-00043-c2.log:11",
+    "reason": "single-voice; the same gap is carried by the unresolved R1 record"
+  },
+  {
+    "cycle": 2,
+    "disposition": "discarded",
+    "severity": "low",
+    "issue": "The task text says \"pass and skip counts must match\". The evidence only shows that the total test count matches.",
+    "file": "N/A",
+    "reason": "single-voice; the same gap is carried by the unresolved R1 record"
+  },
+  {
+    "cycle": 2,
+    "disposition": "discarded",
+    "severity": "medium",
+    "issue": "16 touched test(s) pass against the pre-change code: test_utf8_restore_command_is_unchanged, test_fingerprint_matches_whole_file_sha256, test_large_dirty_file_snapshot_peak_rss_under_48_mib, test_fifo_in_git_dir_does_not_hang_snapshot, test_git_dir_symlink_recorded_by_target_not_content, test_changed_git_dir_special_file_is_reported +10 more",
+    "file": "skills/run-agoge/scripts/test_target_snapshot_gitdir_limits.py",
+    "reason": "single-voice mechanical check; the PRD is a behaviour-preserving rename at 100% similarity, so the touched tests passing against the pre-change code is expected rather than a coverage gap"
+  },
+  {
+    "cycle": 2,
+    "disposition": "discarded",
+    "severity": "medium",
+    "issue": "26 touched test(s) pass against the pre-change code: test_overwritten_untracked_file_is_untracked_modified_violation, test_deleted_ignored_file_is_ignored_removed_violation, test_deleted_ignored_dir_is_ignored_removed_violation, test_allow_exempts_untracked_modified_and_ignored_removed, test_deleted_child_of_ignored_dir_with_surviving_sibling_is_ignored_removed_violation, test_deleted_empty_ignored_dir_is_ignored_removed_violation +20 more",
+    "file": "skills/run-agoge/scripts/test_target_snapshot_repo_state.py",
+    "reason": "single-voice mechanical check; the PRD is a behaviour-preserving rename at 100% similarity, so the touched tests passing against the pre-change code is expected rather than a coverage gap"
   }
 ]

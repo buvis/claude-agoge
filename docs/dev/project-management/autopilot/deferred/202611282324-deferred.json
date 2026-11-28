@@ -16,6 +16,33 @@
       "detail": "rework design cycle 1 ended with 4 open blockers after 3 dispatches: docs/dev/project-management/designs/00041-snapshot-tests-still-take-55-seconds-v1-rework-1-design.md; open: (1) index-observation-point failure behaviour asserted, not tested; (2) per-call-site git census unbuildable as specified - _run_git's immediate caller is _git for both sites and cache hits never reach it; (3) step C's one-extra-edit limit blocks a jointly-sufficient cut, and Risks & edge cases still contradicts the new noise policy; (4) alternative D can turn a compare test into a self-comparison. No fix task created; R1 (critical) remains unresolved.",
       "op_id": "75456a62d069",
       "prd": "00041-snapshot-tests-still-take-55-seconds-v1.md"
+    },
+    {
+      "type": "stall",
+      "site": "cap_regression",
+      "detail": "R1 173cb45",
+      "op_id": "dcbfc9dea3e1",
+      "prd": "00043-split-oversized-snapshot-test-modules-v1.md"
+    },
+    {
+      "type": "cap-overflow",
+      "issue": "Task 1/2 acceptance evidence is still incomplete: the acceptance note records no before-split pass/skip counts and no before-split wall time, states 293 collected where the saved before list and a fresh collect both hold 302, and the split commit 7d17314 carries no counts in its message.",
+      "severity": "high",
+      "consensus": "3/4",
+      "reason": "rework cap reached with this finding unresolved",
+      "cycle": 2,
+      "prd": "00043-split-oversized-snapshot-test-modules-v1.md",
+      "op_id": "dcbfc9dea3e1-dd0"
+    },
+    {
+      "type": "cap-overflow",
+      "issue": "The acceptance record sits in docs/dev/project-management/reviews/ rather than the commit message Task 1 named, and the collected-names list is not cited as saved under docs/dev/tmp/.",
+      "severity": "medium",
+      "consensus": "2/4",
+      "reason": "rework cap reached with this finding unresolved",
+      "cycle": 2,
+      "prd": "00043-split-oversized-snapshot-test-modules-v1.md",
+      "op_id": "dcbfc9dea3e1-dd1"
     }
   ]
 }
