@@ -917,3 +917,11 @@
 {"kind":"handoff","site":"build","edge":"leave","at":1795907202,"phase":"build","prd":"00041-snapshot-tests-still-take-55-seconds-v1.md"}
 {"kind":"handoff","site":"build","edge":"resume","at":1795907226,"phase":"build","prd":"00043-split-oversized-snapshot-test-modules-v1.md"}
 {"kind":"handoff","site":"build","edge":"leave","at":1795908485,"phase":"review","prd":"00043-split-oversized-snapshot-test-modules-v1.md"}
+{"kind":"handoff","site":"review","edge":"resume","at":1795908515,"phase":"review","prd":"00043-split-oversized-snapshot-test-modules-v1.md"}
+{"id":"319162f3","kind":"bob","task":"review-202611290101","queued_at":1795908621,"prompt_bytes":13200}
+{"id":"f03ba3c6","kind":"carl","task":"review-202611290101","queued_at":1795908622,"prompt_bytes":6612}
+{"id":"319162f3","ended_at":1795908966,"elapsed_s":345,"outcome":"ok","detail":null}
+{"id":"f03ba3c6","ended_at":1795908966,"elapsed_s":344,"outcome":"ok","detail":null}
+{"id":"319162f3","ended_at":1795909231,"elapsed_s":610,"outcome":"ok","detail":null}
+{"id":"f03ba3c6","ended_at":1795909231,"elapsed_s":609,"outcome":"ok","detail":null}
+{"kind":"handoff","site":"review","edge":"leave","at":1795909251,"phase":"review","prd":"00043-split-oversized-snapshot-test-modules-v1.md"}

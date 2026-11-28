@@ -1,0 +1,26 @@
+[
+  {
+    "cycle": 1,
+    "disposition": "discarded",
+    "severity": "low",
+    "issue": "`test_new_commit_on_current_branch_is_one_ref_violation_with_commit` is 65 lines (mechanical facts block). It was moved unchanged. The PRD forbids body edits, so it is not a defect of this diff, but it still breaks the 50-line function cap.",
+    "file": "skills/run-agoge/scripts/test_target_snapshot_compare.py:189",
+    "reason": "pre-existing and moved unchanged; the PRD requires preserving test bodies, so splitting it is out of scope"
+  },
+  {
+    "cycle": 1,
+    "disposition": "discarded",
+    "severity": "low",
+    "issue": "The fail-first replay was skipped (\"file not found\" for the renamed module at the base commit). The skip is expected for a pure file split and not a test gap. I checked the intent directly. An AST comparison of every top-level function, class and assignment between de068db and HEAD found no changed, missing or duplicated definitions. The only differences are the new `_commit_gitignore` helper and the `STAGED` constant, both moved into `snapshot_fixtures.py` and imported by the modules that use them.",
+    "file": "N/A",
+    "reason": "single-voice; the reviewer itself states the skip is expected for a pure file split and verified intent by AST comparison"
+  },
+  {
+    "cycle": 1,
+    "disposition": "discarded",
+    "severity": "low",
+    "issue": "The module-scoped template fixture now builds once in each of five modules instead of three. The PRD asked for this to be measured and reported, and I could not find that measurement.",
+    "file": "skills/run-agoge/scripts/conftest.py",
+    "reason": "single-voice; the wall-time measurement it asks for is covered by the R1 fix task"
+  }
+]
