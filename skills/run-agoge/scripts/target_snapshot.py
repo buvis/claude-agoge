@@ -494,6 +494,7 @@ def take_snapshot(repo: str) -> dict:
     config = _sha(_git(repo, "config", "--local", "--list", "-z").stdout)
     index = _sha(_git(repo, "ls-files", "--stage", "-z").stdout)
     dirty = _dirty(repo)
+    untracked_fingerprints = {path: _fingerprint(repo, path) for path in untracked}
     gitdir = _gitdir_files(repo)
     return {
         "version": VERSION,
@@ -510,9 +511,7 @@ def take_snapshot(repo: str) -> dict:
         "index": index,
         "dirty": dirty,
         "untracked": untracked,
-        "untracked_fingerprints": {
-            path: _fingerprint(repo, path) for path in untracked
-        },
+        "untracked_fingerprints": untracked_fingerprints,
         "ignored": sorted(ignored),
         "gitdir": gitdir,
         **extras,
