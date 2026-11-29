@@ -486,9 +486,15 @@ def take_snapshot(repo: str) -> dict:
     head = _git(repo, "rev-parse", "--verify", "-q", "HEAD^{commit}", allow_fail=True)
     if head.returncode != 0:
         raise Fail("HEAD has no commit")
+    refs = _snapshot_refs(repo)
     worktrees, worktree_heads = _snapshot_worktrees(repo)
+    submodules = _snapshot_submodules(repo)
     untracked = _snapshot_untracked(repo)
     ignored, extras = _snapshot_ignored(repo)
+    config = _sha(_git(repo, "config", "--local", "--list", "-z").stdout)
+    index = _sha(_git(repo, "ls-files", "--stage", "-z").stdout)
+    dirty = _dirty(repo)
+    gitdir = _gitdir_files(repo)
     return {
         "version": VERSION,
         "repo": repo,
@@ -496,19 +502,19 @@ def take_snapshot(repo: str) -> dict:
             "ref": _text(ref) if ref.returncode == 0 else None,
             "commit": _text(head),
         },
-        "refs": _snapshot_refs(repo),
-        "config": _sha(_git(repo, "config", "--local", "--list", "-z").stdout),
+        "refs": refs,
+        "config": config,
         "worktrees": worktrees,
         "worktree_heads": worktree_heads,
-        "submodules": _snapshot_submodules(repo),
-        "index": _sha(_git(repo, "ls-files", "--stage", "-z").stdout),
-        "dirty": _dirty(repo),
+        "submodules": submodules,
+        "index": index,
+        "dirty": dirty,
         "untracked": untracked,
         "untracked_fingerprints": {
             path: _fingerprint(repo, path) for path in untracked
         },
         "ignored": sorted(ignored),
-        "gitdir": _gitdir_files(repo),
+        "gitdir": gitdir,
         **extras,
     }
 
