@@ -46,5 +46,21 @@
     "issue": "Both dispatch metric logs already exceed 800 lines at the start of their append hunks. Changing telemetry retention falls outside the two-script refactor.",
     "file": "docs/dev/project-management/autopilot/dispatch-metrics.jsonl:932",
     "reason": "single-voice; the reviewer itself places telemetry retention outside this PRD's scope"
+  },
+  {
+    "cycle": 2,
+    "disposition": "discarded",
+    "severity": "low",
+    "issue": "The pass and skip counts cannot be compared to the baseline from the gate block (counts unavailable). My narrow run of the six allocator and snapshot test files gave 166 passed, 2 skipped. A full-suite count was not verified.",
+    "file": "N/A",
+    "reason": "single-voice; and answered this cycle - the full suite ran at HEAD 9b2ceab with 300 passed, 2 skipped, identical to the dd10e909 baseline (log docs/dev/tmp/gate-9b2ceab.log)"
+  },
+  {
+    "cycle": 2,
+    "disposition": "discarded",
+    "severity": "low",
+    "issue": "`_open_backlog_dir_fd` now closes the fd with `except BaseException`, replacing the original single `try/finally`. This is behavior-equivalent, and it fixes an fd leak on error paths. It is a small structural change beyond a pure extraction, but it stays within the spirit of the refactor.",
+    "file": "skills/run-agoge/scripts/allocate_prd_number.py:73",
+    "reason": "single-voice; and the reviewer judges it behavior-equivalent and in scope - it is the cycle 1 R2 fix this gate asked for"
   }
 ]

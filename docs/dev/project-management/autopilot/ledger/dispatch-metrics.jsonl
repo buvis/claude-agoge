@@ -959,3 +959,11 @@
 {"id":"99ee6792","ended_at":1795912563,"elapsed_s":null,"outcome":"ok","detail":"closed-by: artifact"}
 {"id":"1e4ef852","ended_at":1795912563,"elapsed_s":null,"outcome":"ok","detail":"closed-by: artifact"}
 {"kind":"handoff","site":"review","edge":"leave","at":1795912563,"phase":"review","prd":"00044-split-long-snapshot-and-allocator-functions-v1.md"}
+{"kind":"handoff","site":"review","edge":"resume","at":1795912589,"phase":"review","prd":"00044-split-long-snapshot-and-allocator-functions-v1.md"}
+{"id":"ba1f2294","kind":"bob","task":"review-c2-202611290100","queued_at":1795912725,"prompt_bytes":20519}
+{"id":"905efe1b","kind":"carl","task":"review-c2-202611290100","queued_at":1795912725,"prompt_bytes":13593}
+{"id":"ba1f2294","ended_at":1795912995,"elapsed_s":270,"outcome":"ok","detail":null}
+{"id":"905efe1b","ended_at":1795912998,"elapsed_s":273,"outcome":"ok","detail":null}
+{"id":"ba1f2294","ended_at":1795913211,"elapsed_s":486,"outcome":"ok","detail":null}
+{"id":"905efe1b","ended_at":1795913211,"elapsed_s":486,"outcome":"ok","detail":null}
+{"kind":"handoff","site":"review","edge":"leave","at":1795913281,"phase":"review","prd":"00044-split-long-snapshot-and-allocator-functions-v1.md"}
