@@ -214,8 +214,9 @@ def _run_git(
     return result
 
 
-def _filter_overrides(repo: str) -> tuple[tuple[str, str], ...]:
-    """Config overrides that disable every filter driver effective in `repo`.
+def _own_filter_overrides(repo: str) -> list[tuple[str, str]]:
+    """Config overrides that disable every filter driver `repo` itself
+    declares (not its submodules').
 
     Discovery is one unscoped `git config --get-regexp`, so local, global,
     system, worktree, included and matching conditional-include files all
@@ -223,18 +224,7 @@ def _filter_overrides(repo: str) -> tuple[tuple[str, str], ...]:
     final `.<prop>` with `rsplit`, so a driver name containing `=`, a space or
     a dot survives whole. Exit 1 means no matching key; any other non-zero exit
     fails closed to `Fail`.
-
-    The result is the UNION of `repo`'s own drivers and those of every
-    initialized submodule, found recursively: a `filter.*.clean` declared only
-    in a submodule runs during the PARENT's `git status` (the parent's
-    submodule-dirtiness check runs status machinery inside the submodule),
-    while the parent's own config discovery cannot see that key. Disabling a
-    driver a repository does not declare is harmless. Results are memoized
-    under `os.path.realpath(repo)`, so each repository discovers once.
     """
-    cache_key = os.path.realpath(repo)
-    if cache_key in _filter_override_cache:
-        return _filter_override_cache[cache_key]
     found = _run_git(
         repo,
         (
@@ -262,12 +252,37 @@ def _filter_overrides(repo: str) -> tuple[tuple[str, str], ...]:
         overrides.append((f"filter.{name}.clean", ""))
         overrides.append((f"filter.{name}.process", ""))
         overrides.append((f"filter.{name}.required", "false"))
+    return overrides
+
+
+def _submodule_filter_overrides(repo: str) -> list[tuple[str, str]]:
+    """The UNION of filter overrides of every initialized submodule of `repo`,
+    found recursively: a `filter.*.clean` declared only in a submodule runs
+    during the PARENT's `git status` (the parent's submodule-dirtiness check
+    runs status machinery inside the submodule), while the parent's own
+    config discovery cannot see that key. Disabling a driver a repository
+    does not declare is harmless.
+    """
+    overrides: list[tuple[str, str]] = []
     staged = _run_git(repo, ("ls-files", "--stage", "-z"), _STATIC_OVERRIDES, False)
     for entry in staged.stdout.split(b"\0"):
         if entry.startswith(b"160000 "):
             path = os.path.join(repo, os.fsdecode(entry.split(b"\t", 1)[1]))
             if os.path.exists(os.path.join(path, ".git")):
                 overrides.extend(_filter_overrides(path))
+    return overrides
+
+
+def _filter_overrides(repo: str) -> tuple[tuple[str, str], ...]:
+    """Config overrides that disable every filter driver effective in `repo`,
+    the union of its own (`_own_filter_overrides`) and its submodules'
+    (`_submodule_filter_overrides`). Results are memoized under
+    `os.path.realpath(repo)`, so each repository discovers once.
+    """
+    cache_key = os.path.realpath(repo)
+    if cache_key in _filter_override_cache:
+        return _filter_override_cache[cache_key]
+    overrides = _own_filter_overrides(repo) + _submodule_filter_overrides(repo)
     result = tuple(dict.fromkeys(overrides))
     _filter_override_cache[cache_key] = result
     return result
@@ -402,20 +417,17 @@ def _gitdir_files(repo: str) -> dict[str, str]:
     return files
 
 
-def take_snapshot(repo: str) -> dict:
-    _is_symlink_escaping.cache_clear()
-    ref = _git(repo, "symbolic-ref", "-q", "HEAD", allow_fail=True)
-    if ref.returncode not in (0, 1):
-        raise Fail("git symbolic-ref failed")
-    head = _git(repo, "rev-parse", "--verify", "-q", "HEAD^{commit}", allow_fail=True)
-    if head.returncode != 0:
-        raise Fail("HEAD has no commit")
+def _snapshot_refs(repo: str) -> dict[str, str]:
     refs = {}
     for line in _text(
         _git(repo, "for-each-ref", "--format=%(refname)%00%(objectname)")
     ).splitlines():
         name, oid = line.split("\0")
         refs[name] = oid
+    return refs
+
+
+def _snapshot_worktrees(repo: str) -> tuple[list[str], dict[str, str]]:
     worktrees: list[str] = []
     worktree_heads: dict[str, str] = {}
     for line in _git(repo, "worktree", "list", "--porcelain").stdout.splitlines():
@@ -427,16 +439,27 @@ def take_snapshot(repo: str) -> dict:
             worktree_heads[worktrees[-1]] = (
                 worktree_heads.get(worktrees[-1], "") + os.fsdecode(line) + "\n"
             )
+    return worktrees, worktree_heads
+
+
+def _snapshot_submodules(repo: str) -> dict[str, dict]:
     submodules = {}
     for entry in _git(repo, "ls-files", "--stage", "-z").stdout.split(b"\0"):
         if entry.startswith(b"160000 "):
             path = os.fsdecode(entry.split(b"\t", 1)[1])
             if os.path.exists(os.path.join(repo, path, ".git")):
                 submodules[path] = take_snapshot(os.path.join(repo, path))
+    return submodules
+
+
+def _snapshot_untracked(repo: str) -> list[str]:
     untracked_out = _git(
         repo, "ls-files", "--others", "--exclude-standard", "-z"
     ).stdout
-    untracked = sorted(os.fsdecode(p) for p in untracked_out.split(b"\0") if p)
+    return sorted(os.fsdecode(p) for p in untracked_out.split(b"\0") if p)
+
+
+def _snapshot_ignored(repo: str) -> tuple[set[str], dict]:
     ignored: set[str] = set()
     overflow = 0
     for extra in ([], ["--directory"]):
@@ -452,6 +475,20 @@ def take_snapshot(repo: str) -> dict:
     if overflow:
         ignored = {p for p in ignored if p.endswith("/")}
         extras["ignored_overflow"] = overflow
+    return ignored, extras
+
+
+def take_snapshot(repo: str) -> dict:
+    _is_symlink_escaping.cache_clear()
+    ref = _git(repo, "symbolic-ref", "-q", "HEAD", allow_fail=True)
+    if ref.returncode not in (0, 1):
+        raise Fail("git symbolic-ref failed")
+    head = _git(repo, "rev-parse", "--verify", "-q", "HEAD^{commit}", allow_fail=True)
+    if head.returncode != 0:
+        raise Fail("HEAD has no commit")
+    worktrees, worktree_heads = _snapshot_worktrees(repo)
+    untracked = _snapshot_untracked(repo)
+    ignored, extras = _snapshot_ignored(repo)
     return {
         "version": VERSION,
         "repo": repo,
@@ -459,11 +496,11 @@ def take_snapshot(repo: str) -> dict:
             "ref": _text(ref) if ref.returncode == 0 else None,
             "commit": _text(head),
         },
-        "refs": refs,
+        "refs": _snapshot_refs(repo),
         "config": _sha(_git(repo, "config", "--local", "--list", "-z").stdout),
         "worktrees": worktrees,
         "worktree_heads": worktree_heads,
-        "submodules": submodules,
+        "submodules": _snapshot_submodules(repo),
         "index": _sha(_git(repo, "ls-files", "--stage", "-z").stdout),
         "dirty": _dirty(repo),
         "untracked": untracked,
@@ -533,8 +570,10 @@ def _allowed(path: str, allow: set[str]) -> bool:
     return False
 
 
-def compare(repo: str, before: dict, allow: set[str]) -> dict:
-    after = take_snapshot(repo)
+def _structural_violations(repo: str, before: dict, after: dict) -> list[dict]:
+    """Violations from fields that have no per-path `--allow` exemption: head,
+    refs, config, worktrees, worktree heads, submodules, index, gitdir.
+    """
     violations: list[dict] = []
     bh, ah = before["head"], after["head"]
     if bh["ref"] != ah["ref"] or (bh["ref"] is None and bh["commit"] != ah["commit"]):
@@ -570,12 +609,25 @@ def compare(repo: str, before: dict, allow: set[str]) -> dict:
             violations.append(
                 {"kind": "gitdir", "path": path, "before": old, "after": new}
             )
+    return violations
+
+
+def _tracked_violations(before: dict, after: dict, allow: set[str]) -> list[dict]:
+    violations: list[dict] = []
     for path in sorted(set(before["dirty"]) | set(after["dirty"])):
         old, new = before["dirty"].get(path), after["dirty"].get(path)
         if old != new and not _allowed(path, allow):
             violations.append(
                 {"kind": "tracked", "path": path, "before": old, "after": new}
             )
+    return violations
+
+
+def _untracked_violations(
+    before: dict, after: dict, allow: set[str]
+) -> tuple[list[dict], list[str]]:
+    """Violations and newly `touched` paths among untracked files."""
+    violations: list[dict] = []
     current = set(after["untracked"])
     for path in sorted(set(before["untracked"]) - current):
         if not _allowed(path, allow):
@@ -586,6 +638,14 @@ def compare(repo: str, before: dict, allow: set[str]) -> dict:
             != after["untracked_fingerprints"][path]
         ):
             violations.append({"kind": "untracked-modified", "path": path})
+    touched = sorted(
+        p for p in current - set(before["untracked"]) if not _allowed(p, allow)
+    )
+    return violations, touched
+
+
+def _ignored_violations(before: dict, after: dict, allow: set[str]) -> list[dict]:
+    violations: list[dict] = []
     for path in sorted(set(before["ignored"]) - set(after["ignored"])):
         if (
             "ignored_overflow" in before or "ignored_overflow" in after
@@ -593,8 +653,17 @@ def compare(repo: str, before: dict, allow: set[str]) -> dict:
             continue
         if not _allowed(path, allow):
             violations.append({"kind": "ignored-removed", "path": path})
-    touched = sorted(
-        p for p in current - set(before["untracked"]) if not _allowed(p, allow)
+    return violations
+
+
+def compare(repo: str, before: dict, allow: set[str]) -> dict:
+    after = take_snapshot(repo)
+    untracked_violations, touched = _untracked_violations(before, after, allow)
+    violations = (
+        _structural_violations(repo, before, after)
+        + _tracked_violations(before, after, allow)
+        + untracked_violations
+        + _ignored_violations(before, after, allow)
     )
     status = "changed" if violations else "unchanged"
     return {"status": status, "violations": violations, "touched": touched}
