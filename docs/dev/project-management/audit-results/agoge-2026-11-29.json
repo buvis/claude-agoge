@@ -1,0 +1,27 @@
+{
+  "fixture": "claude-agoge",
+  "authorization": {"route": "profile"},
+  "target_integrity": {
+    "status": "unchanged",
+    "violations": [],
+    "touched": []
+  },
+  "findings": [
+    {"domain": "security", "severity": "MEDIUM", "paths": ["skills/run-agoge/scripts/target_snapshot.py"], "status": "verified", "title": "A snapshot hangs forever if an untracked or git-dir file is swapped for a fifo between lstat and open", "lanes": ["trudy"], "symbols": ["_fingerprint"]},
+    {"domain": "integration", "severity": "MEDIUM", "paths": ["skills/run-agoge/scripts/target_snapshot.py"], "status": "verified", "title": "A target with core.splitIndex=true fails the run as changed after a read-only git status writes sharedindex.*", "lanes": ["heidi"], "symbols": ["_gitdir_files", "GITDIR_UNCHECKED"]},
+    {"domain": "integration", "severity": "MEDIUM", "paths": ["skills/run-agoge/scripts/target_snapshot.py"], "status": "verified", "title": "An inherited GIT_CONFIG_COUNT core.excludesFile pair makes the snapshot stop checking edits to untracked files", "lanes": ["heidi"], "symbols": ["_inherited_config_pairs"]},
+    {"domain": "performance", "severity": "MEDIUM", "paths": ["skills/run-agoge/scripts/snapshot_fixtures.py", "docs/dev/project-management/prds/hold/00041-snapshot-tests-still-take-55-seconds-v1.md"], "status": "verified", "title": "Running snapshot tests in-process cannot reach PRD 00041's 25% wall-time cut because git process starts dominate the suite", "lanes": ["peggy"]},
+    {"domain": "integration", "severity": "LOW", "paths": ["skills/run-agoge/scripts/target_snapshot.py", "CHANGELOG.md"], "status": "verified", "title": "A malformed snapshot file gives unexpected TypeError/KeyError or passes silently, though the CHANGELOG says it is rejected", "lanes": ["heidi", "wendy"], "symbols": ["_load"]},
+    {"domain": "security", "severity": "LOW", "paths": ["skills/run-agoge/scripts/allocate_prd_number.py"], "status": "verified", "title": "The PRD allocator creates a backlog directory outside the repo when prds is swapped for a symlink mid-run", "lanes": ["trudy"]},
+    {"domain": "security", "severity": "LOW", "paths": ["skills/run-agoge/scripts/allocate_prd_number.py"], "status": "verified", "title": "The allocator claims a file in a backlog moved out of the repo and prints an in-repo path where no file exists", "lanes": ["trudy"]},
+    {"domain": "security", "severity": "LOW", "paths": ["skills/run-agoge/scripts/allocate_prd_number.py"], "status": "verified", "title": "With file descriptors exhausted or git missing the allocator prints a traceback and exits 1 instead of one line and exit 2", "lanes": ["trudy"], "symbols": ["_repo_worktree_error"]},
+    {"domain": "security", "severity": "LOW", "paths": ["skills/run-agoge/scripts/target_snapshot.py"], "status": "verified", "title": "Snapshot follows a symlinked parent directory into a repository outside the target and records it as a submodule", "lanes": ["trudy"], "symbols": ["_snapshot_submodules"]},
+    {"domain": "security", "severity": "LOW", "paths": ["skills/run-agoge/scripts/target_snapshot.py"], "status": "verified", "title": "A git error during the dirty check is reported as 'git -c failed' instead of naming the command", "lanes": ["trudy"], "symbols": ["_run_git"]},
+    {"domain": "ux", "severity": "LOW", "paths": ["skills/run-agoge/scripts/allocate_prd_number.py"], "status": "verified", "title": "The allocator says 'File exists' when backlog is a regular file or a dangling symlink", "lanes": ["walter"]},
+    {"domain": "ux", "severity": "LOW", "paths": ["skills/run-agoge/scripts/allocate_prd_number.py"], "status": "verified", "title": "The allocator refuses a backlog symlink pointing inside the repo with the false message 'resolves outside'", "lanes": ["walter"]},
+    {"domain": "ux", "severity": "LOW", "paths": ["skills/run-agoge/scripts/allocate_prd_number.py"], "status": "verified", "title": "The allocator's permission-denied error names only the bare PRD file name, not the directory", "lanes": ["walter"], "symbols": ["_claim_number"]},
+    {"domain": "ux", "severity": "LOW", "paths": ["skills/run-agoge/scripts/target_snapshot.py"], "status": "verified", "title": "compare --allow ./path or an absolute path exempts nothing and gives no warning", "lanes": ["walter"]},
+    {"domain": "release", "severity": "LOW", "paths": ["docs/dev/project-management/meta/project-capsule.md"], "status": "verified", "title": "The project capsule says CI is green on both OSes but no CI run covers the 35 local commits", "lanes": ["wendy"]},
+    {"domain": "performance", "severity": "LOW", "paths": ["skills/run-agoge/scripts/target_snapshot.py"], "status": "verified", "title": "Each submodule level re-walks the git dirs of the levels below it, so walk cost grows with nesting depth", "lanes": ["peggy"], "symbols": ["_gitdir_files"]}
+  ]
+}
