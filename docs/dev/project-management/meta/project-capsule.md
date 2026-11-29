@@ -29,6 +29,10 @@ Generated: 2026-11-25
 
 ## Active Work
 
+### Batch 202611282324 (open)
+- [x] 00043-split-oversized-snapshot-test-modules-v1.md (full lane, stalled cycle 2 of cap 2 on an unresolved HIGH classified as a rework regression from commit 173cb45; `autopilot cap-check` exited 1 with site `cap_regression`; parked in hold/, 3 triage stubs minted: 00045-00047)
+- [ ] 00044-split-long-snapshot-and-allocator-functions-v1.md (classified fast-track, card_sized; `cards_from_prd.py` exit 2 "the PRD names no test_*.py or test_*.sh file" - uncardable, falls back to full lane; design: skip)
+
 ### Batch 202611232314 (closed)
 - [x] 00024-snapshot-slow-many-untracked-files-v1.md (fast-track, 1 card)
 - [x] 00025-gitdir-walk-hangs-on-fifo-v1.md (fast-track, 1 card)
@@ -101,7 +105,9 @@ Working tree: `docs/dev/project-management/meta/agoge-profile.md` is untracked (
 
 ## Related context
 
-Topic (2026-11-25): "Interactive sessions reformat the Python scripts, and the result is never committed" (00039 title). Repo and portfolio queries returned only this PRD's own sections (highest 0.0164), plus three unrelated transcript lines from other repos in the portfolio query — no prior design or decision notes on formatter adoption exist anywhere. `engram status --scope portfolio` exits 1 (expected, many repos stale): memory stale=6, transcripts stale=8 dead=9088, code stale=14, prd stale=0. `engram harvest` over this repo's `reviews/*.md` and `docs/dev/tmp/*review*.md` upserted every review/audit file that has a parseable shape; the `parse_failed` rows (most `docs/dev/tmp/review-*` scratch files, and most `*-audit.md` files) are expected — same as noted for the 00010 catchup below.
+Topic (2026-11-29): "Five production functions are over the 50-line limit" (00044 title). Repo and portfolio queries hit only this PRD's own sections (0.0328) plus the known prior art: 00015's review flagged `allocate_prd_number.py main()` crossing 50 lines from a containment-check addition (extract-a-helper fix, the same pattern 00044 proposes), and 00039's audit recorded all five of 00044's target functions as a deferred pre-existing finding (`take_snapshot` 72, `compare` 65, `main` 61, `claim` 52, plus `_filter_overrides` 57 counted separately here). No prior design notes on *how* to split these five; portfolio hits show the same 50-line pattern recurring in `engram` and `gems` reviews, unrelated to this repo's fix. `engram status --scope portfolio` exits 1 (expected, many repos stale): memory stale=6, transcripts stale=8 dead=13626, code stale=25 dead=66, prd stale=1 dead=42.
+
+Earlier topic (2026-11-25): "Interactive sessions reformat the Python scripts, and the result is never committed" (00039 title). Repo and portfolio queries returned only this PRD's own sections (highest 0.0164), plus three unrelated transcript lines from other repos in the portfolio query — no prior design or decision notes on formatter adoption exist anywhere. `engram status --scope portfolio` exits 1 (expected, many repos stale): memory stale=6, transcripts stale=8 dead=9088, code stale=14, prd stale=0. `engram harvest` over this repo's `reviews/*.md` and `docs/dev/tmp/*review*.md` upserted every review/audit file that has a parseable shape; the `parse_failed` rows (most `docs/dev/tmp/review-*` scratch files, and most `*-audit.md` files) are expected — same as noted for the 00010 catchup below.
 
 Earlier topic (2026-11-09, second catchup): "Taking a snapshot runs programs the repo's own git config names" (00010 title). Repo and portfolio queries returned identical hits, all inside this repo and all low-scoring:
 
