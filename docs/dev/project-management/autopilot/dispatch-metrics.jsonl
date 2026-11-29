@@ -956,3 +956,6 @@
 {"id":"1e4ef852","kind":"pat","task":"4","queued_at":1795912298,"prompt_bytes":6281}
 {"id":"3f09b116","kind":"pat","task":"4","queued_at":1795912301,"prompt_bytes":6281}
 {"id":"3f09b116","ended_at":1795912312,"elapsed_s":11,"outcome":"error","detail":null}
+{"id":"99ee6792","ended_at":1795912563,"elapsed_s":null,"outcome":"ok","detail":"closed-by: artifact"}
+{"id":"1e4ef852","ended_at":1795912563,"elapsed_s":null,"outcome":"ok","detail":"closed-by: artifact"}
+{"kind":"handoff","site":"review","edge":"leave","at":1795912563,"phase":"review","prd":"00044-split-long-snapshot-and-allocator-functions-v1.md"}
