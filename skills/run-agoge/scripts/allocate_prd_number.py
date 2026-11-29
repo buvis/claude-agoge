@@ -50,13 +50,8 @@ def claimed_numbers(repo: Path) -> set[int]:
     return numbers
 
 
-def claim(repo: Path, slug: str) -> Path:
-    """Create an empty PRD file at the next free number and return its path."""
-    if not SLUG_RE.fullmatch(slug):
-        raise SystemExit(f"slug must be kebab-case, got {slug!r}")
-
-    backlog = repo / "docs" / "dev" / "project-management" / "prds" / "backlog"
-    backlog.mkdir(parents=True, exist_ok=True)
+def _open_backlog_dir_fd(backlog: Path, repo: Path) -> int:
+    """Open backlog's dir fd, verifying it resolves inside repo and isn't a symlink leak."""
     # Open first, then check: O_NOFOLLOW refuses a backlog that is a symlink,
     # the realpath check refuses one that leaves the repo, and the identity
     # check proves the fd is the directory that was checked, so an ancestor
@@ -67,56 +62,63 @@ def claim(repo: Path, slug: str) -> Path:
         if exc.errno in (errno.ELOOP, errno.ENOTDIR):
             raise SystemExit(f"{backlog} resolves outside {repo}")
         raise
-    try:
-        resolved_backlog = os.path.realpath(backlog)
-        real_repo = os.path.realpath(repo)
-        if os.path.commonpath([resolved_backlog, real_repo]) != real_repo:
-            raise SystemExit(f"{backlog} resolves outside {repo}")
-        opened, checked = os.fstat(dir_fd), os.stat(resolved_backlog)
-        if (opened.st_dev, opened.st_ino) != (checked.st_dev, checked.st_ino):
-            raise SystemExit(f"{backlog} resolves outside {repo}")
-        # Writers with different slugs never collide on a file name, so the
-        # exclusive create alone cannot keep them off one number. Serialize the
-        # scan-and-create on a lock held on the backlog/ directory itself,
-        # which leaves no lock file behind.
-        fcntl.flock(dir_fd, fcntl.LOCK_EX)
-        number = max(claimed_numbers(repo), default=0) + 1
-        for _ in range(MAX_ATTEMPTS):
-            name = f"{number:05d}-{slug}-v1.md"
-            try:
-                # Exclusive create still guards against a writer that does not
-                # take the lock (a hand-made file, another tool).
-                os.close(
-                    os.open(
-                        name,
-                        os.O_CREAT | os.O_EXCL | os.O_WRONLY | os.O_NOFOLLOW,
-                        0o644,
-                        dir_fd=dir_fd,
-                    )
-                )
-                return backlog / name
-            except OSError as exc:
-                if exc.errno != errno.EEXIST:
-                    raise
-                number += 1
-    finally:
+    resolved_backlog = os.path.realpath(backlog)
+    real_repo = os.path.realpath(repo)
+    if os.path.commonpath([resolved_backlog, real_repo]) != real_repo:
         os.close(dir_fd)
+        raise SystemExit(f"{backlog} resolves outside {repo}")
+    opened, checked = os.fstat(dir_fd), os.stat(resolved_backlog)
+    if (opened.st_dev, opened.st_ino) != (checked.st_dev, checked.st_ino):
+        os.close(dir_fd)
+        raise SystemExit(f"{backlog} resolves outside {repo}")
+    return dir_fd
+
+
+def _claim_number(dir_fd: int, repo: Path, backlog: Path, slug: str) -> Path:
+    """Lock the backlog dir and exclusively create the next free numbered file."""
+    # Writers with different slugs never collide on a file name, so the
+    # exclusive create alone cannot keep them off one number. Serialize the
+    # scan-and-create on a lock held on the backlog/ directory itself,
+    # which leaves no lock file behind.
+    fcntl.flock(dir_fd, fcntl.LOCK_EX)
+    number = max(claimed_numbers(repo), default=0) + 1
+    for _ in range(MAX_ATTEMPTS):
+        name = f"{number:05d}-{slug}-v1.md"
+        try:
+            # Exclusive create still guards against a writer that does not
+            # take the lock (a hand-made file, another tool).
+            os.close(
+                os.open(
+                    name,
+                    os.O_CREAT | os.O_EXCL | os.O_WRONLY | os.O_NOFOLLOW,
+                    0o644,
+                    dir_fd=dir_fd,
+                )
+            )
+            return backlog / name
+        except OSError as exc:
+            if exc.errno != errno.EEXIST:
+                raise
+            number += 1
     raise SystemExit(f"no free PRD number after {MAX_ATTEMPTS} attempts from {number}")
 
 
-def main(argv: list[str]) -> int:
-    if len(argv) != 3:
-        print("usage: allocate_prd_number.py <repo> <slug>", file=sys.stderr)
-        return 2
+def claim(repo: Path, slug: str) -> Path:
+    """Create an empty PRD file at the next free number and return its path."""
+    if not SLUG_RE.fullmatch(slug):
+        raise SystemExit(f"slug must be kebab-case, got {slug!r}")
 
-    repo = Path(argv[1]).resolve()
-    if not repo.is_dir():
-        print(
-            f"allocate_prd_number: {repo} is not the top level of a git work tree",
-            file=sys.stderr,
-        )
-        return 2
+    backlog = repo / "docs" / "dev" / "project-management" / "prds" / "backlog"
+    backlog.mkdir(parents=True, exist_ok=True)
+    dir_fd = _open_backlog_dir_fd(backlog, repo)
+    try:
+        return _claim_number(dir_fd, repo, backlog, slug)
+    finally:
+        os.close(dir_fd)
 
+
+def _repo_worktree_error(repo: Path) -> str | None:
+    """Return an error message if repo isn't a git work tree top level, else None."""
     env = {
         key: value
         for key, value in os.environ.items()
@@ -138,11 +140,7 @@ def main(argv: list[str]) -> int:
         env=env,
     )
     if result.returncode != 0 or Path(result.stdout.strip()).resolve() != repo:
-        print(
-            f"allocate_prd_number: {repo} is not the top level of a git work tree",
-            file=sys.stderr,
-        )
-        return 2
+        return f"allocate_prd_number: {repo} is not the top level of a git work tree"
 
     backlog = repo / "docs" / "dev" / "project-management" / "prds" / "backlog"
     if backlog.exists():
@@ -150,10 +148,26 @@ def main(argv: list[str]) -> int:
     else:
         resolved_backlog = backlog.parent.resolve() / backlog.name
     if os.path.commonpath([str(resolved_backlog), str(repo)]) != str(repo):
+        return f"allocate_prd_number: {backlog} resolves outside {repo}"
+    return None
+
+
+def main(argv: list[str]) -> int:
+    if len(argv) != 3:
+        print("usage: allocate_prd_number.py <repo> <slug>", file=sys.stderr)
+        return 2
+
+    repo = Path(argv[1]).resolve()
+    if not repo.is_dir():
         print(
-            f"allocate_prd_number: {backlog} resolves outside {repo}",
+            f"allocate_prd_number: {repo} is not the top level of a git work tree",
             file=sys.stderr,
         )
+        return 2
+
+    error = _repo_worktree_error(repo)
+    if error is not None:
+        print(error, file=sys.stderr)
         return 2
 
     try:
