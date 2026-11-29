@@ -62,15 +62,17 @@ def _open_backlog_dir_fd(backlog: Path, repo: Path) -> int:
         if exc.errno in (errno.ELOOP, errno.ENOTDIR):
             raise SystemExit(f"{backlog} resolves outside {repo}")
         raise
-    resolved_backlog = os.path.realpath(backlog)
-    real_repo = os.path.realpath(repo)
-    if os.path.commonpath([resolved_backlog, real_repo]) != real_repo:
+    try:
+        resolved_backlog = os.path.realpath(backlog)
+        real_repo = os.path.realpath(repo)
+        if os.path.commonpath([resolved_backlog, real_repo]) != real_repo:
+            raise SystemExit(f"{backlog} resolves outside {repo}")
+        opened, checked = os.fstat(dir_fd), os.stat(resolved_backlog)
+        if (opened.st_dev, opened.st_ino) != (checked.st_dev, checked.st_ino):
+            raise SystemExit(f"{backlog} resolves outside {repo}")
+    except BaseException:
         os.close(dir_fd)
-        raise SystemExit(f"{backlog} resolves outside {repo}")
-    opened, checked = os.fstat(dir_fd), os.stat(resolved_backlog)
-    if (opened.st_dev, opened.st_ino) != (checked.st_dev, checked.st_ino):
-        os.close(dir_fd)
-        raise SystemExit(f"{backlog} resolves outside {repo}")
+        raise
     return dir_fd
 
 
