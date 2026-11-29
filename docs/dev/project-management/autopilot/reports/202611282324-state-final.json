@@ -1,0 +1,182 @@
+{
+  "phase": "done",
+  "next_phase": "",
+  "schema_version": 1,
+  "batch": {
+    "id": "202611282324",
+    "mode": "autopilot",
+    "completed_prds": [
+      {
+        "filename": "00044-split-long-snapshot-and-allocator-functions-v1.md",
+        "cycles": 2,
+        "autonomous_decisions": 9,
+        "escalated_decisions": 0,
+        "tasks_completed": 5,
+        "tasks_total": 5,
+        "lane": "fast-track",
+        "lane_reason": "uncardable",
+        "lane_effective": "full",
+        "lane_escalated": null
+      }
+    ],
+    "plugin_versions": {
+      "aegis@buvis-plugins": "0.4.1",
+      "warden@buvis-plugins": "0.14.1"
+    },
+    "parks_consecutive": 0,
+    "minted_stubs": [
+      "00045-triage-r1-the-prd-must-have-of-at-least-25-lowe-v1.md",
+      "00046-triage-r1-173cb45-v1.md",
+      "00047-triage-task-1-2-acceptance-evidence-is-still-in-v1.md"
+    ],
+    "catchup_completed_at": "2026-11-29T00:00:20Z",
+    "catchup_head_sha": "dd10e9095ac262edd728cea260da8ba61e63c4f8"
+  },
+  "prd": "00044-split-long-snapshot-and-allocator-functions-v1.md",
+  "catchup_mode": "run",
+  "doubt_reviewer": "codex",
+  "consensus_engine": "legacy",
+  "session_model": "sonnet",
+  "rework_cap": 2,
+  "lane": "fast-track",
+  "lane_reason": "uncardable",
+  "lane_effective": "full",
+  "tasks_total": 0,
+  "tasks_completed": 0,
+  "cycle": 2,
+  "phases_completed": [
+    "review"
+  ],
+  "replan_count": 0,
+  "applied_review_batches": [
+    "/Users/bob/git/src/github.com/buvis/claude-agoge/docs/dev/project-management/reviews/00043-split-oversized-snapshot-test-modules-v1-review-1.md::decision-gate",
+    "/Users/bob/git/src/github.com/buvis/claude-agoge/docs/dev/project-management/reviews/00044-split-long-snapshot-and-allocator-functions-v1-review-1.md::decision-gate",
+    "/Users/bob/git/src/github.com/buvis/claude-agoge/docs/dev/project-management/reviews/00044-split-long-snapshot-and-allocator-functions-v1-review-2.md::decision-gate",
+    "/Users/bob/git/src/github.com/buvis/claude-agoge/docs/dev/project-management/reviews/00044-split-long-snapshot-and-allocator-functions-v1-review-2.md::tail-sweep"
+  ],
+  "contract_card": "step: 00044 Tail sweep finalized. Task 5 (R1 cycle-2 medium) completed via micro lane; full suite 300 passed/2 skipped matches baseline. phase-done --outcome converged applied: phase/next_phase now \"done\".\n\ninvariants: next session runs Phase 9 (references/phase-done.md) for PRD 00044, skipping Phases 4-6 via the loop-level skip. review_lenses already recorded (consensus/blind/doubt/ui done, fable lost - unchanged from cycle 2). Pat's step-5.7 review on task 5 failed both attempts with OAuth session expired (sonnet-run.sh); recorded as review: \"failed:infra_auth\" on the attempt - never blocks the batch, PRD-level lenses already covered this finding (ALICE, BOB) in cycle 2.\n\nnext: Phase 9 finalize for PRD 00044-split-long-snapshot-and-allocator-functions-v1.md.",
+  "prd_budget_since": "2026-11-28T23:57:50Z",
+  "design_mode": "skipped",
+  "loop_entry": {
+    "entered_by": "loop",
+    "prd": "00044-split-long-snapshot-and-allocator-functions-v1.md",
+    "result": {
+      "stop": "lane",
+      "detail": "lane: fast-track (card_sized)",
+      "prd": "00044-split-long-snapshot-and-allocator-functions-v1.md",
+      "source": "backlog",
+      "parked": null,
+      "custody_pending": 0,
+      "lane_effective": "fast-track",
+      "catchup": null,
+      "design": null,
+      "resume_target": "build: catchup then planning",
+      "batch": "open"
+    }
+  },
+  "catchup_probe": {
+    "batch_id": "202611282324",
+    "gh": "ok",
+    "engram": "ok",
+    "checked_at": "2026-11-28T23:58:55Z"
+  },
+  "work_start_sha": "dd10e9095ac262edd728cea260da8ba61e63c4f8",
+  "tasks": [],
+  "review_lenses": {
+    "consensus": "done",
+    "blind": "done",
+    "doubt": "done",
+    "ui": "done",
+    "fable": "lost"
+  },
+  "doubts_rubric_verdicts": [
+    {
+      "rule_id": "D1",
+      "verdict": "pass"
+    },
+    {
+      "rule_id": "D2",
+      "verdict": "pass"
+    },
+    {
+      "rule_id": "D3",
+      "verdict": "pass"
+    },
+    {
+      "rule_id": "D4",
+      "verdict": "pass"
+    },
+    {
+      "rule_id": "D5",
+      "verdict": "pass"
+    }
+  ],
+  "autonomous_decisions": [
+    {
+      "issue": "R1: take_snapshot reorders its git calls (for-each-ref and submodule recursion moved after the untracked and ignored scans, into the dict literal), against the PRD Risk section",
+      "severity": "high",
+      "cycle": 1,
+      "action": "auto-fix: restore the original call order with named locals before the dict literal",
+      "reason": "3/4 consensus; fix is a statement reordering with no signature, type or schema change"
+    },
+    {
+      "issue": "R2: _open_backlog_dir_fd leaks dir_fd when realpath, commonpath, fstat or stat raises, where the original claim() closed it in one finally",
+      "severity": "medium",
+      "cycle": 1,
+      "action": "auto-fix: close the fd on every exceptional exit",
+      "reason": "3/4 consensus; clear mechanical fix restoring the original try/finally guarantee"
+    },
+    {
+      "issue": "R3, R4, R5, R6, R7 and R8: six single-voice [1/4] medium and low findings from this cycle",
+      "severity": "low",
+      "cycle": 1,
+      "action": "discard, recorded in the settled-decisions ledger",
+      "reason": "single-voice Medium or Low is discarded by the decision gate; R6 is additionally already satisfied by the reproduced baseline counts, R7 is pinned by the existing fixture suite, and R8 is out of this PRD's scope by the reviewer's own words"
+    },
+    {
+      "cycle": 1,
+      "issue": "take_snapshot changes the order of its git calls, which the PRD's Risk section names as the thing to avoid. The original ran symbolic-ref, rev-parse, for-each-ref, worktree list, then the submodule recursion (ls-files --stage plus recursive take_snapshot), untracked, ignored, and finally the dict's config, index, dirty and gitdir. The new code runs symbolic-ref, rev-parse, worktree list, untracked, ignored, and then evaluates refs, config, submodules and index inside the dict literal. for-each-ref moves after the untracked and ignored scans. The submodule recursion moves after the parent's untracked and ignored scans and after config. Snapshot JSON for a quiet repo stays the same, but which Fail surfaces first on a broken repo can change, and a repo changing mid-snapshot is now sampled at different points. The fix is to compute refs and submodules as named locals in the original order, before untracked, and keep the dict literal free of side-effecting calls.",
+      "severity": "high",
+      "action": "auto-fixed",
+      "reason": "fixed by review-close"
+    },
+    {
+      "cycle": 1,
+      "issue": "_open_backlog_dir_fd leaks dir_fd on any exception other than the two SystemExit paths it closes explicitly. The original wrapped the realpath, commonpath, fstat and stat checks in try/finally with os.close(dir_fd). os.stat(resolved_backlog) can raise FileNotFoundError or OSError if the directory is swapped or removed after the open. os.path.commonpath can raise ValueError. Either one now leaks the fd, because claim() only enters its try/finally after this helper returns. The fix is to wrap the checks in try/except BaseException with os.close(dir_fd) and a re-raise, or to use try/finally with a success flag. This is a small behavior change, and the PRD requires none.",
+      "severity": "medium",
+      "action": "auto-fixed",
+      "reason": "fixed by review-close"
+    },
+    {
+      "issue": "R1 cycle 2: take_snapshot evaluates _gitdir_files before the untracked fingerprint comprehension, inverting the original order of two non-git steps and changing which Fail surfaces first",
+      "severity": "medium",
+      "cycle": 2,
+      "action": "auto-fix",
+      "reason": "medium with a clear mechanical fix (hoist untracked_fingerprints to a local before gitdir); 2/4 consensus, swept by the tail sweep"
+    },
+    {
+      "issue": "R2 cycle 2: full-suite pass/skip counts not compared to the baseline because the gate block reported counts unavailable",
+      "severity": "low",
+      "cycle": 2,
+      "action": "discard",
+      "reason": "single-voice; and answered this cycle - the full suite ran at HEAD 9b2ceab with 300 passed, 2 skipped, identical to the dd10e909 baseline"
+    },
+    {
+      "issue": "R3 cycle 2: _open_backlog_dir_fd uses except BaseException instead of the original single try/finally",
+      "severity": "low",
+      "cycle": 2,
+      "action": "discard",
+      "reason": "single-voice; the reviewer itself judges it behavior-equivalent and in scope - it is the cycle 1 R2 fd-leak fix this gate asked for"
+    },
+    {
+      "cycle": 2,
+      "issue": "The R1 rework moved `_gitdir_files(repo)` out of the dict literal, so it now runs before `untracked_fingerprints`. In the original, the fingerprint comprehension ran first, then gitdir. No git call moves, because `_fingerprint` only stats and reads files. But when both steps would raise `Fail` (an unreadable untracked file and a failing gitdir walk or rev-parse), a different reason now surfaces first. Fix: compute `untracked_fingerprints = {path: _fingerprint(repo, path) for path in untracked}` as a local before `gitdir = _gitdir_files(repo)`, then use it in the dict. This restores the original order exactly and keeps `take_snapshot` under 50 lines (now 39).",
+      "severity": "medium",
+      "action": "auto-fixed",
+      "reason": "fixed by review-close"
+    }
+  ],
+  "rework_task_ids": [
+    "5"
+  ]
+}

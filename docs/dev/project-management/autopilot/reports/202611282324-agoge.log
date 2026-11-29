@@ -1,0 +1,39 @@
+I have the report format. Five lanes are running: walter, heidi, wendy, peggy and trudy. I'll continue with the audit, the dedup and the report when they finish.
+
+Heidi is done and reported 4 findings. Four lanes are still running: walter, wendy, peggy and trudy.
+
+Wendy is done and reported 2 LOW findings. Walter, peggy and trudy are still running.
+
+Walter is done and reported 4 LOW findings. The refactor parity checks found no regression. Peggy and trudy are still running.
+
+Trudy is done and reported 6 findings. The worst is a MEDIUM: a file swapped for a fifo can make snapshot hang. Only peggy is still running.
+
+Done. The agoge run on `claude-agoge` (branch master, HEAD 7336329) found 16 defects. The report is committed as b0394c3 and waits for you to walk it.
+
+- **Result:** 16 findings: 4 MEDIUM and 12 LOW, all confirmed by a real run of the tool. I downgraded none.
+- **The 00044 refactor changed no behaviour.** Before and after the split, the outputs on a repo with every violation kind were identical, and so were the cost counts. Every finding already existed before PRDs 00041-00044.
+- **MEDIUM findings:**
+  1. `snapshot` can hang forever if a file is swapped for a fifo during the check (also in the 11-25 report).
+  2. A repo with split index turned on fails the run as "changed" after a plain `git status`.
+  3. A `GIT_CONFIG_COUNT` config setting in the environment can hide edits to untracked files.
+  4. Running the tests in-process cannot reach PRD 00041's 25% time cut. About 4,700 git process starts take most of the suite time.
+- **Repeats:** findings 1, 5 and 6 repeat the 2026-11-25 report, which nobody has walked yet.
+- **Security lane:** the `Authorization:` line in the profile allowed it. `--authorized autoclaude-drain` was also passed, but the profile wins when both are present.
+- **Verification:**
+  - The repo was unchanged after recon and after the lanes (both checks exited 0).
+  - The human-owned pins section of the profile is byte-identical (cksum 3437617607 before and after).
+  - Tests: ruff clean, pytest 300 passed, 2 skipped (APFS rejects non-UTF-8 file names).
+- **Not done:**
+  - No regression tests were written: the working tree was dirty and the run was unattended.
+  - Not run: CI on ubuntu, `/run-agoge` end to end, and `dev/bin/release`.
+  - The seven scratch folders are still in `/tmp` and `$TMPDIR`. The report lists them.
+
+Report: `docs/dev/project-management/audit-results/agoge-2026-11-29.md` (JSON copy beside it).
+
+**Call to action**
+- Required: you walk the findings.
+  1. Run `/run-agoge --resume docs/dev/project-management/audit-results/agoge-2026-11-25.md`.
+  2. Run `/run-agoge --resume docs/dev/project-management/audit-results/agoge-2026-11-29.md`. Three of its findings repeat the 11-25 report, so give them the same decisions.
+- Follow-up:
+  - Finding 15: push master so that CI runs on the 35 unpushed commits. A push publishes them, so I did not do it.
+  - Delete the seven scratch folders the report lists. I left them because each `rm` needs your approval.
