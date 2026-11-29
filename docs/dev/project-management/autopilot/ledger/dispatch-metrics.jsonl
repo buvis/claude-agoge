@@ -970,3 +970,5 @@
 {"id":"385991c4","kind":"pat","task":"5","queued_at":1795913519,"prompt_bytes":5968}
 {"id":"385991c4","ended_at":1795913569,"elapsed_s":null,"outcome":"ok","detail":"closed-by: artifact"}
 {"kind":"handoff","site":"review","edge":"leave","at":1795913569,"phase":"done","prd":"00044-split-long-snapshot-and-allocator-functions-v1.md"}
+{"kind":"handoff","site":"done","edge":"resume","at":1795913595,"phase":"done","prd":"00044-split-long-snapshot-and-allocator-functions-v1.md"}
+{"kind":"handoff","site":"done","edge":"leave","at":1795913700,"phase":"done","prd":"00044-split-long-snapshot-and-allocator-functions-v1.md"}

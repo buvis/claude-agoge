@@ -48,7 +48,8 @@
       "type": "assumed-ambiguity",
       "question": "PRD Test Strategy says Add no tests; task Verify is mechanical (AST line-count + suite pass/skip parity), not new behavior - should Tess still write new tests before Ivan?",
       "assumption": "treat both tasks like the test-only/docs-only/config-only lane in work/SKILL.md step 3: skip Tess and Devon, give Ivan the task Verify and Acceptance criteria as the check file, and let the full suite comparison be the acceptance gate.",
-      "prd": "00044-split-long-snapshot-and-allocator-functions-v1.md"
+      "prd": "00044-split-long-snapshot-and-allocator-functions-v1.md",
+      "issue": "PRD Test Strategy says Add no tests; task Verify is mechanical (AST line-count + suite pass/skip parity), not new behavior - should Tess still write new tests before Ivan?"
     }
   ]
 }

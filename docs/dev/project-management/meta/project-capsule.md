@@ -29,9 +29,11 @@ Generated: 2026-11-25
 
 ## Active Work
 
-### Batch 202611282324 (open)
+### Batch 202611282324 (closed)
 - [x] 00043-split-oversized-snapshot-test-modules-v1.md (full lane, stalled cycle 2 of cap 2 on an unresolved HIGH classified as a rework regression from commit 173cb45; `autopilot cap-check` exited 1 with site `cap_regression`; parked in hold/, 3 triage stubs minted: 00045-00047)
-- [ ] 00044-split-long-snapshot-and-allocator-functions-v1.md (classified fast-track, card_sized; `cards_from_prd.py` exit 2 "the PRD names no test_*.py or test_*.sh file" - uncardable, falls back to full lane; design: skip)
+- [x] 00044-split-long-snapshot-and-allocator-functions-v1.md (classified fast-track, card_sized; `cards_from_prd.py` exit 2 "the PRD names no test_*.py or test_*.sh file" - uncardable, falls back to full lane; design: skip; 2 cycles)
+
+Observations: batch 202611282324 drained both backlog PRDs - 00043 parked to hold/ on a cap_regression stall (3 triage stubs minted), 00044 converged in 2 cycles. Pat's per-task step-5.7 review failed both attempts with OAuth session expired (sonnet-run.sh infra, not a code issue); never blocked the batch since PRD-level consensus/blind/doubt lenses already covered the same findings each cycle.
 
 ### Batch 202611232314 (closed)
 - [x] 00024-snapshot-slow-many-untracked-files-v1.md (fast-track, 1 card)
