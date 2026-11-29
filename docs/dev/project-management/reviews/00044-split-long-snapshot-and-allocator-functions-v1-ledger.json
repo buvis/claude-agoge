@@ -1,0 +1,50 @@
+[
+  {
+    "cycle": 1,
+    "disposition": "discarded",
+    "severity": "medium",
+    "issue": "`compare` checks untracked fields before structural fields, changing which error direct callers receive for an incomplete snapshot. For example, an empty `before` now raises `KeyError('untracked')` where it raised `KeyError('head')`. Evaluate structural, tracked, untracked, and ignored checks in that order, then compute `touched`.",
+    "file": "skills/run-agoge/scripts/target_snapshot.py:659",
+    "reason": "single-voice"
+  },
+  {
+    "cycle": 1,
+    "disposition": "discarded",
+    "severity": "medium",
+    "issue": "`main` and `_repo_worktree_error` each build the same worktree error. Put both worktree checks and their shared error in one helper, keeping the directory check before the Git call.",
+    "file": "skills/run-agoge/scripts/allocate_prd_number.py:120",
+    "reason": "single-voice"
+  },
+  {
+    "cycle": 1,
+    "disposition": "discarded",
+    "severity": "low",
+    "issue": "compare calls _untracked_violations first, out of source order, to get `touched` (a second return value) while the violation list still has to be concatenated in the original order. This is correct, but the tuple return and the out-of-order call make the flow less obvious. Document in a comment that call order does not affect violation order, or compute `touched` in its own small helper.",
+    "file": "skills/run-agoge/scripts/target_snapshot.py:544",
+    "reason": "single-voice"
+  },
+  {
+    "cycle": 1,
+    "disposition": "discarded",
+    "severity": "low",
+    "issue": "The reviewed revision reports 300 passed and 2 skipped. Compare those counts with the recorded full-suite result for `dd10e9095ac2` to establish the required parity.",
+    "file": "N/A",
+    "reason": "single-voice; also already satisfied - the build session recorded 300 passed, 2 skipped as the baseline and this cycle's gate reproduced it"
+  },
+  {
+    "cycle": 1,
+    "disposition": "discarded",
+    "severity": "low",
+    "issue": "Check the byte-identity requirement by replaying the existing snapshot and allocator CLI fixtures at both revisions and comparing snapshot files, stdout, and stderr byte for byte, with exit codes compared separately.",
+    "file": "N/A",
+    "reason": "single-voice; the existing suite already pins the snapshot JSON and CLI output for its fixtures"
+  },
+  {
+    "cycle": 1,
+    "disposition": "discarded",
+    "severity": "low",
+    "issue": "Both dispatch metric logs already exceed 800 lines at the start of their append hunks. Changing telemetry retention falls outside the two-script refactor.",
+    "file": "docs/dev/project-management/autopilot/dispatch-metrics.jsonl:932",
+    "reason": "single-voice; the reviewer itself places telemetry retention outside this PRD's scope"
+  }
+]
