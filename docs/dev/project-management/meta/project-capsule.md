@@ -128,7 +128,7 @@ Earlier topic (2026-11-09): 00009's title; hits were only the PRD itself plus on
 - 0 open issues, 0 open PRs (re-checked 2026-11-25).
 - Active branches (14d): `origin/master` only (last push 2026-11-17).
 - No GitHub releases; versions are git tags.
-- CI: `.github/workflows/test.yml` runs pytest. Last 5 `test` workflow runs on `master`/`v0.3.1` all `completed/success` (latest 2026-11-17); no failures recorded.
+- CI: `.github/workflows/test.yml` runs pytest. Newest `test` run on `master`: 48729334818 on b4f135b, success on macos-latest and ubuntu-latest (2026-12-11). It is the first run that covers PRDs 00041-00044. Earlier runs all `completed/success`; no failures recorded.
 
 ## Project Health
 
