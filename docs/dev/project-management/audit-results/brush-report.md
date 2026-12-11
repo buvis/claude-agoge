@@ -1,41 +1,41 @@
 # Brush report - claude-agoge
 
-- generated: 2026-12-11 00:00 | mode: quick | HEAD: bf8067e09384 | branch: master | unpushed: 0
-- phases: catchup SKIPPED (manual git/PR checks only) | git-hygiene OK | assess SKIPPED (quick) | backlog SKIPPED (quick) | agents-md SKIPPED (quick)
+- generated: 2026-12-11 | mode: full (phases 3-5 partial, see section 5) | HEAD: 44bb9c8 | branch: master | unpushed: 1 (behind origin/master by 1)
 
 ## 1. Done automatically (all reversible)
 
 | action | detail | undo |
 |---|---|---|
-| fetch | `git fetch --prune`, `git worktree prune` (no changes) | refetch |
-| purge-devtmp | 139 stale items from `docs/dev/tmp/` moved to `docs/dev/tmp/.trash/`; 20 live-linked and 1 fresh kept; 2 old trash batches emptied | mv back per `docs/dev/tmp/.trash/manifest.tsv` |
+| fetch | `git fetch --prune`: origin/master advanced to e4fe726; stale `origin/renovate/all-non-major-dependencies` pruned | refetch |
+| purge-devtmp | dry-run only: 0 to trash, 20 live-linked, 1 fresh; nothing to apply | none |
 
-Verification: `dev/bin/release-checks` passes (300 passed, 2 skipped: non-UTF-8 filenames unsupported on this filesystem).
+No dirty files, stashes, worktrees, local branches to delete, untracked junk, or gitignore gaps.
 
 ## 2. Decisions - mark [x] to approve, then run /brush apply
 
-- [x] BR-1 (branch-delete) sha=951401a age=32d - unmerged, no upstream, `fast-track/00009-...-c1`; PRD 00009 is in `prds/done`, patch ids differ from master (re-implemented) - cmd: `git branch -D fast-track/00009-integrity-check-misses-untracked-edits-v1-c1` - done 2026-12-11
-- [x] BR-2 (branch-delete) sha=d3dcc4a age=32d - unmerged, no upstream, `fast-track/00010-...-c1`; PRD 00010 is in `prds/done`, master carries its 00010 commits - cmd: `git branch -D fast-track/00010-snapshot-runs-repo-configured-programs-v1-c1` - done 2026-12-11
-
-Unchecked = skipped. Apply re-verifies sha/path first; stale items are skipped and noted.
+None.
 
 ## 3. Manual only - never executed by apply
 
-- MANUAL BR-3 (open-pr) PR #1 `renovate/configure` (Configure Renovate) open since 2026-12-05 - review and merge or close it yourself.
+- MANUAL BR-1 (unpushed/diverged) local master is 1 ahead (`44bb9c8 chore(hygiene): record deleted fast-track branches`) and 1 behind origin (`e4fe726`). Brush never pushes. Run `git pull --rebase` then `git push`.
+- MANUAL BR-2 (open-pr) `gh pr list` printed nothing, so PR #1 (Renovate config) from the earlier report is merged or closed. Nothing to do.
 
 ## 4. Phase digests
 
-- catchup: master equals origin/master; no dirty files, stashes, or worktrees; 1 open PR (Renovate config).
-- assess-evolution: not run (quick).
-- backlog: not run (quick). 18 PRDs in backlog (00048-00065), 2 in hold (00041, 00045). Run `/brush` (full) to review.
-- agents-md: not run (quick).
+- catchup: manual git/gh checks only (no dirty state, no PRs).
+- assess-evolution: not run (see section 5).
+- backlog (mechanical checks only): 18 PRDs (00048-00065), 2 in hold (00041, 00045). Last full review: `backlog-review-2026-11-17.md`.
+  - `check_links`: PRD 00060 line 52 cites `prds/done/00041-...` and `prds/done/00045-...` that do not exist yet. They are outputs of its own `git mv` task, so a forward reference, not a defect. PRD 00050 line 54 flags `20001-` (prose false positive).
+  - `ground_prd`: 430 ok, 66 declared-new, 18 unresolved. Examples: 00048 `LANG`/`LC_ALL` (env vars), 00050 `lexists` and `test_ignored_listing_crossing_cap_still_reports_file_removals`, 00051 `RecursionError` (stdlib). Needs a human look at 00050 test name only; the rest are non-symbols.
+- agents-md: AGENTS.md is 299 bytes (commands only). `.claude/CLAUDE.md` is local and untracked, with a stated delete condition (autopilot plugin newer than 0.10.0). No change made.
+- memory promotion: 3 memories (`fast-track-card-carries-problem-and-tasks-only`, `fast-track-lane-workarounds-autopilot-0-10-0`, `formatter-churn-after-edits`). None names a brush-governed skill fact missing from its skill body. Zero proposals.
 
 ## 5. Failures and skips
 
-- catchup, assess-evolution, backlog, agents-md: skipped to keep this pass light; no failures.
+- assess-evolution and the A-H lens review of review-prd-backlog were not run: they are multi-agent, token-heavy passes and the backlog was reviewed 2026-11-17. Run them on request.
+- The formatter memory says the repo has no formatter config; AGENTS.md now says to run ruff format before commits. Memory is stale; not edited.
 
 ## 6. How to continue
 
-1. Review section 2 and mark `[x]` on lines you approve (edit this file directly).
-2. Resume in this repo with: `/brush apply`.
-3. Section 3 items are yours to run by hand if wanted.
+1. Run `git pull --rebase`, then `git push` in this repo (BR-1).
+2. Optional: run `/review-prd-backlog` before the next `/run-autopilot`.
