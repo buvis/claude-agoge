@@ -5,7 +5,7 @@ model_tier_rationale: one dirs[:] prune with an exact exception, pinned by a wal
 ---
 # The git-dir walk enters the object store and other directories it never checks
 
-Source: agoge run 2026-11-25, finding 17 of 18 (LOW, verified, lane peggy), `docs/dev/project-management/audit-results/agoge-2026-11-25.md`. Decision: accepted, option 2 (prune `dirs[:]` only). The other two costs in the finding (the ignored listing above the cap, and three `ls-files --stage` runs per repo) stay as they are.
+Source: agoge run 2026-11-25, finding 17 of 18 (LOW, verified, lane peggy), `docs/dev/project-management/audit-results/agoge-2026-11-25.md`. Decision: accepted, option 2 (prune `dirs[:]` only). The other two costs in the finding (the ignored listing above the cap, and three `ls-files --stage` runs per repo) stay as they are. Also covers finding 16 of `agoge-2026-11-29.md` (each submodule level re-walks its descendants' git dirs), approved as one cluster on 2026-12-11.
 
 ## Problem
 
@@ -31,7 +31,7 @@ In `_gitdir_files`, when `root` is the common git dir itself, prune the walk bef
 - **Location**: `skills/run-agoge/scripts/target_snapshot.py`, `skills/run-agoge/scripts/test_target_snapshot_gitdir_limits.py`, `CHANGELOG.md`
 - **Responsibility**: walk only the git-dir directories that are fingerprinted.
 - **Exports**: none
-- New symbols: `test_gitdir_walk_does_not_descend_into_unchecked_directories`
+- New symbols: `test_gitdir_walk_does_not_descend_into_unchecked_directories`, `test_gitdir_walk_visits_each_directory_once_with_submodule`
 - **Risk**: a directory dropped from `GITDIR_UNCHECKED` later must also stop being pruned; the prune reads the same set, so it follows.
 
 ### Dependencies
@@ -51,6 +51,7 @@ From 10k to 100k loose objects: walk entries went from 10293 to 100293, and snap
 ### Phase 0: Fix
 - [ ] Add `test_gitdir_walk_does_not_descend_into_unchecked_directories` in `skills/run-agoge/scripts/test_target_snapshot_gitdir_limits.py`: copy `template_target`; write 20 files under `.git/objects/zz/`; record walked roots as in the Test Strategy; `_snap`; no recorded root equals or lies under `<target>/.git/objects`, `<target>/.git/refs` or `<target>/.git/logs` (compare with `os.path.realpath` on both sides) - Acceptance: `pytest -k gitdir_walk_does_not_descend_into_unchecked_directories` fails on the unmodified script.
 - [ ] In `_gitdir_files`, prune `dirs[:]` at the top of the git dir as written in the Solution (depends on: previous task) - Acceptance: `pytest -k gitdir_walk_does_not_descend_into_unchecked_directories` passes and `pytest skills/run-agoge/scripts/test_target_snapshot_repo_state.py` passes.
+- [ ] Add `test_gitdir_walk_visits_each_directory_once_with_submodule` in `skills/run-agoge/scripts/test_target_snapshot_gitdir_limits.py`, for `agoge-2026-11-29.md` finding 16 (an ancestor re-walks every descendant's git dir): copy `template_target_with_submodule`; record walked roots as in the Test Strategy, as `os.path.realpath` values; `_snap`; the recorded list has no duplicate (the submodule's own git dir, `<target>/.git/modules/sub`, is walked once, by the submodule's snapshot, and not again from the parent) (depends on: the prune task) - Acceptance: `pytest -k gitdir_walk_visits_each_directory_once_with_submodule` passes with the prune and fails when the prune line is removed.
 - [ ] Add the `CHANGELOG.md` entry under `[Unreleased]` `### Changed` as written in Requirements - Acceptance: `rg -F "no longer walks the git dir's object store" CHANGELOG.md` hits.
 
 ## Success Criteria
