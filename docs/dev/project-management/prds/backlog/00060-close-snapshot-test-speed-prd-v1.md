@@ -1,5 +1,6 @@
 ---
 design: skip
+model_tier_rationale: docs-only, one appended section and two file moves; no default_model floor is needed
 ---
 # Close the snapshot test speed goal with the measured evidence
 
@@ -48,7 +49,7 @@ the suite. Git execs cost at least 38 s. Wall times (HEAD 74.8 / 65.7 / 75.3 s, 
 ## Tasks
 
 ### Phase 0: Close
-- [ ] Append `## Closing evidence` to `docs/dev/project-management/prds/hold/00041-snapshot-tests-still-take-55-seconds-v1.md` with the evidence block from the Test Strategy and the sentence from Requirements - Acceptance: `rg -F "Closed without meeting the 25% goal" docs/dev/project-management/prds/hold/00041-snapshot-tests-still-take-55-seconds-v1.md` hits.
+- [ ] Append `## Closing evidence` to `docs/dev/project-management/prds/hold/00041-snapshot-tests-still-take-55-seconds-v1.md` with the evidence block from the Test Strategy and the sentence from Requirements. Premise: 00041 and 00045 are both still under `docs/dev/project-management/prds/hold/`; if either is not, skip both tasks and report - Acceptance: `rg -F "Closed without meeting the 25% goal" docs/dev/project-management/prds/hold/00041-snapshot-tests-still-take-55-seconds-v1.md` hits.
 - [ ] `git mv` 00041 and 00045 from `prds/hold/` to `prds/done/` (depends on: previous task) - Acceptance: `ls docs/dev/project-management/prds/done/00041-snapshot-tests-still-take-55-seconds-v1.md docs/dev/project-management/prds/done/00045-triage-r1-the-prd-must-have-of-at-least-25-lowe-v1.md` lists both files and neither is under `prds/hold/`.
 
 ## Success Criteria
