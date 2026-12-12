@@ -30,10 +30,8 @@ Verdict: the plan, if executed, serves the goal. Backlog 00048-00065 serves only
 - Cheapest direction: write a threat model that states which target states the snapshot must detect. Fail closed with exit 2 on anything outside it (already the contract). Then triage 00048-00065 against that line and hold those outside it.
 - Evidence: `git log --since=12.months --format=%s`, `wc -l`, backlog listing.
 
-### F2 - Med - lens 6 - duplicate tracked autopilot state (NEW)
-- `docs/dev/project-management/autopilot/{loop-metrics,dispatch-metrics}.jsonl` are byte-identical to `autopilot/ledger/` copies (checked with `cmp`, both pairs).
-- Two writers or a migration left both. Drift is certain once one stops being written.
-- Direction: find which path the autopilot plugin writes, delete the other with `git rm`.
+### F2 - WITHDRAWN - duplicate tracked autopilot state
+- The copies are intentional. The autopilot plugin keeps a GC-exempt `ledger/` mirror of `loop-metrics.jsonl` and `dispatch-metrics.jsonl` (`state-schema.md` lines 326 and 561). Verified 2026-12-11. No action.
 
 ### F3 - Low - lens 1 - stale project capsule (NEW)
 - `meta/project-capsule.md` is dated 2026-11-25. Its Component Boundaries list only two scripts and omit the 8 snapshot test files, `snapshot_fixtures.py` and `conftest.py`. It does not mention the 20000-file ignored cap or sampled fingerprints.
@@ -63,7 +61,6 @@ Verdict: the plan, if executed, serves the goal. Backlog 00048-00065 serves only
 | phase | item | action |
 |---|---|---|
 | P1 | F1 triage | Write a short threat-model note for the snapshot, then review 00048-00065 against it. Hold PRDs outside the line. Needs the owner's call on scope. |
-| P1 | F2 | `git rm` the unused duplicate metrics path. |
 | P2 | F5 | New PRD: seeded-defect fixture and attended run. Number after the surviving backlog items. |
 | hygiene | F3, F4 | Refresh capsule after P1. Fix the memory entry. |
 

@@ -1,6 +1,6 @@
 # Project Capsule: claude-agoge
 
-Generated: 2026-11-25
+Generated: 2026-11-25; refreshed 2026-12-11 (component boundaries only; Active Work not refreshed)
 
 ## Key Invariants
 
@@ -24,7 +24,8 @@ Generated: 2026-11-25
 - `skills/run-agoge/references/*-playbook.md` — browser, data, perf, security, authoring playbooks; `prd-emission.md`.
 - `skills/run-agoge/scripts/{target_snapshot,allocate_prd_number}.py` — the only executable code; stdlib-only, `git` binary dependency. `allocate_prd_number.py` WRITES into its repo arg (scratch repos only).
 - `agents/{walter,heidi,judy,wendy,peggy,trudy,olivia}.md` — seven charters, each with a `## Rules` section pointing at the scratch contract.
-- `skills/run-agoge/scripts/test_*.py` — 7 pytest suites; `uv run --directory skills/run-agoge/scripts --with pytest python -m pytest -q` (also the release gate, `dev/bin/release-checks`). Last known: 167 passed, 1 skipped (non-UTF-8 path round trip skips on macOS APFS, Errno 92).
+- `skills/run-agoge/scripts/test_*.py` — 12 pytest modules plus `conftest.py` and `snapshot_fixtures.py` (shared fixtures); snapshot tests are split by area (compare, fingerprint, gitdir limits, programs, repo state). `uv run --directory skills/run-agoge/scripts --with pytest python -m pytest -q` (also the release gate, `dev/bin/release-checks`). Last known: 300 passed, 2 skipped (non-UTF-8 filenames unsupported on this filesystem). Python scripts must be ruff-formatted (see AGENTS.md).
+- `target_snapshot.py` limits worth knowing: ignored-listing capped at 20000 files (`IGNORED_FILE_CAP`), untracked files above 64 MiB are sampled, not hashed whole (`SAMPLE_ABOVE`), snapshot `VERSION = 5`.
 - `dev/bin/release` needs sibling `../claude-plugins`, pulls, tags, pushes. Never run from a session.
 
 ## Active Work
