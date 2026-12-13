@@ -2,7 +2,7 @@
    1. agoge-2026-11-25.md: 15 accepted, 3 rejected. PRDs 00048-00058.
    2. agoge-2026-11-29.md: 12 accepted, 1 rejected. PRDs 00059-00065, plus a depth test added to 00057. Findings 1, 5 and 6 got the 1.1 decisions.
    3. Finding 4 became PRD 00060. It closes 00041 and 00045. No second PRD. See 2.1.
-2. Triage the deferred items (Session B, fresh session, no parallel step now)
+2. Triage the deferred items (Session B, fresh session, no parallel step now) DONE 2026-12-13.
    1. /autopilot:run-autopilot review-batch  (batch 202611282324). Five items are in prds/hold/: 00041, 00043, 00045, 00046, 00047.
       - 00041 + stub 00045: confirm "closed by PRD 00060". Do not write a second PRD. Do not close them by hand: 00060 moves them to done/ when it drains in step 3.
       - 00043 + stubs 00046, 00047: close (recommended). The split is complete: 302 tests collect, and the largest module has 721 lines.
