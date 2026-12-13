@@ -1,0 +1,30 @@
+{
+  "phase": "paused",
+  "next_phase": "paused",
+  "schema_version": 1,
+  "batch": {
+    "id": "202612131002",
+    "mode": "autopilot",
+    "completed_prds": [],
+    "plugin_versions": {
+      "aegis@buvis-plugins": "0.4.1",
+      "warden@buvis-plugins": "0.14.2"
+    }
+  },
+  "prd_budget_since": "2026-12-13T09:02:54Z",
+  "prd": "00048-non-utf8-filter-driver-still-runs-v1.md",
+  "catchup_mode": "run",
+  "design_mode": "skip",
+  "doubt_reviewer": "codex",
+  "consensus_engine": "legacy",
+  "session_model": "sonnet",
+  "rework_cap": 2,
+  "lane": "fast-track",
+  "lane_reason": "card_sized",
+  "lane_effective": "fast-track",
+  "pause_reason": {
+    "site": "host_fast_track_boundary",
+    "detail": "Code-selected fast-track lane requires same-build-session roster and lane_reviewed close (lane-fast-track.md steps 3-5), while autocodex host requires fresh build/review boundary and forbids completion review from implementation session. No authorized lane fallback or split fast-track transition is specified. No implementation dispatched. Resolve host lane adaptation or relaunch with _AUTOPILOT_LANES=off through attended Resume."
+  },
+  "contract_card": "step: bootstrap paused before implementation\ninvariants: code-selected fast-track; fresh build/review boundary; statectl sole writer\nnext: attended Resume after host fast-track boundary adaptation or explicit full-lane configuration"
+}
