@@ -11,8 +11,10 @@
 >>> 3. Drain the backlog with Autocodex
    There are 13 active PRDs in the 00048-00065 range. PRD 00048 is in wip. The other 12 are in backlog.
    PRDs 00054, 00057, 00058, 00061, and 00063 are on hold as recorded in `meta/snapshot-threat-model.md`. PRD 00062 can proceed while 00058 is on hold.
-   - [x] Clear the lane pause for PRD 00048 with attended Resume (`9027829`). The build is ready to start on the full lane.
-   - [ ] Run `_AUTOPILOT_LANES=off autocodex`. Complete 00048 before 00051. Keep completion review in a fresh session.
+   - [x] Clear the lane pause for PRD 00048 with attended Resume (`9027829`).
+   - [x] Restart Autocodex on the full lane. The build reached Phase 0 and paused at the host task-tool check (`8c75b49`).
+   - [ ] Define a patch-only scope for PRD 00048, then resolve the host task-tool check before resuming.
+   - [ ] Complete 00048 before 00051. Keep completion review in a fresh session.
    - [ ] After 00060 closes, verify that 00041 and 00045 are in done.
    - [ ] Verify that the batch drains and agoge writes a new report before step 4.
 4. Repeat steps 1-3 on the new report and batch until a walk accepts no finding and prds/backlog/ stays empty
