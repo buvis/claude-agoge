@@ -14,6 +14,8 @@
    - [x] Clear the lane pause for PRD 00048 with attended Resume (`9027829`).
    - [x] Restart Autocodex on the full lane. The build reached Phase 0 and paused at the host task-tool check (`8c75b49`).
    - [ ] Define a patch-only scope for PRD 00048, then resolve the host task-tool check before resuming.
+     PRD 00048 now uses inert regression tests (`ae37ded`).
+     Host contract patch awaits warrant approval (`11ef5167d816a3ea3f741d5ee90d9e3d`). Verify the patch before attended Resume.
    - [ ] Complete 00048 before 00051. Keep completion review in a fresh session.
    - [ ] After 00060 closes, verify that 00041 and 00045 are in done.
    - [ ] Verify that the batch drains and agoge writes a new report before step 4.
