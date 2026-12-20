@@ -3,15 +3,15 @@ design: skip
 default_model: opus
 model_tier_rationale: byte-level contract between git config output, surrogate-escaped names and the GIT_CONFIG_KEY environment
 ---
-# A filter driver whose name holds invalid UTF-8 bytes still runs during snapshot and compare
+# Disable filters with non-UTF-8 names during snapshot and compare
 
 Source: agoge run 2026-11-25, finding 1 of 18 (HIGH, verified, lane trudy), `docs/dev/project-management/audit-results/agoge-2026-11-25.md`. Decision: accepted, option 1 (discover on bytes).
 
 ## Problem
 
-`target_snapshot.py` promises never to run the target repo's filter programs. `_own_filter_overrides` finds the drivers with `git config --get-regexp '^filter\..*\.(clean|process|required)$'`. In a UTF-8 locale, git's regex does not match a key whose driver name holds an invalid UTF-8 byte (`filter.x\377y.clean`), so that driver gets no override and git runs it during `snapshot` and `compare`. Under `LC_ALL=C` the same regex matches and the driver is disabled.
+`target_snapshot.py` disables the target repository's filter drivers in both snapshot and compare. Git's locale-sensitive config search can omit names containing non-UTF-8 bytes, leaving those drivers without disabling overrides.
 
-A hostile target repo can make every agoge integrity check run a program of its choice. This is the attack path the 0.3.1 fix closed, and the 0.3.1 CHANGELOG claim ("no longer runs the repo's fsmonitor, clean or process filter programs") is false for such names.
+Scope: patch filter discovery, verify it with inert unit fixtures, and update the changelog.
 
 ## Solution
 
@@ -22,7 +22,7 @@ Update the `_own_filter_overrides` docstring: discovery is one unscoped `git con
 ## Requirements
 
 ### Must have
-- With `LANG=en_US.UTF-8` and `LC_ALL=en_US.UTF-8`, a clean filter named `x\xff<tag>` (required, mapped to `*.txt`, with a same-size edit pending) does not run during `snapshot` or `compare`.
+- Discovery emits disabling overrides for every declared driver, including names with non-UTF-8 bytes, regardless of locale.
 - Every existing test in `test_target_snapshot_programs.py` still passes.
 - `CHANGELOG.md` `[Unreleased]` `### Fixed`: `- **run-agoge**: target snapshot and compare no longer run a repo's filter driver whose name holds bytes that are not valid UTF-8`.
 
@@ -35,28 +35,20 @@ Update the `_own_filter_overrides` docstring: discovery is one unscoped `git con
 - **Location**: `skills/run-agoge/scripts/target_snapshot.py`, `skills/run-agoge/scripts/test_target_snapshot_programs.py`, `CHANGELOG.md`
 - **Responsibility**: find every filter driver the repo declares, whatever bytes its name holds.
 - **Exports**: none
-- New symbols: `test_snapshot_does_not_run_clean_filter_with_non_utf8_name`
-- **Risk**: `git config --list` output grows with the whole config, not only filter keys (small). A driver name with odd bytes must survive `GIT_CONFIG_KEY_<n>`; the test proves it on macOS, Linux CI is unverified until the first push.
+- New symbols: `test_filter_discovery_preserves_non_utf8_names`
+- **Risk**: `git config --list` reads all config keys. Assert that the disabling override keys retain the original driver bytes.
 
 ### Dependencies
-- filter discovery: No dependencies (foundation). Land this before PRD 00051, which sets `LC_ALL=C` for every git call and would turn this PRD's red test green on its own.
+- filter discovery: No dependencies. Land this before PRD 00051 as ordered in the worktree plan.
 
 ## Test Strategy
 
-The test mints the name at run time (`_driver()` principle), writes `.gitattributes` as bytes, passes the key to `git config` as `os.fsdecode(b"filter.x\xff" + tag + b".clean")`, and keeps the positive control `_assert_program_ran` so an inert fixture cannot pass. Evidence from the run:
-
-```
-The probe configured filter.x\377y.clean (pointing at a marker script) with required=true
-and attributed *.txt to it. After a same-size edit, `target_snapshot.py snapshot` returned
-rc=0 and the marker read `ran filter`. `compare` did the same. Under LC_ALL=C the marker
-stayed `none`. `_filter_overrides()` returned only `filter.lfs.*`. Controls `Ev.il`, `A=B`
-and `UPPER` were all blocked.
-```
+Mock `_run_git` at the discovery boundary. Return inert config key bytes for the list request and an empty result for the old search. Assert the exact disabling overrides, including byte preservation, and exclude unrelated keys. The new regression test must fail against the old implementation and pass with the patch. Use inert unit fixtures for mutation testing and review.
 
 ## Tasks
 
 ### Phase 0: Fix
-- [ ] Add `test_snapshot_does_not_run_clean_filter_with_non_utf8_name` in `skills/run-agoge/scripts/test_target_snapshot_programs.py`: copy `template_target`; set `LANG` and `LC_ALL` to `en_US.UTF-8` in the fixture env; driver name is the bytes `b"x\xff"` plus a random hex tag; write `.gitattributes` as bytes `*.txt filter=<driver>` and commit it; set `filter.<driver>.clean` to the `_marker` script and `filter.<driver>.required` to `true` (keys passed through `os.fsdecode`); make a same-size edit to `notes.txt`; call `_assert_program_ran`; then `_snap` and `_compare` must leave no marker log, and `_compare` exits 0 - Acceptance: `pytest -k non_utf8_name` fails on the unmodified script.
+- [ ] Add `test_filter_discovery_preserves_non_utf8_names` in `skills/run-agoge/scripts/test_target_snapshot_programs.py` using the mock in Test Strategy. Check the disabling overrides for both a non-UTF-8 name and an ordinary name. Acceptance: `pytest -k non_utf8_name` fails on the unmodified script.
 - [ ] In `_own_filter_overrides`, replace the `--get-regexp` call with `git config --includes --null --name-only --list` and select names in Python with `_FILTER_KEY_REGEX` after `os.fsdecode`; exit 0 is success, any other exit raises the existing `git config filter discovery failed: <detail>` failure; update its docstring (depends on: previous task) - Acceptance: `pytest -k non_utf8_name` passes and `pytest skills/run-agoge/scripts/test_target_snapshot_programs.py` passes.
 - [ ] Add the `CHANGELOG.md` entry under `[Unreleased]` `### Fixed`: `- **run-agoge**: target snapshot and compare no longer run a repo's filter driver whose name holds bytes that are not valid UTF-8` - Acceptance: `rg -F "filter driver whose name holds bytes that are not valid UTF-8" CHANGELOG.md` hits.
 
