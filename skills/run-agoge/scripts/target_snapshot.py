@@ -218,34 +218,28 @@ def _own_filter_overrides(repo: str) -> list[tuple[str, str]]:
     """Config overrides that disable every filter driver `repo` itself
     declares (not its submodules').
 
-    Discovery is one unscoped `git config --get-regexp`, so local, global,
-    system, worktree, included and matching conditional-include files all
-    count. Names are split on NUL and stripped of the `filter.` prefix and the
-    final `.<prop>` with `rsplit`, so a driver name containing `=`, a space or
-    a dot survives whole. Exit 1 means no matching key; any other non-zero exit
+    Discovery is one unscoped `git config --list`, so local, global, system,
+    worktree, included and matching conditional-include files all count. Keys
+    are matched here, not with `--get-regexp`, because git's own regexp search
+    omits names that are not valid UTF-8. Names are split on NUL and stripped
+    of the `filter.` prefix and the final `.<prop>` with `rsplit`, so a driver
+    name containing `=`, a space or a dot survives whole. Any non-zero exit
     fails closed to `Fail`.
     """
     found = _run_git(
         repo,
-        (
-            "config",
-            "--includes",
-            "--null",
-            "--name-only",
-            "--get-regexp",
-            _FILTER_KEY_REGEX,
-        ),
+        ("config", "--includes", "--null", "--name-only", "--list"),
         _STATIC_OVERRIDES,
         True,
     )
-    if found.returncode not in (0, 1):
+    if found.returncode != 0:
         reason = found.stderr.decode(errors="replace").strip().splitlines()
         detail = reason[0] if reason else f"exit {found.returncode}"
         raise Fail(f"git config filter discovery failed: {detail}")
     names = {
-        os.fsdecode(name)[len("filter.") :].rsplit(".", 1)[0]
-        for name in found.stdout.split(b"\0")
-        if name
+        key[len("filter.") :].rsplit(".", 1)[0]
+        for key in map(os.fsdecode, found.stdout.split(b"\0"))
+        if re.match(_FILTER_KEY_REGEX, key)
     }
     overrides: list[tuple[str, str]] = []
     for name in sorted(names):
