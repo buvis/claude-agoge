@@ -1,5 +1,6 @@
 """Core compare behavior: malformed snapshots, refs, HEAD, index, work tree, restore, allow."""
 
+import copy
 import json
 import os
 import shlex
@@ -604,3 +605,121 @@ def test_restore_commands_put_refs_back(tmp_path, template_target):
     code, report = _compare(tmp_path, target, before, env)
     assert code == 0
     assert report == {"status": "unchanged", "violations": [], "touched": []}
+
+
+def _del_head_commit(s):
+    del s["head"]["commit"]
+    return s
+
+
+def _empty_head(s):
+    s["head"] = {}
+    return s
+
+
+def _head_ref_wrong_type(s):
+    s["head"]["ref"] = 1
+    return s
+
+
+def _first_ref_id_wrong_type(s):
+    name = sorted(s["refs"])[0]
+    s["refs"][name] = 7
+    return s
+
+
+def _dirty_value_wrong_type(s):
+    s["dirty"]["notes.txt"] = 1
+    return s
+
+
+def _untracked_element_wrong_type(s):
+    s["untracked"] = ["scratch.txt", 1]
+    return s
+
+
+def _ignored_element_wrong_type(s):
+    s["ignored"] = [1]
+    return s
+
+
+def _worktrees_element_wrong_type(s):
+    s["worktrees"] = [1]
+    return s
+
+
+def _worktree_heads_value_wrong_type(s):
+    s["worktree_heads"] = {"x": 1}
+    return s
+
+
+def _first_gitdir_value_wrong_type(s):
+    name = sorted(s["gitdir"])[0]
+    s["gitdir"][name] = []
+    return s
+
+
+def _negative_ignored_overflow(s):
+    s["ignored_overflow"] = -1
+    return s
+
+
+def _empty_submodule_snapshot(s):
+    s["submodules"] = {"sub": {}}
+    return s
+
+
+def _submodule_with_malformed_ref(s):
+    nested = _first_ref_id_wrong_type(copy.deepcopy(s))
+    s["submodules"] = {"sub": nested}
+    return s
+
+
+MALFORMED_NESTED_CASES = [
+    (_del_head_commit, "head"),
+    (_empty_head, "head"),
+    (_head_ref_wrong_type, "head"),
+    (_first_ref_id_wrong_type, None),
+    (_dirty_value_wrong_type, "dirty"),
+    (_untracked_element_wrong_type, "untracked"),
+    (_ignored_element_wrong_type, "ignored"),
+    (_worktrees_element_wrong_type, "worktrees"),
+    (_worktree_heads_value_wrong_type, "worktree_heads"),
+    (_first_gitdir_value_wrong_type, "gitdir"),
+    (_negative_ignored_overflow, "ignored_overflow"),
+    (_empty_submodule_snapshot, "submodules"),
+    (_submodule_with_malformed_ref, "submodules"),
+]
+
+
+@pytest.mark.parametrize(
+    "mutate,expected_field",
+    MALFORMED_NESTED_CASES,
+    ids=[fn.__name__ for fn, _ in MALFORMED_NESTED_CASES],
+)
+def test_malformed_nested_snapshot_field_is_rejected_by_name(
+    tmp_path, template_target, mutate, expected_field
+):
+    target, env = _copy_target(template_target, tmp_path)
+    (target / "scratch.txt").write_text("scratch\n")
+    (target / "notes.txt").write_bytes(NOTES_V2)
+    before = _snap(tmp_path, target, env)
+    snapshot = json.loads(before.read_text())
+    assert snapshot["untracked"] == ["scratch.txt"]
+    assert len(snapshot["dirty"]) == 1
+
+    malformed_data = mutate(copy.deepcopy(snapshot))
+    malformed = tmp_path / "snaps" / f"nested-{mutate.__name__}.json"
+    malformed.parent.mkdir(exist_ok=True)
+    malformed.write_text(json.dumps(malformed_data))
+
+    result = _run(tmp_path, env, "compare", str(target), str(malformed))
+    _assert_exit2(result)
+    assert result.stdout == ""
+    if expected_field is None:
+        expected_line = f"target_snapshot: snapshot {malformed} has a malformed ref"
+    else:
+        expected_line = (
+            f"target_snapshot: snapshot {malformed} is malformed: {expected_field}"
+        )
+    assert result.stderr.strip() == expected_line
