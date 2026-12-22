@@ -24,9 +24,10 @@ Each linked worktree's HEAD and each initialized submodule's full state
 submodule (gitlink with no `.git` on disk) is unchecked, same as an unlisted
 worktree outside `worktree list`.
 
-Above 20000 ignored files, the snapshot records ignored directories only, plus
-the file count as `ignored_overflow`; a compare where either snapshot is over
-that cap checks only the removal of ignored directories, not of single files.
+Above 20000 ignored files, the snapshot records only the outermost ignored directories git reports,
+plus the file count as `ignored_overflow`, instead of every ignored file; `compare` checks each
+recorded ignored path by whether it still exists on disk, so a removed file or directory is reported
+whether or not either snapshot crossed that cap.
 
 Above 64 MiB a file is fingerprinted by its size and its first and last MiB,
 so a same-size edit in the middle of such a file is not detected.
@@ -643,14 +644,17 @@ def _untracked_violations(
     return violations, touched
 
 
-def _ignored_violations(before: dict, after: dict, allow: set[str]) -> list[dict]:
+def _ignored_violations(repo: str, before: dict, allow: set[str]) -> list[dict]:
+    """A before-recorded ignored path is reported once it no longer exists on
+    disk; whether either snapshot crossed `IGNORED_FILE_CAP` does not matter,
+    since that only changes which paths got recorded, not how removal of a
+    recorded path is detected.
+    """
     violations: list[dict] = []
-    for path in sorted(set(before["ignored"]) - set(after["ignored"])):
-        if (
-            "ignored_overflow" in before or "ignored_overflow" in after
-        ) and not path.endswith("/"):
+    for path in sorted(before["ignored"]):
+        if _allowed(path, allow):
             continue
-        if not _allowed(path, allow):
+        if not os.path.lexists(os.path.join(repo, path.rstrip("/"))):
             violations.append({"kind": "ignored-removed", "path": path})
     return violations
 
@@ -662,7 +666,7 @@ def compare(repo: str, before: dict, allow: set[str]) -> dict:
         _structural_violations(repo, before, after)
         + _tracked_violations(before, after, allow)
         + untracked_violations
-        + _ignored_violations(before, after, allow)
+        + _ignored_violations(repo, before, allow)
     )
     status = "changed" if violations else "unchanged"
     return {"status": status, "violations": violations, "touched": touched}

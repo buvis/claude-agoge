@@ -25,6 +25,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **run-agoge**: target snapshot now reports a directory symlink in the git dir that is added, removed, or retargeted
 - **run-agoge**: target snapshot and compare no longer run a repo's filter driver whose name holds bytes that are not valid UTF-8
 - **run-agoge**: target compare also rejects a snapshot whose nested fields, list entries or submodule snapshots are malformed, instead of passing it or crashing
+- **run-agoge**: target compare now reports a deleted ignored file or directory even when the ignored listing is over the cap, instead of hiding every removal once either snapshot crosses it
 
 ## [0.3.1] - 2026-11-16
 
