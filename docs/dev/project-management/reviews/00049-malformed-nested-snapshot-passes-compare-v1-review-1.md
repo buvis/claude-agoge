@@ -3,7 +3,7 @@ head_sha: fbcaea08a7fc206d85de4c61f82a1e8ff6d7470d
 reviewers: fanout, blake, eve, bob, carl
 ---
 
-## Alice
+## Fanout
 
 **00049-malformed-nested-snapshot-passes-compare-v1-c1**
 [ALICE] ✅ No issues found
