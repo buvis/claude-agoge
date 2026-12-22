@@ -381,6 +381,57 @@ def test_snapshot_handles_clean_filter_named_with_a_space(tmp_path, template_tar
     assert code == 0, report
 
 
+_LIST_REQUEST = {"config", "--includes", "--null", "--name-only", "--list"}
+
+
+def test_filter_discovery_preserves_non_utf8_names(monkeypatch):
+    keys = (
+        b"core.bare",
+        b"filter.plain.clean",
+        b"filter.plain.required",
+        b"filter.raw-\xff\xe9.name.process",
+        b"filter.smudge-only.smudge",
+        b"filter.clean",
+        b"remote.filter.origin.clean",
+    )
+
+    def fake_run_git(repo, args, overrides, allow_fail):
+        # git's own regexp search omits the names under test, so any request
+        # other than the unscoped list finds nothing.
+        if set(args) == _LIST_REQUEST:
+            stdout = b"".join(key + b"\0" for key in keys)
+            return subprocess.CompletedProcess(args, 0, stdout, b"")
+        return subprocess.CompletedProcess(args, 1, b"", b"")
+
+    monkeypatch.setattr(target_snapshot, "_run_git", fake_run_git)
+
+    overrides = target_snapshot._own_filter_overrides("inert-repo")
+
+    # Compare bytes, the form in which git receives the keys: a replaced or
+    # dropped byte would disable a driver that does not exist.
+    assert [(os.fsencode(key), value) for key, value in overrides] == [
+        (b"filter.plain.clean", ""),
+        (b"filter.plain.process", ""),
+        (b"filter.plain.required", "false"),
+        (b"filter.raw-\xff\xe9.name.clean", ""),
+        (b"filter.raw-\xff\xe9.name.process", ""),
+        (b"filter.raw-\xff\xe9.name.required", "false"),
+    ]
+
+
+@pytest.mark.parametrize("returncode", [1, 128])
+def test_non_utf8_name_discovery_fails_closed_on_nonzero_exit(monkeypatch, returncode):
+    # Listing has no "no match" exit, so exit 1 is a failure like any other.
+    def fake_run_git(repo, args, overrides, allow_fail):
+        return subprocess.CompletedProcess(args, returncode, b"", b"inert detail\n")
+
+    monkeypatch.setattr(target_snapshot, "_run_git", fake_run_git)
+
+    with pytest.raises(target_snapshot.Fail) as failure:
+        target_snapshot._own_filter_overrides("inert-repo")
+    assert str(failure.value) == "git config filter discovery failed: inert detail"
+
+
 def test_snapshot_does_not_run_required_process_filter(tmp_path, template_target):
     target, env = _copy_target(template_target, tmp_path)
     script, log = _marker(tmp_path, name="process.sh")
