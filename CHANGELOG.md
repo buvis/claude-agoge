@@ -24,6 +24,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **run-agoge**: PRD number allocator no longer writes outside the repo if the backlog path is swapped during the run
 - **run-agoge**: target snapshot now reports a directory symlink in the git dir that is added, removed, or retargeted
 - **run-agoge**: target snapshot and compare no longer run a repo's filter driver whose name holds bytes that are not valid UTF-8
+- **run-agoge**: target compare also rejects a snapshot whose nested fields, list entries or submodule snapshots are malformed, instead of passing it or crashing
 
 ## [0.3.1] - 2026-11-16
 

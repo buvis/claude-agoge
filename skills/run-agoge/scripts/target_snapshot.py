@@ -685,12 +685,10 @@ _REQUIRED_FIELD_TYPES = {
 }
 
 
-def _load(path: str, repo: str) -> dict:
-    try:
-        with open(path) as handle:
-            data = json.load(handle)
-    except (OSError, ValueError) as exc:
-        raise Fail(f"cannot read snapshot {path}: {exc}") from exc
+_OID_REGEX = r"[0-9a-f]{40}|[0-9a-f]{64}"
+
+
+def _check_shape(data: dict, path: str) -> None:
     if (
         not isinstance(data, dict)
         or type(data.get("version")) is not int
@@ -700,17 +698,51 @@ def _load(path: str, repo: str) -> dict:
     for key, expected_type in _REQUIRED_FIELD_TYPES.items():
         if key not in data or not isinstance(data[key], expected_type):
             raise Fail(f"snapshot {path} is malformed: {key}")
-    if "ignored_overflow" in data and type(data["ignored_overflow"]) is not int:
+    if "ignored_overflow" in data and (
+        type(data["ignored_overflow"]) is not int
+        or data["ignored_overflow"] <= IGNORED_FILE_CAP
+    ):
         raise Fail(f"snapshot {path} is malformed: ignored_overflow")
+    head = data["head"]
+    if "ref" not in head or "commit" not in head:
+        raise Fail(f"snapshot {path} is malformed: head")
+    ref, commit = head["ref"], head["commit"]
+    if not (ref is None or isinstance(ref, str)):
+        raise Fail(f"snapshot {path} is malformed: head")
+    if not isinstance(commit, str) or not re.fullmatch(_OID_REGEX, commit):
+        raise Fail(f"snapshot {path} is malformed: head")
+    for key in ("worktrees", "untracked", "ignored"):
+        if any(not isinstance(element, str) for element in data[key]):
+            raise Fail(f"snapshot {path} is malformed: {key}")
+    for key in ("worktree_heads", "dirty", "untracked_fingerprints", "gitdir"):
+        if any(not isinstance(value, str) for value in data[key].values()):
+            raise Fail(f"snapshot {path} is malformed: {key}")
     if any(p not in data["untracked_fingerprints"] for p in data["untracked"]):
         raise Fail(f"snapshot {path} is malformed: untracked_fingerprints")
-    if os.path.realpath(data["repo"]) != repo:
-        raise Fail(f"snapshot {path} belongs to another repo")
+    for submodule in data["submodules"].values():
+        try:
+            _check_shape(submodule, path)
+        except Fail:
+            raise Fail(f"snapshot {path} is malformed: submodules") from None
     for name, oid in data["refs"].items():
-        if not name.startswith("refs/") or not re.fullmatch(
-            r"[0-9a-f]{40}|[0-9a-f]{64}", oid
+        if (
+            not isinstance(name, str)
+            or not isinstance(oid, str)
+            or not name.startswith("refs/")
+            or not re.fullmatch(_OID_REGEX, oid)
         ):
             raise Fail(f"snapshot {path} has a malformed ref")
+
+
+def _load(path: str, repo: str) -> dict:
+    try:
+        with open(path) as handle:
+            data = json.load(handle)
+    except (OSError, ValueError) as exc:
+        raise Fail(f"cannot read snapshot {path}: {exc}") from exc
+    _check_shape(data, path)
+    if os.path.realpath(data["repo"]) != repo:
+        raise Fail(f"snapshot {path} belongs to another repo")
     return data
 
 
