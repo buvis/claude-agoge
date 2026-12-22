@@ -1,6 +1,6 @@
 {
-  "phase": "done",
-  "next_phase": "done",
+  "phase": "build",
+  "next_phase": "build",
   "schema_version": 1,
   "batch": {
     "id": "202612131002",
@@ -8,6 +8,18 @@
     "completed_prds": [
       {
         "filename": "00048-non-utf8-filter-driver-still-runs-v1.md",
+        "cycles": 1,
+        "autonomous_decisions": 0,
+        "escalated_decisions": 0,
+        "tasks_completed": 1,
+        "tasks_total": 1,
+        "lane": "fast-track",
+        "lane_reason": "card_sized",
+        "lane_effective": "fast-track",
+        "lane_escalated": null
+      },
+      {
+        "filename": "00049-malformed-nested-snapshot-passes-compare-v1.md",
         "cycles": 1,
         "autonomous_decisions": 0,
         "escalated_decisions": 0,
@@ -34,39 +46,9 @@
   "lane": "fast-track",
   "lane_reason": "card_sized",
   "lane_effective": "fast-track",
-  "tasks_total": 1,
-  "tasks_completed": 1,
-  "phases_completed": [
-    "review"
-  ],
+  "tasks_total": 0,
+  "tasks_completed": 0,
+  "phases_completed": [],
   "cycle": 1,
-  "replan_count": 0,
-  "prd_budget_since": "2026-12-22T21:49:41Z",
-  "design_mode": "skip",
-  "work_start_sha": "c14522932139dd847361d325c8e6f79587ea46e5",
-  "tasks": [
-    {
-      "name": "00049-malformed-nested-snapshot-passes-compare-v1-c1",
-      "id": "1",
-      "status": "completed",
-      "usage_at_start": 98931,
-      "calls_at_start": 13,
-      "started_at": 1797976225,
-      "attempts": [
-        {
-          "attempt": 1,
-          "model": "sonnet",
-          "outcome": "completed",
-          "review_cycle": null,
-          "cause": null,
-          "implementor": "claude",
-          "preflight_outcome": null,
-          "pipeline": "full"
-        }
-      ],
-      "usage_at_done": 357461,
-      "calls_at_done": 177,
-      "done_at": 1797977685
-    }
-  ]
+  "replan_count": 0
 }
