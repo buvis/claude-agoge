@@ -972,3 +972,24 @@
 {"kind":"handoff","site":"review","edge":"leave","at":1795913569,"phase":"done","prd":"00044-split-long-snapshot-and-allocator-functions-v1.md"}
 {"kind":"handoff","site":"done","edge":"resume","at":1795913595,"phase":"done","prd":"00044-split-long-snapshot-and-allocator-functions-v1.md"}
 {"kind":"handoff","site":"done","edge":"leave","at":1795913700,"phase":"done","prd":"00044-split-long-snapshot-and-allocator-functions-v1.md"}
+{"kind":"handoff","site":"build","edge":"resume","at":1797152574,"phase":"build","prd":"00048-non-utf8-filter-driver-still-runs-v1.md"}
+{"kind":"handoff","site":"build","edge":"resume","at":1797522919,"phase":"build","prd":"00048-non-utf8-filter-driver-still-runs-v1.md"}
+{"kind":"handoff","site":"build","edge":"resume","at":1797577664,"phase":"build","prd":"00048-non-utf8-filter-driver-still-runs-v1.md"}
+{"kind":"handoff","site":"build","edge":"resume","at":1797973319,"phase":"build","prd":"00048-non-utf8-filter-driver-still-runs-v1.md"}
+{"id":"43964e8c","kind":"fast-track:tess","task":"00048-non-utf8-filter-driver-still-runs-v1-c1","queued_at":1797973449,"prompt_bytes":105267}
+{"id":"43964e8c","ended_at":1797973520,"elapsed_s":71,"outcome":"ok","detail":null}
+{"id":"af16b680","kind":"fast-track:ivan","task":"00048-non-utf8-filter-driver-still-runs-v1-c1","queued_at":1797973536,"prompt_bytes":35597}
+{"id":"af16b680","ended_at":1797973616,"elapsed_s":80,"outcome":"ok","detail":null}
+{"id":"884e7189","kind":"fast-track:fanout","task":"00048-non-utf8-filter-driver-still-runs-v1-c1","queued_at":1797973816,"prompt_bytes":6148}
+{"id":"f49b47e9","kind":"fast-track:blake","task":"00048-non-utf8-filter-driver-still-runs-v1-c1","queued_at":1797973820,"prompt_bytes":7817}
+{"id":"0faf2f95","kind":"fast-track:eve","task":"00048-non-utf8-filter-driver-still-runs-v1-c1","queued_at":1797973823,"prompt_bytes":6317}
+{"id":"a2beddf3","kind":"fast-track:bob","task":"00048-non-utf8-filter-driver-still-runs-v1-c1","queued_at":1797973827,"prompt_bytes":9416}
+{"id":"f3150877","kind":"fast-track:carl","task":"00048-non-utf8-filter-driver-still-runs-v1-c1","queued_at":1797973830,"prompt_bytes":6599}
+{"id":"f3150877","ended_at":1797973974,"elapsed_s":144,"outcome":"error","detail":"exit 1: Model gemini-3.8-flash not available (copilot backend), retried once"}
+{"id":"884e7189","ended_at":1797973978,"elapsed_s":162,"outcome":"ok","detail":null}
+{"id":"f49b47e9","ended_at":1797974014,"elapsed_s":194,"outcome":"ok","detail":null}
+{"id":"a2beddf3","ended_at":1797974039,"elapsed_s":212,"outcome":"ok","detail":null}
+{"id":"6e5e4055","kind":"fast-track:bob","task":"00048-non-utf8-filter-driver-still-runs-v1-c1","queued_at":1797974121,"prompt_bytes":18007}
+{"id":"6e5e4055","ended_at":1797974141,"elapsed_s":20,"outcome":"ok","detail":null}
+{"id":"0faf2f95","ended_at":1797974698,"elapsed_s":875,"outcome":"ok","detail":null}
+{"kind":"handoff","site":"build","edge":"leave","at":1797974936,"phase":"done","prd":"00048-non-utf8-filter-driver-still-runs-v1.md"}

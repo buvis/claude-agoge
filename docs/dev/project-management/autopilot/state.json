@@ -1,6 +1,6 @@
 {
-  "phase": "build",
-  "next_phase": "build",
+  "phase": "done",
+  "next_phase": "done",
   "schema_version": 1,
   "batch": {
     "id": "202612131002",
@@ -21,6 +21,38 @@
   "rework_cap": 2,
   "lane": "fast-track",
   "lane_reason": "card_sized",
-  "lane_effective": "full",
-  "contract_card": "step: attended Resume complete for PRD 00048 under autoclaude (Claude host)\ninvariants: full lane, fresh completion review session\nnext: start the build gate at Phase 0"
+  "lane_effective": "fast-track",
+  "contract_card": "step: fast-track lane closed for PRD 00048 (lane_reviewed, 1 card committed) | invariants: next session is the done gate, finalize per phase-done.md | next: Phase 9 finalize (move PRD wip->done, render batch report/audit, check for more PRDs)",
+  "work_start_sha": "7a3c6689cac4ad2e5cbf9900e9bc3e3c187846ba",
+  "repo_root": "/Users/bob/git/src/github.com/buvis/claude-agoge",
+  "tasks": [
+    {
+      "name": "00048-non-utf8-filter-driver-still-runs-v1-c1",
+      "id": "1",
+      "status": "completed",
+      "usage_at_start": 120866,
+      "calls_at_start": 17,
+      "started_at": 1797973384,
+      "attempts": [
+        {
+          "attempt": 1,
+          "model": "opus",
+          "outcome": "completed",
+          "review_cycle": null,
+          "cause": null,
+          "implementor": "claude",
+          "preflight_outcome": null,
+          "pipeline": "full"
+        }
+      ],
+      "usage_at_done": 345304,
+      "calls_at_done": 172,
+      "done_at": 1797974898
+    }
+  ],
+  "tasks_total": 1,
+  "tasks_completed": 1,
+  "phases_completed": [
+    "review"
+  ]
 }
