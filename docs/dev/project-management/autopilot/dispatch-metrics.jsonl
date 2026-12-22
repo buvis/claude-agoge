@@ -995,3 +995,21 @@
 {"kind":"handoff","site":"build","edge":"leave","at":1797974936,"phase":"done","prd":"00048-non-utf8-filter-driver-still-runs-v1.md"}
 {"kind":"handoff","site":"done","edge":"resume","at":1797976103,"phase":"done","prd":"00048-non-utf8-filter-driver-still-runs-v1.md"}
 {"kind":"handoff","site":"done","edge":"leave","at":1797976157,"phase":"build","prd":"00048-non-utf8-filter-driver-still-runs-v1.md"}
+{"kind":"handoff","site":"build","edge":"resume","at":1797976181,"phase":"build","prd":"00049-malformed-nested-snapshot-passes-compare-v1.md"}
+{"id":"028bdd6c","kind":"fast-track:tess","task":"00049-malformed-nested-snapshot-passes-compare-v1-c1","queued_at":1797976289,"prompt_bytes":92243}
+{"id":"028bdd6c","ended_at":1797976429,"elapsed_s":140,"outcome":"ok","detail":null}
+{"id":"984b45f6","kind":"fast-track:ivan","task":"00049-malformed-nested-snapshot-passes-compare-v1-c1","queued_at":1797976471,"prompt_bytes":28759}
+{"id":"984b45f6","ended_at":1797976606,"elapsed_s":135,"outcome":"ok","detail":null}
+{"id":"503a08be","kind":"fast-track:fanout","task":"00049-malformed-nested-snapshot-passes-compare-v1-c1","queued_at":1797976807,"prompt_bytes":6257}
+{"id":"28ba1cea","kind":"fast-track:blake","task":"00049-malformed-nested-snapshot-passes-compare-v1-c1","queued_at":1797976810,"prompt_bytes":10253}
+{"id":"3ba92df6","kind":"fast-track:eve","task":"00049-malformed-nested-snapshot-passes-compare-v1-c1","queued_at":1797976813,"prompt_bytes":9501}
+{"id":"0859f169","kind":"fast-track:bob","task":"00049-malformed-nested-snapshot-passes-compare-v1-c1","queued_at":1797976817,"prompt_bytes":8807}
+{"id":"3d62c731","kind":"fast-track:carl","task":"00049-malformed-nested-snapshot-passes-compare-v1-c1","queued_at":1797976820,"prompt_bytes":6613}
+{"id":"3d62c731","ended_at":1797976962,"elapsed_s":142,"outcome":"error","detail":"exit 1: Model gemini-3.8-flash is not available (one retry also failed)"}
+{"id":"28ba1cea","ended_at":1797977118,"elapsed_s":308,"outcome":"ok","detail":null}
+{"id":"0859f169","ended_at":1797977120,"elapsed_s":303,"outcome":"ok","detail":null}
+{"id":"503a08be","ended_at":1797977210,"elapsed_s":403,"outcome":"ok","detail":null}
+{"id":"7c2c85ae","kind":"fast-track:bob","task":"00049-malformed-nested-snapshot-passes-compare-v1-c1","queued_at":1797977222,"prompt_bytes":21968}
+{"id":"7c2c85ae","ended_at":1797977269,"elapsed_s":47,"outcome":"ok","detail":null}
+{"id":"3ba92df6","ended_at":1797977468,"elapsed_s":655,"outcome":"ok","detail":null}
+{"kind":"handoff","site":"build","edge":"leave","at":1797977697,"phase":"done","prd":"00049-malformed-nested-snapshot-passes-compare-v1.md"}
