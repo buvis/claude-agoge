@@ -3,7 +3,7 @@ head_sha: ac5692505f4f44e5f38ee3ec81d44f63530eec74
 reviewers: fanout, blake, eve, bob
 ---
 
-## Alice
+## Fanout
 
 **00048-non-utf8-filter-driver-still-runs-v1-c1**
 `[ALICE] ✅ No issues found`. Rubric R1-R13 all pass (consensus review-fanout workflow, verdict APPROVE, 0 raw/unique/confirmed findings across 4 dimensions).
