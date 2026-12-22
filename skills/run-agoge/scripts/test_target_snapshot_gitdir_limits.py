@@ -479,7 +479,21 @@ def test_ignored_listing_at_cap_records_every_file(
     assert report["violations"] == [{"kind": "ignored-removed", "path": "x.log"}]
 
 
-def test_ignored_listing_crossing_cap_reports_no_file_removals(
+def test_ignored_file_deleted_while_crossing_cap_is_reported(
+    tmp_path, template_target, monkeypatch
+):
+    target, repo = _ignored_cap_target(tmp_path, template_target, monkeypatch, 3)
+    _write_files(target, "x.log", "vault/a.txt")
+    before = target_snapshot.take_snapshot(repo)
+    assert "ignored_overflow" not in before
+
+    _write_files(target, "cache/a.bin", "cache/b.bin", "cache/c.bin")
+    (target / "x.log").unlink()
+    report = target_snapshot.compare(repo, before, set())
+    assert report["violations"] == [{"kind": "ignored-removed", "path": "x.log"}]
+
+
+def test_ignored_listing_crossing_cap_still_reports_file_removals(
     tmp_path, template_target, monkeypatch
 ):
     target, repo = _ignored_cap_target(tmp_path, template_target, monkeypatch, 3)
@@ -493,11 +507,15 @@ def test_ignored_listing_crossing_cap_reports_no_file_removals(
     report = target_snapshot.compare(repo, before, set())
     assert report == {"status": "unchanged", "violations": [], "touched": []}
 
-    # The directory entry is still checked across the crossing.
+    # Removed ignored files are still named once the after snapshot overflows.
     shutil.rmtree(target / "vault")
     _write_files(target, "cache/a.bin", "cache/b.bin", "cache/c.bin", "cache/d.bin")
     report = target_snapshot.compare(repo, before, set())
-    assert report["violations"] == [{"kind": "ignored-removed", "path": "vault/"}]
+    assert report["violations"] == [
+        {"kind": "ignored-removed", "path": "vault/"},
+        {"kind": "ignored-removed", "path": "vault/a.txt"},
+        {"kind": "ignored-removed", "path": "vault/b.txt"},
+    ]
 
 
 def test_crossing_cap_keeps_nested_repo_dir_named_by_plain_listing(
@@ -512,6 +530,34 @@ def test_crossing_cap_keeps_nested_repo_dir_named_by_plain_listing(
     _write_files(target, "vault/c.txt")
     report = target_snapshot.compare(repo, before, set())
     assert report == {"status": "unchanged", "violations": [], "touched": []}
+
+
+def test_overflow_reports_only_outermost_ignored_directory_removal(
+    tmp_path, template_target, monkeypatch
+):
+    target, repo = _ignored_cap_target(tmp_path, template_target, monkeypatch, 3)
+    env = dict(os.environ)
+    _commit_gitignore(target, env, "vault/", "cache/", "*.log", "victim/", "build/")
+    _write_files(
+        target,
+        "vault/a.txt",
+        "vault/b.txt",
+        "vault/c.txt",
+        "vault/d.txt",
+        "victim/v.txt",
+        "build/keep.o",
+        "build/cache/c",
+    )
+    before = target_snapshot.take_snapshot(repo)
+    assert "ignored_overflow" in before
+
+    shutil.rmtree(target / "victim")
+    shutil.rmtree(target / "build" / "cache")
+    report = target_snapshot.compare(repo, before, set())
+    assert report["violations"] == [{"kind": "ignored-removed", "path": "victim/"}]
+
+    doc = re.sub(r"\s+", " ", target_snapshot.__doc__)
+    assert "outermost ignored directories git reports" in doc
 
 
 def test_v4_snapshot_refused_after_ignored_cap(
