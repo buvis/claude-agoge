@@ -1,13 +1,13 @@
 {
-  "phase": "paused",
-  "next_phase": "paused",
+  "phase": "build",
+  "next_phase": "build",
   "schema_version": 1,
   "batch": {
     "id": "202612131002",
     "mode": "autopilot",
     "completed_prds": [],
     "plugin_versions": {
-      "aegis@buvis-plugins": "0.4.1",
+      "aegis@buvis-plugins": "0.5.0",
       "warden@buvis-plugins": "0.14.2"
     }
   },
@@ -22,9 +22,5 @@
   "lane": "fast-track",
   "lane_reason": "card_sized",
   "lane_effective": "full",
-  "contract_card": "step: attended Resume complete for PRD 00048\ninvariants: full lane with _AUTOPILOT_LANES=off, fresh completion review session\nnext: start the build gate at Phase 0 with _AUTOPILOT_LANES=off",
-  "pause_reason": {
-    "site": "host_capability_gap",
-    "detail": "Installed run-autopilot Error Handling requires STOP when Task tools are unavailable. Native Task tools are not exposed in this host; statectl task lifecycle CLI exists, but an explicit adaptation of this stop condition is required before proceeding."
-  }
+  "contract_card": "step: attended Resume complete for PRD 00048 under autoclaude (Claude host)\ninvariants: full lane, fresh completion review session\nnext: start the build gate at Phase 0"
 }
