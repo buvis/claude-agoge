@@ -8,14 +8,15 @@
       - Closed 00043 and stubs 00046 and 00047. The split is complete: 302 tests collect, and the largest module has 721 lines.
       - 00044 test question: accept the assumption that was recorded.
    2. Make sure that git status shows a clean tree before step 3.
->>> 3. Drain the backlog with Autocodex
+>>> 3. Drain the backlog with autoclaude
    There are 13 active PRDs in the 00048-00065 range. PRD 00048 is in wip. The other 12 are in backlog.
    PRDs 00054, 00057, 00058, 00061, and 00063 are on hold as recorded in `meta/snapshot-threat-model.md`. PRD 00062 can proceed while 00058 is on hold.
    - [x] Clear the lane pause for PRD 00048 with attended Resume (`9027829`).
    - [x] Restart Autocodex on the full lane. The build reached Phase 0 and paused at the host task-tool check (`8c75b49`).
-   - [ ] Define a patch-only scope for PRD 00048, then resolve the host task-tool check before resuming.
-     PRD 00048 now uses inert regression tests (`ae37ded`).
-     Host contract patch awaits warrant approval (`11ef5167d816a3ea3f741d5ee90d9e3d`). Verify the patch before attended Resume.
+   - [x] Scope PRD 00048 to inert regression tests (`ae37ded`).
+   - [x] 2026-12-22: move the aegis pin to 0.5.0 and clear the Autocodex task-tool pause.
+     The Autocodex host patch (warrant `11ef5167d816a3ea3f741d5ee90d9e3d`) is not needed for autoclaude.
+   - [ ] Run `autoclaude`.
    - [ ] Complete 00048 before 00051. Keep completion review in a fresh session.
    - [ ] After 00060 closes, verify that 00041 and 00045 are in done.
    - [ ] Verify that the batch drains and agoge writes a new report before step 4.
@@ -29,10 +30,7 @@ Parallel: nothing now. If two sessions commit at the same moment, git can show a
 
 Keep: .claude/CLAUDE.md stays as a local, untracked file until the installed autopilot plugin is newer than 0.10.0.
 
-Done since the old plan (dropped):
-- The 15 deferred items of batch 202611232314: triaged on 2026-11-25 (3801ea5)
-- Stub 00042: merged into 00041
-- The 132 commits: pushed on 2026-11-25. The 39 commits since: pushed on 2026-12-11 (3a25f62)
-- The 4 uncommitted wrapper files: committed, and the tree is clean
-- The 00039 waiver (uv run ruff): information only, no action
-- Both agoge walks, and the capsule CI claim (11-29 finding 15)
+Done since the old plan (dropped): the 15 deferred items of batch 202611232314 (triaged 2026-11-25,
+3801ea5); stub 00042 (merged into 00041); the 132 commits (pushed 2026-11-25) and the 39 after them
+(pushed 2026-12-11, 3a25f62); the 4 wrapper files (committed); the 00039 waiver (uv run ruff, no
+action); both agoge walks and the capsule CI claim (11-29 finding 15).
