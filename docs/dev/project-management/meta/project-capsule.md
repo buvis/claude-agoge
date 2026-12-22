@@ -30,6 +30,23 @@ Generated: 2026-11-25; refreshed 2026-12-11 (component boundaries only; Active W
 
 ## Active Work
 
+### Batch 202612131002
+- [x] 00048-non-utf8-filter-driver-still-runs-v1.md (fast-track, card_sized, 1 card)
+- [ ] 00049-malformed-nested-snapshot-passes-compare-v1.md
+- [ ] 00050-ignored-deletion-hidden-by-overflow-v1.md
+- [ ] 00051-unreadable-untracked-directory-skipped-v1.md
+- [ ] 00052-snapshot-hangs-on-fifo-race-v1.md
+- [ ] 00053-linked-worktree-state-unchecked-v1.md
+- [ ] 00055-gitdir-error-names-wrong-path-v1.md
+- [ ] 00056-snapshot-format-break-unlabelled-v1.md
+- [ ] 00059-splitindex-sharedindex-false-violation-v1.md
+- [ ] 00060-close-snapshot-test-speed-prd-v1.md
+- [ ] 00062-allocator-error-messages-unclear-v1.md
+- [ ] 00064-git-error-names-wrong-command-v1.md
+- [ ] 00065-allow-path-forms-silently-ignored-v1.md
+
+Observations: 00048 fixed non-UTF-8 filter-driver-name discovery in run-agoge; no deferred decisions or doubts raised.
+
 ### Batch 202611282324 (closed)
 - [x] 00043-split-oversized-snapshot-test-modules-v1.md (full lane, stalled cycle 2 of cap 2 on an unresolved HIGH classified as a rework regression from commit 173cb45; `autopilot cap-check` exited 1 with site `cap_regression`; parked in hold/, 3 triage stubs minted: 00045-00047)
 - [x] 00044-split-long-snapshot-and-allocator-functions-v1.md (classified fast-track, card_sized; `cards_from_prd.py` exit 2 "the PRD names no test_*.py or test_*.sh file" - uncardable, falls back to full lane; design: skip; 2 cycles)
