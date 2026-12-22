@@ -11,7 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **run-agoge**: target snapshot stats each untracked file once and checks each directory for an escaping symlink once, so cost no longer multiplies with path depth
 - **run-agoge**: target snapshot fingerprints a file above 64 MiB by its size and its first and last MiB, so cost no longer grows with file bytes; an edit in the middle of such a file that keeps its size is not detected
-- **run-agoge**: target snapshot stops listing individual ignored files above 20000 (recording ignored directories and a file count instead), so the snapshot no longer grows with ignored files; older snapshots must be retaken (snapshot version 5)
+- **run-agoge**: target snapshot stops listing individual ignored files above 20000 (recording the outermost ignored directories and a file count instead, so removing a nested ignored directory is not reported), so the snapshot no longer grows with ignored files; older snapshots must be retaken (snapshot version 5)
 
 ### Fixed
 
@@ -25,7 +25,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **run-agoge**: target snapshot now reports a directory symlink in the git dir that is added, removed, or retargeted
 - **run-agoge**: target snapshot and compare no longer run a repo's filter driver whose name holds bytes that are not valid UTF-8
 - **run-agoge**: target compare also rejects a snapshot whose nested fields, list entries or submodule snapshots are malformed, instead of passing it or crashing
-- **run-agoge**: target compare now reports a deleted ignored file or directory even when the ignored listing is over the cap, instead of hiding every removal once either snapshot crosses it
+- **run-agoge**: target compare reports a deleted ignored file even when the run pushes the ignored count over 20000
 
 ## [0.3.1] - 2026-11-16
 

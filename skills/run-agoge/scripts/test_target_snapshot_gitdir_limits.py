@@ -518,6 +518,35 @@ def test_ignored_listing_crossing_cap_still_reports_file_removals(
     ]
 
 
+def test_ignored_dir_removal_not_masked_by_same_name_file_over_cap(
+    tmp_path, template_target, monkeypatch
+):
+    target, repo = _ignored_cap_target(tmp_path, template_target, monkeypatch, 3)
+    _write_files(target, "vault/a.txt", "vault/b.txt", "vault/c.txt", "vault/d.txt")
+    before = target_snapshot.take_snapshot(repo)
+    assert "ignored_overflow" in before
+
+    shutil.rmtree(target / "vault")
+    (target / "vault").write_text("not a directory\n")
+    report = target_snapshot.compare(repo, before, set())
+    assert report["violations"] == [{"kind": "ignored-removed", "path": "vault/"}]
+
+
+def test_ignored_file_replaced_by_directory_is_reported_removed(
+    tmp_path, template_target, monkeypatch
+):
+    target, repo = _ignored_cap_target(tmp_path, template_target, monkeypatch, 3)
+    _write_files(target, "x.log")
+    before = target_snapshot.take_snapshot(repo)
+    assert "ignored_overflow" not in before
+
+    (target / "x.log").unlink()
+    (target / "x.log").mkdir()
+    (target / "x.log" / "other").write_text("other\n")
+    report = target_snapshot.compare(repo, before, set())
+    assert report["violations"] == [{"kind": "ignored-removed", "path": "x.log"}]
+
+
 def test_crossing_cap_keeps_nested_repo_dir_named_by_plain_listing(
     tmp_path, template_target, monkeypatch
 ):
@@ -558,6 +587,7 @@ def test_overflow_reports_only_outermost_ignored_directory_removal(
 
     doc = re.sub(r"\s+", " ", target_snapshot.__doc__)
     assert "outermost ignored directories git reports" in doc
+    assert "not of single files or nested directories" in doc
 
 
 def test_v4_snapshot_refused_after_ignored_cap(
