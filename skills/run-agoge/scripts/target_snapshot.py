@@ -794,6 +794,22 @@ def _check_shape(data: dict, path: str) -> None:
             raise Fail(f"snapshot {path} has a malformed ref")
 
 
+def _normalize_allow(entry: str) -> str:
+    """A `--allow` entry, with any leading `./` components stripped.
+
+    Rejects an absolute path, a `.` component anywhere (including the bare
+    entry `.`), and a bare empty path.
+    """
+    if entry.startswith("/"):
+        raise Fail(f"--allow path must be relative: {entry}")
+    normalized = entry
+    while normalized.startswith("./"):
+        normalized = normalized[2:]
+    if normalized in ("", ".") or ".." in normalized.split("/"):
+        raise Fail(f"--allow path must not contain '.' or '..': {entry}")
+    return normalized
+
+
 def _load(path: str, repo: str) -> dict:
     try:
         with open(path) as handle:
@@ -819,7 +835,8 @@ def run(args: argparse.Namespace) -> int:
         except OSError as exc:
             raise Fail(f"cannot write {args.out}: {exc}") from exc
         return 0
-    report = compare(repo, _load(args.before, repo), set(args.allow))
+    allow = {_normalize_allow(entry) for entry in args.allow}
+    report = compare(repo, _load(args.before, repo), allow)
     print(json.dumps(report, indent=2))
     return 1 if report["violations"] else 0
 
