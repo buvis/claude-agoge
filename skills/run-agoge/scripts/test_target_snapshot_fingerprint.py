@@ -4,6 +4,8 @@ import json
 import os
 import shutil
 import subprocess
+import threading
+import time
 
 import pytest
 
@@ -538,3 +540,71 @@ def test_untracked_file_replaced_by_fifo_reads_as_removed(tmp_path, template_tar
         "An untracked path replaced by a fifo, socket or device reads as "
         "untracked-removed, because git does not list such files."
     ) in doc
+
+
+def _freeze_lstat(monkeypatch, path):
+    """Make `os.lstat(path)` keep answering with what `path` is right now."""
+    real_lstat = os.lstat
+    frozen = real_lstat(path)
+
+    def lstat(candidate, *args, **kwargs):
+        if candidate == str(path):
+            return frozen
+        return real_lstat(candidate, *args, **kwargs)
+
+    monkeypatch.setattr(os, "lstat", lstat)
+
+
+def test_fingerprint_does_not_hang_when_file_becomes_fifo_after_lstat(
+    tmp_path, monkeypatch
+):
+    path = tmp_path / "f"
+    path.write_bytes(b"regular\n")
+    _freeze_lstat(monkeypatch, path)
+    os.unlink(path)
+    os.mkfifo(path)
+
+    results = []
+    worker = threading.Thread(
+        target=lambda: results.append(target_snapshot._fingerprint(str(tmp_path), "f")),
+        daemon=True,
+    )
+    worker.start()
+    worker.join(timeout=5)
+    if worker.is_alive():
+        # Opening and closing the write end gives the blocked reader end of file.
+        writer = os.open(path, os.O_WRONLY | os.O_NONBLOCK)
+        time.sleep(1)
+        os.close(writer)
+        worker.join(timeout=5)
+        pytest.fail("hung")
+    assert results == ["special:10000"]
+
+
+@pytest.mark.parametrize(
+    ("swap", "expected"),
+    [
+        ("removed", "absent"),
+        ("symlink", "absent"),
+        ("other-file", "special:100000"),
+    ],
+)
+def test_fingerprint_does_not_read_a_path_swapped_after_lstat(
+    tmp_path, monkeypatch, swap, expected
+):
+    path = tmp_path / "f"
+    path.write_bytes(b"same bytes\n")
+    # Written while `f` still exists, so it cannot reuse the inode of `f`.
+    other = tmp_path / "other"
+    other.write_bytes(b"same bytes\n")
+    _freeze_lstat(monkeypatch, path)
+    if swap == "other-file":
+        os.replace(other, path)
+    else:
+        path.unlink()
+        if swap == "symlink":
+            path.symlink_to(other)
+
+    open_fds = len(os.listdir("/dev/fd"))
+    assert target_snapshot._fingerprint(str(tmp_path), "f") == expected
+    assert len(os.listdir("/dev/fd")) == open_fds

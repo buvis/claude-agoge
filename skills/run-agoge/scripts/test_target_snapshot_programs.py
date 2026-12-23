@@ -4,6 +4,8 @@ import json
 import os
 import shlex
 import subprocess
+import threading
+import time
 from pathlib import Path
 from uuid import uuid4
 
@@ -770,3 +772,34 @@ def test_compare_does_not_run_gpg_program_on_new_signed_ref(tmp_path, template_t
     assert log.exists() and log.read_text().strip(), (
         "fixture is inert: the target's gpg.program never ran for a plain `git log`"
     )
+
+
+def test_git_call_blocked_on_fifo_include_times_out(
+    tmp_path, template_target, monkeypatch
+):
+    target, env = _copy_target(template_target, tmp_path)
+    fifo = target / ".git" / "inc.fifo"
+    os.mkfifo(fifo)
+    _git(target, env, "config", "include.path", "inc.fifo")
+    assert target_snapshot.GIT_TIMEOUT == 300
+    monkeypatch.setattr(target_snapshot, "GIT_TIMEOUT", 2)
+
+    args = (tmp_path, env, "snapshot", str(target), str(tmp_path / "out.json"))
+    results = []
+    worker = threading.Thread(target=lambda: results.append(_run(*args)), daemon=True)
+    worker.start()
+    worker.join(timeout=15)
+    if worker.is_alive():
+        # Unlink before closing, so no later git call can block on the fifo.
+        writer = os.open(fifo, os.O_WRONLY | os.O_NONBLOCK)
+        fifo.unlink()
+        time.sleep(1)
+        os.close(writer)
+        worker.join(timeout=15)
+        pytest.fail("hung")
+    [result] = results
+    assert result.returncode == 2
+    assert result.stderr == "target_snapshot: git config timed out after 2 s\n"
+
+    doc = " ".join(target_snapshot.__doc__.split())
+    assert "Every git call has a 300-second timeout" in doc
