@@ -100,7 +100,9 @@ def _claim_number(dir_fd: int, repo: Path, backlog: Path, slug: str) -> Path:
             return backlog / name
         except OSError as exc:
             if exc.errno != errno.EEXIST:
-                raise
+                raise OSError(
+                    exc.errno, exc.strerror, str((backlog / name).resolve())
+                ) from exc
             number += 1
     raise SystemExit(f"no free PRD number after {MAX_ATTEMPTS} attempts from {number}")
 
@@ -111,6 +113,10 @@ def claim(repo: Path, slug: str) -> Path:
         raise SystemExit(f"slug must be kebab-case, got {slug!r}")
 
     backlog = repo / "docs" / "dev" / "project-management" / "prds" / "backlog"
+    if backlog.is_symlink():
+        raise SystemExit(f"{backlog} is a symlink; refusing to use it")
+    if backlog.exists() and not backlog.is_dir():
+        raise SystemExit(f"{backlog} is not a directory")
     backlog.mkdir(parents=True, exist_ok=True)
     dir_fd = _open_backlog_dir_fd(backlog, repo)
     try:
@@ -167,7 +173,11 @@ def main(argv: list[str]) -> int:
         )
         return 2
 
-    error = _repo_worktree_error(repo)
+    try:
+        error = _repo_worktree_error(repo)
+    except OSError as exc:
+        print(f"allocate_prd_number: {exc}", file=sys.stderr)
+        return 2
     if error is not None:
         print(error, file=sys.stderr)
         return 2

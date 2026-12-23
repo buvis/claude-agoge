@@ -483,9 +483,7 @@ def test_cli_non_directory_backlog_says_not_a_directory(tmp_path: Path) -> None:
     [False, True],
     ids=["inside-repo-symlink", "dangling-symlink"],
 )
-def test_cli_symlinked_backlog_says_symlink(
-    tmp_path: Path, dangling: bool
-) -> None:
+def test_cli_symlinked_backlog_says_symlink(tmp_path: Path, dangling: bool) -> None:
     """A `backlog` symlink is refused with an accurate message, whether it
     points at a real directory inside the repo or nowhere at all."""
     subprocess.run(
