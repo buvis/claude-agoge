@@ -24,6 +24,8 @@ codex_rung_guard: not fired
 
 Backend unavailable: "Model \"gemini-3.8-flash\" is not available" (copilot backend), failed on dispatch and the one retry.
 
-Verdict: **converged**. No CRITICAL or HIGH finding anywhere in the roster; nothing reached Victor, Rework, or Delta.
+No CRITICAL or HIGH finding anywhere in the roster; nothing reached Victor, Rework, or Delta.
 
-Tests: batch suite (`uv run --directory skills/run-agoge/scripts --with pytest python -B -m pytest -q -rs -p no:cacheprovider`) — 325 passed, 2 skipped (pre-existing), exit 0.
+Verdict: converged
+
+Tests: 325 passed, 2 skipped (pre-existing APFS non-UTF-8 skips), exit 0
