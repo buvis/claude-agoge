@@ -1,6 +1,6 @@
 {
-  "phase": "build",
-  "next_phase": "build",
+  "phase": "done",
+  "next_phase": "done",
   "schema_version": 1,
   "batch": {
     "id": "202612131002",
@@ -121,7 +121,7 @@
     },
     "parks_consecutive": 0
   },
-  "prd": "00062-allocator-error-messages-unclear-v1.md",
+  "prd": "00064-git-error-names-wrong-command-v1.md",
   "catchup_mode": "run",
   "doubt_reviewer": "codex",
   "consensus_engine": "legacy",
@@ -130,9 +130,41 @@
   "lane": "fast-track",
   "lane_reason": "card_sized",
   "lane_effective": "fast-track",
-  "tasks_total": 0,
-  "tasks_completed": 0,
-  "phases_completed": [],
+  "tasks_total": 1,
+  "tasks_completed": 1,
+  "phases_completed": [
+    "review"
+  ],
   "cycle": 1,
-  "replan_count": 0
+  "replan_count": 0,
+  "prd_budget_since": "2026-12-23T05:22:44Z",
+  "design_mode": "skip",
+  "work_start_sha": "5f22290f4a9473acd480aa5feee712d452e889d6",
+  "repo_root": "/Users/bob/git/src/github.com/buvis/claude-agoge",
+  "tasks": [
+    {
+      "name": "00064-git-error-names-wrong-command-v1-c1",
+      "id": "1",
+      "status": "completed",
+      "usage_at_start": 325862,
+      "calls_at_start": 281,
+      "started_at": 1798004886,
+      "attempts": [
+        {
+          "attempt": 1,
+          "model": "sonnet",
+          "outcome": "completed",
+          "review_cycle": null,
+          "cause": null,
+          "implementor": "claude",
+          "preflight_outcome": null,
+          "pipeline": "full"
+        }
+      ],
+      "usage_at_done": 326380,
+      "calls_at_done": 282,
+      "done_at": 1798004892
+    }
+  ],
+  "contract_card": "step: fast-track close, PRD 00064-git-error-names-wrong-command-v1, build -> done (lane_reviewed) | invariants: review file written and gated; batch suite green; commits local, not pushed | next: done gate finalizes (phase-done.md); more PRDs in backlog/ continue the batch"
 }

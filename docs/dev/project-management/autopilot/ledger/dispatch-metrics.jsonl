@@ -1189,3 +1189,27 @@
 {"kind":"handoff","site":"build","edge":"leave","at":1798001161,"phase":"done","prd":"00062-allocator-error-messages-unclear-v1.md"}
 {"kind":"handoff","site":"done","edge":"resume","at":1798003300,"phase":"done","prd":"00062-allocator-error-messages-unclear-v1.md"}
 {"kind":"handoff","site":"done","edge":"leave","at":1798003353,"phase":"build","prd":"00062-allocator-error-messages-unclear-v1.md"}
+{"kind":"handoff","site":"build","edge":"resume","at":1798003364,"phase":"build","prd":"00064-git-error-names-wrong-command-v1.md"}
+{"id":"097ecf0b","kind":"fast-track:tess","task":"00064-git-error-names-wrong-command-v1-c1","queued_at":1798003472,"prompt_bytes":79147}
+{"id":"097ecf0b","ended_at":1798003564,"elapsed_s":92,"outcome":"ok","detail":null}
+{"id":"2335f619","kind":"fast-track:ivan","task":"00064-git-error-names-wrong-command-v1-c1","queued_at":1798003585,"prompt_bytes":25130}
+{"id":"2335f619","ended_at":1798003641,"elapsed_s":56,"outcome":"ok","detail":null}
+{"id":"16e321ad","kind":"fast-track:fanout","task":"00064-git-error-names-wrong-command-v1-c1","queued_at":1798003874,"prompt_bytes":6235}
+{"id":"9b6b8ebf","kind":"fast-track:blake","task":"00064-git-error-names-wrong-command-v1-c1","queued_at":1798003877,"prompt_bytes":8862}
+{"id":"928f6194","kind":"fast-track:eve","task":"00064-git-error-names-wrong-command-v1-c1","queued_at":1798003880,"prompt_bytes":6820}
+{"id":"83eb7c5f","kind":"fast-track:bob","task":"00064-git-error-names-wrong-command-v1-c1","queued_at":1798003883,"prompt_bytes":19027}
+{"id":"47eee9f4","kind":"fast-track:carl","task":"00064-git-error-names-wrong-command-v1-c1","queued_at":1798003886,"prompt_bytes":6591}
+{"id":"16e321ad","ended_at":1798003910,"elapsed_s":36,"outcome":"error","detail":"skipped workflow fanout for this small item; used alice fallback directly"}
+{"id":"161977c1","kind":"fast-track:alice","task":"00064-git-error-names-wrong-command-v1-c1","queued_at":1798003927,"prompt_bytes":6235}
+{"id":"47eee9f4","ended_at":1798004072,"elapsed_s":186,"outcome":"error","detail":"copilot backend: model gemini-3.8-flash not available (exit 1); dropped after one attempt, gemini lane optional"}
+{"id":"83eb7c5f","ended_at":1798004100,"elapsed_s":217,"outcome":"ok","detail":null}
+{"id":"9b6b8ebf","ended_at":1798004103,"elapsed_s":226,"outcome":"ok","detail":null}
+{"id":"928f6194","ended_at":1798004244,"elapsed_s":364,"outcome":"ok","detail":null}
+{"id":"161977c1","ended_at":1798004247,"elapsed_s":320,"outcome":"ok","detail":null}
+{"id":"b4964cc7","kind":"fast-track:victor","task":"00064-git-error-names-wrong-command-v1-c1","queued_at":1798004327,"prompt_bytes":3452}
+{"id":"b4964cc7","ended_at":1798004350,"elapsed_s":23,"outcome":"ok","detail":null}
+{"id":"525f0a35","kind":"fast-track:ivan","task":"00064-git-error-names-wrong-command-v1-c1","queued_at":1798004382,"prompt_bytes":7501}
+{"id":"525f0a35","ended_at":1798004456,"elapsed_s":74,"outcome":"ok","detail":null}
+{"id":"5e24352f","kind":"fast-track:delta","task":"00064-git-error-names-wrong-command-v1-c1","queued_at":1798004483,"prompt_bytes":4932}
+{"id":"5e24352f","ended_at":1798004704,"elapsed_s":221,"outcome":"ok","detail":null}
+{"kind":"handoff","site":"build","edge":"leave","at":1798004928,"phase":"done","prd":"00064-git-error-names-wrong-command-v1.md"}
