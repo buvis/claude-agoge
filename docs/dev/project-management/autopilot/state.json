@@ -1,6 +1,6 @@
 {
-  "phase": "done",
-  "next_phase": "done",
+  "phase": "build",
+  "next_phase": "build",
   "schema_version": 1,
   "batch": {
     "id": "202612131002",
@@ -120,14 +120,7 @@
   "lane_effective": "solo",
   "tasks_total": 0,
   "tasks_completed": 0,
-  "phases_completed": [
-    "review"
-  ],
+  "phases_completed": [],
   "cycle": 1,
-  "replan_count": 0,
-  "prd_budget_since": "2026-12-23T04:07:54Z",
-  "design_mode": "skip",
-  "work_start_sha": "2f70149ecb612123a8309211b84e434aff8be632",
-  "repo_root": "/Users/bob/git/src/github.com/buvis/claude-agoge",
-  "tasks": []
+  "replan_count": 0
 }
