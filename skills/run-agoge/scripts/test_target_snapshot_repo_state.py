@@ -12,6 +12,7 @@ from snapshot_fixtures import (
     NOTES_V1,
     NOTES_V2,
     _assert_exit2,
+    _build_target,
     _commit_gitignore,
     _compare,
     _copy_target,
@@ -502,3 +503,33 @@ def test_dirty_submodule_second_edit_is_submodule_violation(
     code, report = _compare(tmp_path, target, before, env)
     assert code == 1
     assert "submodule" in _kinds(report)
+
+
+def test_git_subcommand_skips_config_options():
+    assert (
+        target_snapshot._git_subcommand(
+            ("-c", "core.bigFileThreshold=1m", "status", "--porcelain=v1")
+        )
+        == "status"
+    )
+    assert target_snapshot._git_subcommand(("ls-files", "-z")) == "ls-files"
+    assert (
+        target_snapshot._git_subcommand(("-c", "a=b", "-c", "c=d", "diff")) == "diff"
+    )
+    assert target_snapshot._git_subcommand(("-z",)) == "-z"
+    assert target_snapshot._git_subcommand(()) == "?"
+
+
+def test_symlinked_gitlink_error_names_status(tmp_path, template_target):
+    target, env = _copy_target(template_target, tmp_path)
+    outside = tmp_path / "outside"
+    outside.mkdir()
+    sub1_src, _ = _build_target(outside, name="sub1")
+    sub1_sha = _git(sub1_src, env, "rev-parse", "HEAD")
+    _git(target, env, "update-index", "--add", "--cacheinfo", f"160000,{sub1_sha},sub1")
+    _git(target, env, "commit", "-q", "-m", "add gitlink sub1")
+    os.symlink(outside / "sub1", target / "sub1")
+    result = _run(tmp_path, env, "snapshot", str(target), str(tmp_path / "s.json"))
+    _assert_exit2(result)
+    assert "git status failed" in result.stderr
+    assert "git -c failed" not in result.stderr
