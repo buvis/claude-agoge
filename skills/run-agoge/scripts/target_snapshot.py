@@ -40,7 +40,8 @@ reads as untracked-removed, because git does not list such files.
 Exit 0 when unchanged, 1 when changed, 2 when the check cannot run (one
 `target_snapshot: <reason>` line on stderr, no JSON). Any other unexpected
 error also exits 2. Every git call runs with `--no-optional-locks` and nothing
-is ever written inside <repo>.
+is ever written inside <repo>. Every git call has a 300-second timeout; one
+that runs past it also exits 2.
 
 Every git call also refuses to run the target's own `core.fsmonitor` hook, its
 `gpg.program` (and `log.showSignature`), and its `clean`/`process` filter
@@ -57,6 +58,7 @@ than git itself would.
 from __future__ import annotations
 
 import argparse
+import errno
 import functools
 import hashlib
 import json
@@ -72,6 +74,8 @@ VERSION = 5
 SAMPLE_ABOVE = 64 * 1024 * 1024
 
 IGNORED_FILE_CAP = 20000
+
+GIT_TIMEOUT = 300
 
 GITDIR_UNCHECKED = frozenset(
     {
@@ -204,11 +208,15 @@ def _run_git(
     overrides: tuple[tuple[str, str], ...],
     allow_fail: bool,
 ) -> subprocess.CompletedProcess:
-    result = subprocess.run(
-        ["git", "--no-optional-locks", "-C", str(repo), *args],
-        capture_output=True,
-        env={**_base_env(), **_config_env(overrides)},
-    )
+    try:
+        result = subprocess.run(
+            ["git", "--no-optional-locks", "-C", str(repo), *args],
+            capture_output=True,
+            env={**_base_env(), **_config_env(overrides)},
+            timeout=GIT_TIMEOUT,
+        )
+    except subprocess.TimeoutExpired:
+        raise Fail(f"git {args[0]} timed out after {GIT_TIMEOUT} s") from None
     if result.returncode != 0 and not allow_fail:
         reason = result.stderr.decode(errors="replace").strip().splitlines()
         detail = reason[0] if reason else f"exit {result.returncode}"
@@ -340,22 +348,34 @@ def _fingerprint(repo: str, path: str) -> str:
         return "dir"
     if not stat.S_ISREG(st.st_mode):
         return f"special:{stat.S_IFMT(st.st_mode):o}"
-    size = st.st_size
+    # The path can be swapped after the lstat: do not block on a fifo, do not
+    # follow a symlink, and read only the file that the lstat saw.
     try:
-        if size > SAMPLE_ABOVE:
-            mib = 1024 * 1024
-            with open(full, "rb") as handle:
+        fd = os.open(full, os.O_RDONLY | os.O_NONBLOCK | os.O_NOFOLLOW)
+    except PermissionError:
+        raise Fail(f"cannot read {path}: permission denied") from None
+    except OSError as exc:
+        if exc.errno in (errno.ENOENT, errno.ELOOP):
+            return "absent"
+        raise
+    try:
+        opened = os.fstat(fd)
+        if not stat.S_ISREG(opened.st_mode) or not os.path.samestat(st, opened):
+            return f"special:{stat.S_IFMT(opened.st_mode):o}"
+        size = st.st_size
+        with open(fd, "rb", closefd=False) as handle:
+            if size > SAMPLE_ABOVE:
+                mib = 1024 * 1024
                 head = handle.read(mib)
                 handle.seek(size - mib)
                 tail = handle.read(mib)
-            return f"sample:{size}:{_sha(head + tail)}"
-        digest = hashlib.sha256()
-        with open(full, "rb") as handle:
+                return f"sample:{size}:{_sha(head + tail)}"
+            digest = hashlib.sha256()
             for chunk in iter(lambda: handle.read(1024 * 1024), b""):
                 digest.update(chunk)
-        return digest.hexdigest()
-    except PermissionError:
-        raise Fail(f"cannot read {path}: permission denied") from None
+            return digest.hexdigest()
+    finally:
+        os.close(fd)
 
 
 def _resolve_repo(repo_arg: str) -> str:
