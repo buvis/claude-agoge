@@ -1,0 +1,24 @@
+{
+  "fixture": "claude-agoge",
+  "authorization": {"route": "profile"},
+  "target_integrity": {"status": "unchanged", "violations": [], "touched": []},
+  "findings": [
+    {"domain": "security", "severity": "HIGH", "status": "verified", "paths": ["skills/run-agoge/scripts/target_snapshot.py"], "title": "Snapshotting a partial clone runs a program the repo names and writes packs into the target", "lanes": ["trudy"]},
+    {"domain": "journey", "severity": "MEDIUM", "status": "verified", "paths": ["skills/run-agoge/scripts/target_snapshot.py"], "title": "A hook planted in an unreadable .git directory passes compare as unchanged", "lanes": ["walter"]},
+    {"domain": "integration", "severity": "MEDIUM", "status": "verified", "paths": ["skills/run-agoge/scripts/target_snapshot.py"], "title": "Writes inside an untracked or ignored nested git repo read as unchanged", "lanes": ["heidi"]},
+    {"domain": "integration", "severity": "MEDIUM", "status": "verified", "paths": ["skills/run-agoge/scripts/target_snapshot.py"], "title": "Edits and deletes of assume-unchanged or skip-worktree files read as unchanged", "lanes": ["heidi"]},
+    {"domain": "security", "severity": "MEDIUM", "status": "verified", "paths": ["skills/run-agoge/scripts/target_snapshot.py"], "title": "A snapshot file with an emptied list or map passes compare as unchanged while real changes are hidden", "lanes": ["trudy", "wendy"]},
+    {"domain": "integration", "severity": "MEDIUM", "status": "verified", "paths": ["skills/run-agoge/scripts/target_snapshot.py"], "title": "False ignored-removed when a file is only added, and --allow does not clear it", "lanes": ["heidi"]},
+    {"domain": "journey", "severity": "MEDIUM", "status": "verified", "paths": ["skills/run-agoge/scripts/allocate_prd_number.py"], "title": "The allocator hands out an already used PRD number when a lifecycle directory is unreadable", "lanes": ["walter", "wendy"]},
+    {"domain": "release", "severity": "MEDIUM", "status": "verified", "paths": ["skills/run-agoge/SKILL.md", "CHANGELOG.md", "skills/run-agoge/scripts/target_snapshot.py"], "title": "Deleted ignored files go unreported above 20000 ignored files although SKILL.md says they fail the run", "lanes": ["wendy"]},
+    {"domain": "release", "severity": "MEDIUM", "status": "verified", "paths": ["README.md", ".claude-plugin/marketplace.json"], "title": "Documented install and update commands fail after adding the marketplace directly from this repo", "lanes": ["wendy"]},
+    {"domain": "integration", "severity": "LOW", "status": "verified", "paths": ["skills/run-agoge/scripts/target_snapshot.py"], "title": "chmod +x on an existing git hook is not detected", "lanes": ["heidi"]},
+    {"domain": "security", "severity": "LOW", "status": "verified", "paths": ["skills/run-agoge/scripts/target_snapshot.py"], "title": "A stray file or symlink named .git/sharedindex.<anything> goes unreported", "lanes": ["trudy"]},
+    {"domain": "journey", "severity": "LOW", "status": "verified", "paths": ["skills/run-agoge/scripts/target_snapshot.py"], "title": "compare --allow accepts a//b, a/./b and dir/. but exempts nothing", "lanes": ["walter", "heidi", "wendy"]},
+    {"domain": "journey", "severity": "LOW", "status": "verified", "paths": ["skills/run-agoge/scripts/target_snapshot.py"], "title": "An absolute or empty --allow path is refused with a message about '.' and '..'", "lanes": ["walter"]},
+    {"domain": "journey", "severity": "LOW", "status": "verified", "paths": ["skills/run-agoge/scripts/allocate_prd_number.py"], "title": "The allocator reuses numbers when a lifecycle directory is a symlink", "lanes": ["walter"]},
+    {"domain": "journey", "severity": "LOW", "status": "mocked", "paths": ["skills/run-agoge/scripts/target_snapshot.py"], "title": "With git missing, snapshot reports an unexpected FileNotFoundError", "lanes": ["walter"]},
+    {"domain": "integration", "severity": "LOW", "status": "verified", "paths": ["skills/run-agoge/scripts/target_snapshot.py"], "title": "A branch name containing U+2028 makes the repo impossible to snapshot", "lanes": ["heidi"]},
+    {"domain": "performance", "severity": "LOW", "status": "verified", "paths": ["skills/run-agoge/scripts/target_snapshot.py"], "title": "compare is about 50 ms slower when ignored files grow past the 20000 cap", "lanes": ["peggy"]}
+  ]
+}
