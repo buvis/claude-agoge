@@ -1,6 +1,6 @@
 {
-  "phase": "build",
-  "next_phase": "build",
+  "phase": "done",
+  "next_phase": "done",
   "schema_version": 1,
   "batch": {
     "id": "202612131002",
@@ -109,18 +109,49 @@
     },
     "parks_consecutive": 0
   },
-  "prd": "00060-close-snapshot-test-speed-prd-v1.md",
+  "prd": "00062-allocator-error-messages-unclear-v1.md",
   "catchup_mode": "run",
   "doubt_reviewer": "codex",
   "consensus_engine": "legacy",
   "session_model": "sonnet",
   "rework_cap": 2,
-  "lane": "solo",
-  "lane_reason": "no_production_code",
-  "lane_effective": "solo",
-  "tasks_total": 0,
-  "tasks_completed": 0,
-  "phases_completed": [],
+  "lane": "fast-track",
+  "lane_reason": "card_sized",
+  "lane_effective": "fast-track",
+  "tasks_total": 1,
+  "tasks_completed": 1,
+  "phases_completed": [
+    "review"
+  ],
   "cycle": 1,
-  "replan_count": 0
+  "replan_count": 0,
+  "prd_budget_since": "2026-12-23T04:13:24Z",
+  "design_mode": "skip",
+  "work_start_sha": "198f5b3847150354c9e0bf44a00b070696d5773b",
+  "repo_root": "/Users/bob/git/src/github.com/buvis/claude-agoge",
+  "tasks": [
+    {
+      "name": "00062-allocator-error-messages-unclear-v1-c1",
+      "id": "1",
+      "status": "completed",
+      "usage_at_start": 321530,
+      "calls_at_start": 231,
+      "started_at": 1798001120,
+      "attempts": [
+        {
+          "attempt": 1,
+          "model": "sonnet",
+          "outcome": "completed",
+          "review_cycle": null,
+          "cause": null,
+          "implementor": "claude",
+          "preflight_outcome": null,
+          "pipeline": "full"
+        }
+      ],
+      "usage_at_done": 322023,
+      "calls_at_done": 232,
+      "done_at": 1798001127
+    }
+  ]
 }

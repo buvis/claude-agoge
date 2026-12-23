@@ -1163,3 +1163,27 @@
 {"kind":"handoff","site":"build","edge":"resume","at":1797998874,"phase":"build","prd":"00060-close-snapshot-test-speed-prd-v1.md"}
 {"kind":"handoff","site":"build","edge":"leave","at":1797999105,"phase":"done","prd":"00060-close-snapshot-test-speed-prd-v1.md"}
 {"kind":"handoff","site":"done","edge":"leave","at":1797999195,"phase":"build","prd":"00060-close-snapshot-test-speed-prd-v1.md"}
+{"kind":"handoff","site":"build","edge":"resume","at":1797999204,"phase":"build","prd":"00062-allocator-error-messages-unclear-v1.md"}
+{"id":"20ab5de1","kind":"fast-track:tess","task":"00062-allocator-error-messages-unclear-v1-c1","queued_at":1797999301,"prompt_bytes":47283}
+{"id":"20ab5de1","ended_at":1797999384,"elapsed_s":83,"outcome":"ok","detail":null}
+{"id":"117e691c","kind":"fast-track:ivan","task":"00062-allocator-error-messages-unclear-v1-c1","queued_at":1797999415,"prompt_bytes":23046}
+{"id":"117e691c","ended_at":1797999515,"elapsed_s":100,"outcome":"ok","detail":null}
+{"id":"15f913cb","kind":"fast-track:fanout","task":"00062-allocator-error-messages-unclear-v1-c1","queued_at":1797999677,"prompt_bytes":6758}
+{"id":"63ad5d80","kind":"fast-track:blake","task":"00062-allocator-error-messages-unclear-v1-c1","queued_at":1797999680,"prompt_bytes":11237}
+{"id":"2186019f","kind":"fast-track:eve","task":"00062-allocator-error-messages-unclear-v1-c1","queued_at":1797999682,"prompt_bytes":9197}
+{"id":"d7178884","kind":"fast-track:bob","task":"00062-allocator-error-messages-unclear-v1-c1","queued_at":1797999686,"prompt_bytes":10040}
+{"id":"a3c9244f","kind":"fast-track:carl","task":"00062-allocator-error-messages-unclear-v1-c1","queued_at":1797999686,"prompt_bytes":7114}
+{"id":"15f913cb","ended_at":1797999857,"elapsed_s":180,"outcome":"ok","detail":null}
+{"id":"a3c9244f","ended_at":1797999861,"elapsed_s":175,"outcome":"error","detail":"exit 1: gemini-run backend=copilot model gemini-3.8-flash not available (one retry exhausted)"}
+{"id":"d7178884","ended_at":1797999901,"elapsed_s":215,"outcome":"error","detail":"codex sandbox refused all cat/read attempts; retrying with inlined prompt shape"}
+{"id":"90a3ed7a","kind":"fast-track:bob","task":"00062-allocator-error-messages-unclear-v1-c1-retry","queued_at":1798000002,"prompt_bytes":25055}
+{"id":"63ad5d80","ended_at":1798000005,"elapsed_s":325,"outcome":"ok","detail":null}
+{"id":"90a3ed7a","ended_at":1798000061,"elapsed_s":59,"outcome":"ok","detail":null}
+{"id":"2186019f","ended_at":1798000378,"elapsed_s":696,"outcome":"ok","detail":null}
+{"id":"ee0b4bfc","kind":"fast-track:victor","task":"00062-allocator-error-messages-unclear-v1-c1","queued_at":1798000461,"prompt_bytes":3884}
+{"id":"ee0b4bfc","ended_at":1798000479,"elapsed_s":18,"outcome":"ok","detail":null}
+{"id":"ce2f2d71","kind":"fast-track:ivan","task":"00062-allocator-error-messages-unclear-v1-c1-rework","queued_at":1798000498,"prompt_bytes":6250}
+{"id":"ce2f2d71","ended_at":1798000554,"elapsed_s":56,"outcome":"ok","detail":null}
+{"id":"835d27e2","kind":"fast-track:delta","task":"00062-allocator-error-messages-unclear-v1-c1","queued_at":1798000575,"prompt_bytes":4865}
+{"id":"835d27e2","ended_at":1798000956,"elapsed_s":381,"outcome":"ok","detail":null}
+{"kind":"handoff","site":"build","edge":"leave","at":1798001161,"phase":"done","prd":"00062-allocator-error-messages-unclear-v1.md"}
