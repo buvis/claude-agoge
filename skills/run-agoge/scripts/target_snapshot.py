@@ -202,12 +202,24 @@ def _config_env(overrides: tuple[tuple[str, str], ...]) -> dict[str, str]:
     return env
 
 
+def _git_subcommand(args: tuple[str, ...]) -> str:
+    """The git subcommand in `args`, skipping leading `-c key=value` pairs."""
+    i = 0
+    while i < len(args):
+        if args[i] == "-c":
+            i += 2
+            continue
+        return args[i]
+    return "?"
+
+
 def _run_git(
     repo: str,
     args: tuple[str, ...],
     overrides: tuple[tuple[str, str], ...],
     allow_fail: bool,
 ) -> subprocess.CompletedProcess:
+    subcommand = _git_subcommand(args)
     try:
         result = subprocess.run(
             ["git", "--no-optional-locks", "-C", str(repo), *args],
@@ -216,11 +228,11 @@ def _run_git(
             timeout=GIT_TIMEOUT,
         )
     except subprocess.TimeoutExpired:
-        raise Fail(f"git {args[0]} timed out after {GIT_TIMEOUT} s") from None
+        raise Fail(f"git {subcommand} timed out after {GIT_TIMEOUT} s") from None
     if result.returncode != 0 and not allow_fail:
         reason = result.stderr.decode(errors="replace").strip().splitlines()
         detail = reason[0] if reason else f"exit {result.returncode}"
-        raise Fail(f"git {args[0]} failed: {detail}")
+        raise Fail(f"git {subcommand} failed: {detail}")
     return result
 
 

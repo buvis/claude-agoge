@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **run-agoge**: target snapshot errors name the failing git command instead of "git -c"
 - **run-agoge**: PRD number allocator reports a missing git, a non-directory or symlinked backlog, and a permission error in one accurate line
 - **run-agoge**: PRD number allocator no longer reports an in-repo symlinked or non-directory backlog as "resolves outside" the repo when it is swapped in just before the open
 - **run-agoge**: target compare `--allow <dir>` now exempts everything under that directory, with or without a trailing slash
