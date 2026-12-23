@@ -204,13 +204,18 @@ def _config_env(overrides: tuple[tuple[str, str], ...]) -> dict[str, str]:
 
 def _git_subcommand(args: tuple[str, ...]) -> str:
     """The git subcommand in `args`, skipping leading `-c key=value` pairs."""
+    if not args:
+        return "?"
     i = 0
     while i < len(args):
         if args[i] == "-c":
             i += 2
             continue
+        if args[i].startswith("-"):
+            i += 1
+            continue
         return args[i]
-    return "?"
+    return args[0]
 
 
 def _run_git(

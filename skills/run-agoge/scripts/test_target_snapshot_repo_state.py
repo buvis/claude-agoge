@@ -513,11 +513,15 @@ def test_git_subcommand_skips_config_options():
         == "status"
     )
     assert target_snapshot._git_subcommand(("ls-files", "-z")) == "ls-files"
-    assert (
-        target_snapshot._git_subcommand(("-c", "a=b", "-c", "c=d", "diff")) == "diff"
-    )
+    assert target_snapshot._git_subcommand(("-c", "a=b", "-c", "c=d", "diff")) == "diff"
     assert target_snapshot._git_subcommand(("-z",)) == "-z"
     assert target_snapshot._git_subcommand(()) == "?"
+    assert target_snapshot._git_subcommand(("--no-pager", "status")) == "status"
+    assert (
+        target_snapshot._git_subcommand(("-c", "a=b", "--no-pager", "status"))
+        == "status"
+    )
+    assert target_snapshot._git_subcommand(("-c", "a=b")) == "-c"
 
 
 def test_symlinked_gitlink_error_names_status(tmp_path, template_target):
