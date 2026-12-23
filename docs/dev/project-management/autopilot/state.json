@@ -1,6 +1,6 @@
 {
   "phase": "done",
-  "next_phase": "done",
+  "next_phase": "",
   "schema_version": 1,
   "batch": {
     "id": "202612131002",
@@ -125,6 +125,18 @@
         "lane_reason": "card_sized",
         "lane_effective": "fast-track",
         "lane_escalated": null
+      },
+      {
+        "filename": "00065-allow-path-forms-silently-ignored-v1.md",
+        "cycles": 1,
+        "autonomous_decisions": 0,
+        "escalated_decisions": 0,
+        "tasks_completed": 0,
+        "tasks_total": 1,
+        "lane": "fast-track",
+        "lane_reason": "card_sized",
+        "lane_effective": "fast-track",
+        "lane_escalated": null
       }
     ],
     "plugin_versions": {
@@ -142,7 +154,7 @@
   "lane": "fast-track",
   "lane_reason": "card_sized",
   "lane_effective": "fast-track",
-  "tasks_total": 1,
+  "tasks_total": 0,
   "tasks_completed": 0,
   "phases_completed": [
     "review"
@@ -151,32 +163,6 @@
   "replan_count": 0,
   "prd_budget_since": "2026-12-23T05:50:28Z",
   "design_mode": "skip",
-  "loop_entry": {
-    "entered_by": "loop",
-    "prd": "00065-allow-path-forms-silently-ignored-v1.md",
-    "result": {
-      "stop": "lane",
-      "detail": "lane: fast-track (card_sized)",
-      "prd": "00065-allow-path-forms-silently-ignored-v1.md",
-      "source": "backlog",
-      "parked": null,
-      "custody_pending": 0,
-      "lane_effective": "fast-track",
-      "catchup": null,
-      "design": null,
-      "resume_target": "build: catchup then planning",
-      "batch": "open"
-    }
-  },
   "work_start_sha": "31e4eba6b6ea0faae2ffe5919528fe9597c45f74",
-  "tasks": [
-    {
-      "name": "00065-allow-path-forms-silently-ignored-v1-c1",
-      "id": "1",
-      "status": "in_progress",
-      "usage_at_start": 125343,
-      "calls_at_start": 13,
-      "started_at": 1798005068
-    }
-  ]
+  "tasks": []
 }

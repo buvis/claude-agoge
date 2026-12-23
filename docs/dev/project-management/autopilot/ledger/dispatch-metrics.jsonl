@@ -1241,3 +1241,5 @@
 {"id":"e6b96650","kind":"fast-track:delta","task":"00065-allow-path-forms-silently-ignored-v1-c1","queued_at":1798006496,"prompt_bytes":4664}
 {"id":"e6b96650","ended_at":1798006581,"elapsed_s":85,"outcome":"ok","detail":null}
 {"kind":"handoff","site":"build","edge":"leave","at":1798006873,"phase":"done","prd":"00065-allow-path-forms-silently-ignored-v1.md"}
+{"kind":"handoff","site":"done","edge":"resume","at":1798009130,"phase":"done","prd":"00065-allow-path-forms-silently-ignored-v1.md"}
+{"kind":"handoff","site":"done","edge":"leave","at":1798009204,"phase":"done","prd":"00065-allow-path-forms-silently-ignored-v1.md"}
