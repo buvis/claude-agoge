@@ -336,6 +336,35 @@ def test_unreadable_git_dir_file_names_the_file(tmp_path, template_target):
     assert "unexpected" not in lines[0]
 
 
+def test_unreadable_git_dir_file_error_names_path_from_repo(
+    tmp_path, template_target
+):
+    if os.geteuid() == 0:
+        pytest.skip("root reads mode-000 files")
+    target, env = _copy_target(template_target, tmp_path)
+    hooks = target / ".git" / "hooks"
+    hooks.mkdir(exist_ok=True)
+    locked = hooks / "locked"
+    locked.write_text("l\n")
+    before = _snap(tmp_path, target, env)
+    os.chmod(locked, 0)
+    try:
+        snapshot_out = tmp_path / "snaps" / "after.json"
+        snapshot_out.parent.mkdir(exist_ok=True, parents=True)
+        snapshot_result = _run(tmp_path, env, "snapshot", str(target), str(snapshot_out))
+        compare_result = _run(tmp_path, env, "compare", str(target), str(before))
+    finally:
+        os.chmod(locked, 0o600)
+    for result in (snapshot_result, compare_result):
+        assert result.returncode == 2
+        lines = result.stderr.splitlines()
+        assert len(lines) == 1
+        assert (
+            lines[0]
+            == "target_snapshot: cannot read .git/hooks/locked: permission denied"
+        )
+
+
 def test_unreadable_untracked_file_error_is_not_called_unexpected(
     tmp_path, template_target
 ):
