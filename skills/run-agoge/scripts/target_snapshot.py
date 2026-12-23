@@ -800,12 +800,14 @@ def _normalize_allow(entry: str) -> str:
     Rejects an absolute path, a `.` component anywhere (including the bare
     entry `.`), and a bare empty path.
     """
-    if entry.startswith("/"):
-        raise Fail(f"--allow path must be relative: {entry}")
     normalized = entry
     while normalized.startswith("./"):
         normalized = normalized[2:]
-    if normalized in ("", ".") or ".." in normalized.split("/"):
+    if (
+        normalized in ("", ".")
+        or os.path.isabs(normalized)
+        or ".." in normalized.split("/")
+    ):
         raise Fail(f"--allow path must not contain '.' or '..': {entry}")
     return normalized
 

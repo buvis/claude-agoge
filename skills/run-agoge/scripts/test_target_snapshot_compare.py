@@ -527,7 +527,7 @@ def test_allow_accepts_leading_dot_slash(tmp_path, template_target):
     assert report == {"status": "unchanged", "violations": [], "touched": []}
 
 
-@pytest.mark.parametrize("entry", ["/abs/f", "../f", "a/../f", "."])
+@pytest.mark.parametrize("entry", ["/abs/f", "../f", "a/../f", ".", ".//abs/f"])
 def test_allow_rejects_absolute_and_parent_paths(tmp_path, template_target, entry):
     target, env = _copy_target(template_target, tmp_path)
     before = _snap(tmp_path, target, env)
