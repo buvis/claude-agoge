@@ -426,10 +426,15 @@ def _gitdir_files(repo: str) -> dict[str, str]:
             top = rel.split(os.sep)[0]
             if top in GITDIR_UNCHECKED:
                 continue
+            shown = os.path.join(
+                os.path.relpath(os.path.realpath(git_dir), repo), rel
+            )
             try:
                 files[rel] = _fingerprint(git_dir, rel)
+            except Fail:
+                raise Fail(f"cannot read {shown}: permission denied") from None
             except OSError as exc:
-                raise Fail(f"cannot read {rel} in the git dir: {exc.strerror}") from exc
+                raise Fail(f"cannot read {shown}: {exc.strerror}") from exc
     return files
 
 
