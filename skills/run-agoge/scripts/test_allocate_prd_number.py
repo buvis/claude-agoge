@@ -403,6 +403,22 @@ def test_claim_does_not_follow_backlog_swapped_after_check(
     assert (prds / "backlog.real" / "00001-swapped-slug-v1.md").is_file()
 
 
+def test_open_backlog_dir_fd_elidean_branch_uses_shared_refusal_rule(
+    tmp_path: Path,
+) -> None:
+    """The ELOOP/ENOTDIR branch of `_open_backlog_dir_fd` must use the same
+    refusal rule as `claim()`, not the 'resolves outside' message reserved
+    for the realpath/identity checks further down in the same function."""
+    inside = tmp_path / "inside-target"
+    inside.mkdir()
+    backlog = tmp_path / "backlog-link"
+    backlog.symlink_to(inside, target_is_directory=True)
+    with pytest.raises(SystemExit) as raised:
+        allocate_prd_number._open_backlog_dir_fd(backlog, tmp_path)
+    assert "is a symlink; refusing" in str(raised.value)
+    assert "resolves outside" not in str(raised.value)
+
+
 def test_claim_refuses_prds_ancestor_swapped_before_open(
     tmp_path: Path,
     tmp_path_factory: pytest.TempPathFactory,

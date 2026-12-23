@@ -60,7 +60,9 @@ def _open_backlog_dir_fd(backlog: Path, repo: Path) -> int:
         dir_fd = os.open(backlog, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
     except OSError as exc:
         if exc.errno in (errno.ELOOP, errno.ENOTDIR):
-            raise SystemExit(f"{backlog} resolves outside {repo}")
+            if os.path.islink(backlog):
+                raise SystemExit(f"{backlog} is a symlink; refusing")
+            raise SystemExit(f"{backlog} is not a directory")
         raise
     try:
         resolved_backlog = os.path.realpath(backlog)

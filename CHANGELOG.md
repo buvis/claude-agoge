@@ -16,6 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - **run-agoge**: PRD number allocator reports a missing git, a non-directory or symlinked backlog, and a permission error in one accurate line
+- **run-agoge**: PRD number allocator no longer reports an in-repo symlinked or non-directory backlog as "resolves outside" the repo when it is swapped in just before the open
 - **run-agoge**: target compare `--allow <dir>` now exempts everything under that directory, with or without a trailing slash
 - **run-agoge**: target snapshot no longer hangs on a fifo or device symlink in the git dir, reads large git-dir files in chunks, records a symlink there by its target path instead of following it, and names an unreadable file in its error
 - **run-agoge**: target snapshot and compare now report an error that names an unreadable untracked file as its expected one-line reason, instead of an "unexpected PermissionError"
