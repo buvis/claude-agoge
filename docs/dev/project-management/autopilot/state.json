@@ -61,7 +61,7 @@
     },
     "parks_consecutive": 0
   },
-  "prd": "00052-snapshot-hangs-on-fifo-race-v1.md",
+  "prd": "00053-linked-worktree-state-unchecked-v1.md",
   "catchup_mode": "run",
   "doubt_reviewer": "codex",
   "consensus_engine": "legacy",
@@ -75,5 +75,5 @@
   "phases_completed": [],
   "cycle": 1,
   "replan_count": 0,
-  "contract_card": "step: PRD 00052 done, batch rolled to 00053-linked-worktree-state-unchecked-v1.md (more_prds, build) | invariants: fresh build gate \u2014 Phase 0 selection, catchup, design, planning, work all in one session; per-PRD reset applied | next: Phase 0 of build gate (`references/phase-build.md`), PRD already selected from backlog"
+  "contract_card": "step: PRD 00053 stalled (fast_track_blocked, 3 surviving HIGH findings, parked on fast-track/00053-linked-worktree-state-unchecked-v1-c1) | invariants: build gate re-entry, PRD already selected from backlog by Phase 0 | next: Phase 0 of build gate"
 }

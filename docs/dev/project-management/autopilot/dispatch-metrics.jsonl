@@ -1087,3 +1087,29 @@
 {"kind":"handoff","site":"build","edge":"leave","at":1797989825,"phase":"done","prd":"00052-snapshot-hangs-on-fifo-race-v1.md"}
 {"kind":"handoff","site":"done","edge":"resume","at":1797989875,"phase":"done","prd":"00052-snapshot-hangs-on-fifo-race-v1.md"}
 {"kind":"handoff","site":"done","edge":"leave","at":1797989954,"phase":"build","prd":"00052-snapshot-hangs-on-fifo-race-v1.md"}
+{"kind":"handoff","site":"build","edge":"resume","at":1797989962,"phase":"build","prd":"00053-linked-worktree-state-unchecked-v1.md"}
+{"id":"e8624ff2","kind":"fast-track:tess","task":"00053-linked-worktree-state-unchecked-v1-c1","queued_at":1797990075,"prompt_bytes":92092}
+{"id":"e8624ff2","ended_at":1797990181,"elapsed_s":106,"outcome":"ok","detail":null}
+{"id":"065e4866","kind":"fast-track:ivan","task":"00053-linked-worktree-state-unchecked-v1-c1","queued_at":1797990211,"prompt_bytes":26454}
+{"id":"065e4866","ended_at":1797990487,"elapsed_s":276,"outcome":"ok","detail":null}
+{"id":"ea128c83","kind":"fast-track:fanout","task":"00053-linked-worktree-state-unchecked-v1-c1","queued_at":1797990740,"prompt_bytes":9515}
+{"id":"7247d8ee","kind":"fast-track:blake","task":"00053-linked-worktree-state-unchecked-v1-c1","queued_at":1797990743,"prompt_bytes":10758}
+{"id":"b0c06a12","kind":"fast-track:eve","task":"00053-linked-worktree-state-unchecked-v1-c1","queued_at":1797990746,"prompt_bytes":5944}
+{"id":"d26ff51c","kind":"fast-track:bob","task":"00053-linked-worktree-state-unchecked-v1-c1","queued_at":1797990749,"prompt_bytes":23795}
+{"id":"9e3313f2","kind":"fast-track:carl","task":"00053-linked-worktree-state-unchecked-v1-c1","queued_at":1797990752,"prompt_bytes":6595}
+{"id":"9e3313f2","ended_at":1797990886,"elapsed_s":134,"outcome":"error","detail":"exit 1: copilot model gemini-3.8-flash not available"}
+{"id":"d26ff51c","ended_at":1797990894,"elapsed_s":145,"outcome":"ok","detail":null}
+{"id":"7247d8ee","ended_at":1797990908,"elapsed_s":165,"outcome":"ok","detail":null}
+{"id":"b0c06a12","ended_at":1797991395,"elapsed_s":649,"outcome":"ok","detail":null}
+{"id":"2a1c5b7b","kind":"fast-track:victor","task":"00053-linked-worktree-state-unchecked-v1-c1","queued_at":1797994448,"prompt_bytes":3744}
+{"id":"36b6e704","kind":"fast-track:victor","task":"00053-linked-worktree-state-unchecked-v1-c1","queued_at":1797994451,"prompt_bytes":3221}
+{"id":"e1088eef","kind":"fast-track:victor","task":"00053-linked-worktree-state-unchecked-v1-c1","queued_at":1797994453,"prompt_bytes":2830}
+{"id":"36b6e704","ended_at":1797994481,"elapsed_s":30,"outcome":"ok","detail":null}
+{"id":"2a1c5b7b","ended_at":1797994489,"elapsed_s":41,"outcome":"ok","detail":null}
+{"id":"e1088eef","ended_at":1797994499,"elapsed_s":46,"outcome":"ok","detail":null}
+{"id":"04effbbb","kind":"fast-track:ivan","task":"00053-linked-worktree-state-unchecked-v1-c1","queued_at":1797994535,"prompt_bytes":9771}
+{"id":"04effbbb","ended_at":1797994814,"elapsed_s":279,"outcome":"ok","detail":null}
+{"id":"c3186041","kind":"fast-track:delta","task":"00053-linked-worktree-state-unchecked-v1-c1","queued_at":1797994871,"prompt_bytes":6613}
+{"id":"c3186041","ended_at":1797995437,"elapsed_s":566,"outcome":"ok","detail":null}
+{"id":"ea128c83","ended_at":1797995535,"elapsed_s":null,"outcome":"lost","detail":"open at build/leave handoff"}
+{"kind":"handoff","site":"build","edge":"leave","at":1797995535,"phase":"build","prd":"00053-linked-worktree-state-unchecked-v1.md"}

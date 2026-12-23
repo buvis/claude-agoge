@@ -7,6 +7,13 @@
       "detail": "fast-track/00051-unreadable-untracked-directory-skipped-v1-c1: stopped: branch (confirmed HIGH: plain newline in directory name still bypasses the fail-closed check, survived delta review on branch fast-track/00051-unreadable-untracked-directory-skipped-v1-c1)",
       "op_id": "975dac25d7bf",
       "prd": "00051-unreadable-untracked-directory-skipped-v1.md"
+    },
+    {
+      "type": "stall",
+      "site": "fast_track_blocked",
+      "detail": "fast-track/00053-linked-worktree-state-unchecked-v1-c1: surviving HIGH findings - partial fail-open fix (basename mismatch) and two rework regressions (exit 2 on missing worktree dir; exit 2 on relative-paths gitdir file)",
+      "op_id": "870dddc33d2c",
+      "prd": "00053-linked-worktree-state-unchecked-v1.md"
     }
   ]
 }
