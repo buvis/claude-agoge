@@ -1,6 +1,6 @@
 {
-  "phase": "build",
-  "next_phase": "build",
+  "phase": "done",
+  "next_phase": "done",
   "schema_version": 1,
   "batch": {
     "id": "202612131002",
@@ -61,7 +61,7 @@
     },
     "parks_consecutive": 0
   },
-  "prd": "00053-linked-worktree-state-unchecked-v1.md",
+  "prd": "00055-gitdir-error-names-wrong-path-v1.md",
   "catchup_mode": "run",
   "doubt_reviewer": "codex",
   "consensus_engine": "legacy",
@@ -70,10 +70,41 @@
   "lane": "fast-track",
   "lane_reason": "card_sized",
   "lane_effective": "fast-track",
-  "tasks_total": 0,
-  "tasks_completed": 0,
-  "phases_completed": [],
+  "tasks_total": 1,
+  "tasks_completed": 1,
+  "phases_completed": [
+    "review"
+  ],
   "cycle": 1,
   "replan_count": 0,
-  "contract_card": "step: PRD 00053 stalled (fast_track_blocked, 3 surviving HIGH findings, parked on fast-track/00053-linked-worktree-state-unchecked-v1-c1) | invariants: build gate re-entry, PRD already selected from backlog by Phase 0 | next: Phase 0 of build gate"
+  "contract_card": "step: build -> done | PRD 00055-gitdir-error-names-wrong-path-v1 closed via fast-track lane, lane_reviewed, review file written and gated | invariants: phase-done transition applied via statectl, session handoff next | next: phase-done gate (Phase 9 finalize: move PRD to done/, append report, decide more-PRDs vs drained)",
+  "prd_budget_since": "2026-12-23T03:12:21Z",
+  "design_mode": "skip",
+  "tasks": [
+    {
+      "name": "00055-gitdir-error-names-wrong-path-v1-c1",
+      "id": "1",
+      "status": "completed",
+      "usage_at_start": 285213,
+      "calls_at_start": 207,
+      "started_at": 1797996877,
+      "attempts": [
+        {
+          "attempt": 1,
+          "model": "sonnet",
+          "outcome": "completed",
+          "review_cycle": null,
+          "cause": null,
+          "implementor": "claude",
+          "preflight_outcome": null,
+          "pipeline": "full"
+        }
+      ],
+      "usage_at_done": 286635,
+      "calls_at_done": 210,
+      "done_at": 1797996895
+    }
+  ],
+  "work_start_sha": "ae5bb9aa14af8cb87990f12886596261f293a24d",
+  "repo_root": "/Users/bob/git/src/github.com/buvis/claude-agoge"
 }

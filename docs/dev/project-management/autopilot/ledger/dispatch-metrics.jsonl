@@ -1113,3 +1113,21 @@
 {"id":"c3186041","ended_at":1797995437,"elapsed_s":566,"outcome":"ok","detail":null}
 {"id":"ea128c83","ended_at":1797995535,"elapsed_s":null,"outcome":"lost","detail":"open at build/leave handoff"}
 {"kind":"handoff","site":"build","edge":"leave","at":1797995535,"phase":"build","prd":"00053-linked-worktree-state-unchecked-v1.md"}
+{"kind":"handoff","site":"build","edge":"resume","at":1797995541,"phase":"build","prd":"00055-gitdir-error-names-wrong-path-v1.md"}
+{"id":"a23fb0a0","kind":"fast-track:tess","task":"00055-gitdir-error-names-wrong-path-v1-c1","queued_at":1797995624,"prompt_bytes":99353}
+{"id":"93eb217c","kind":"fast-track:ivan","task":"00055-gitdir-error-names-wrong-path-v1-c1","queued_at":1797995698,"prompt_bytes":29681}
+{"id":"93eb217c","ended_at":1797995790,"elapsed_s":92,"outcome":"ok","detail":null}
+{"id":"bcea0312","kind":"fast-track:fanout","task":"00055-gitdir-error-names-wrong-path-v1-c1","queued_at":1797996013,"prompt_bytes":6822}
+{"id":"792faacf","kind":"fast-track:blake","task":"00055-gitdir-error-names-wrong-path-v1-c1","queued_at":1797996016,"prompt_bytes":8983}
+{"id":"ca940f81","kind":"fast-track:eve","task":"00055-gitdir-error-names-wrong-path-v1-c1","queued_at":1797996019,"prompt_bytes":6914}
+{"id":"e7818ac8","kind":"fast-track:bob","task":"00055-gitdir-error-names-wrong-path-v1-c1","queued_at":1797996022,"prompt_bytes":16762}
+{"id":"7782b0e3","kind":"fast-track:carl","task":"00055-gitdir-error-names-wrong-path-v1-c1","queued_at":1797996025,"prompt_bytes":7178}
+{"id":"bcea0312","ended_at":1797996042,"elapsed_s":29,"outcome":"error","detail":"INVALID_ARGS: diff is required"}
+{"id":"49c2c2a0","kind":"fast-track:alice","task":"00055-gitdir-error-names-wrong-path-v1-c1","queued_at":1797996045,"prompt_bytes":6822}
+{"id":"792faacf","ended_at":1797996165,"elapsed_s":149,"outcome":"ok","detail":null}
+{"id":"e7818ac8","ended_at":1797996179,"elapsed_s":157,"outcome":"ok","detail":null}
+{"id":"7782b0e3","ended_at":1797996182,"elapsed_s":157,"outcome":"error","detail":"gemini-run: backend model gemini-3.8-flash not available; retried once, same error"}
+{"id":"49c2c2a0","ended_at":1797996267,"elapsed_s":222,"outcome":"ok","detail":null}
+{"id":"ca940f81","ended_at":1797996670,"elapsed_s":651,"outcome":"ok","detail":null}
+{"id":"a23fb0a0","ended_at":1797997038,"elapsed_s":null,"outcome":"lost","detail":"open at build/leave handoff"}
+{"kind":"handoff","site":"build","edge":"leave","at":1797997038,"phase":"done","prd":"00055-gitdir-error-names-wrong-path-v1.md"}
