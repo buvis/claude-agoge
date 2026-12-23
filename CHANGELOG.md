@@ -28,6 +28,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **run-agoge**: target compare also rejects a snapshot whose nested fields, list entries or submodule snapshots are malformed, instead of passing it or crashing
 - **run-agoge**: target compare reports a deleted ignored file even when the run pushes the ignored count over 20000
 - **run-agoge**: target snapshot no longer hangs when a file turns into a fifo while it is read, or when a git call blocks (for example on a config include that is a fifo); a git call that runs past 300 seconds exits 2
+- **run-agoge**: integrity check no longer fails a split-index repo because git wrote a shared index file during a read-only git status
 
 ## [0.3.1] - 2026-11-16
 

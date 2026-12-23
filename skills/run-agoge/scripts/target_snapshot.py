@@ -427,6 +427,8 @@ def _gitdir_files(repo: str) -> dict[str, str]:
             top = rel.split(os.sep)[0]
             if top in GITDIR_UNCHECKED:
                 continue
+            if os.sep not in rel and rel.startswith("sharedindex."):
+                continue
             try:
                 files[rel] = _fingerprint(git_dir, rel)
             except Fail:
