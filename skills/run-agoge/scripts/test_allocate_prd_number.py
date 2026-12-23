@@ -375,7 +375,7 @@ def test_claim_rejects_backlog_symlink_at_claim_time(
     (prds / "backlog").symlink_to(outside, target_is_directory=True)
     with pytest.raises(SystemExit) as raised:
         claim(tmp_path, "escaping-slug")
-    assert "resolves outside" in str(raised.value)
+    assert "is a symlink; refusing" in str(raised.value)
     assert list(outside.rglob("*")) == []
 
 
@@ -431,3 +431,111 @@ def test_claim_refuses_prds_ancestor_swapped_before_open(
     assert swapped  # the swap really happened during the claim
     assert "resolves outside" in str(raised.value)
     assert [p for p in outside.rglob("*") if not p.is_dir()] == []
+
+
+def test_cli_missing_git_exits_2_with_one_line(tmp_path: Path) -> None:
+    """A repo check that cannot even run `git` is still a one-line, exit-2
+    failure, not a traceback from an uncaught OSError."""
+    subprocess.run(
+        ["git", "init", str(tmp_path)],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    nogit = tmp_path / "nogit"
+    nogit.mkdir()
+    result = subprocess.run(
+        [sys.executable, str(SCRIPT), str(tmp_path), "a-slug"],
+        capture_output=True,
+        text=True,
+        env={"PATH": str(nogit)},
+    )
+    assert result.returncode == 2
+    lines = result.stderr.splitlines(keepends=True)
+    assert len(lines) == 1
+    assert lines[0].startswith("allocate_prd_number: ")
+
+
+def test_cli_non_directory_backlog_says_not_a_directory(tmp_path: Path) -> None:
+    """A `backlog` that is a regular file must not be mistaken for a duplicate."""
+    subprocess.run(
+        ["git", "init", str(tmp_path)],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    prds = tmp_path / "docs" / "dev" / "project-management" / "prds"
+    prds.mkdir(parents=True)
+    (prds / "backlog").write_text("not a directory\n", encoding="utf-8")
+    result = subprocess.run(
+        [sys.executable, str(SCRIPT), str(tmp_path), "a-slug"],
+        capture_output=True,
+        text=True,
+    )
+    assert result.returncode == 2
+    lines = result.stderr.splitlines(keepends=True)
+    assert len(lines) == 1
+    assert "is not a directory" in lines[0]
+
+
+@pytest.mark.parametrize(
+    "dangling",
+    [False, True],
+    ids=["inside-repo-symlink", "dangling-symlink"],
+)
+def test_cli_symlinked_backlog_says_symlink(
+    tmp_path: Path, dangling: bool
+) -> None:
+    """A `backlog` symlink is refused with an accurate message, whether it
+    points at a real directory inside the repo or nowhere at all."""
+    subprocess.run(
+        ["git", "init", str(tmp_path)],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    prds = tmp_path / "docs" / "dev" / "project-management" / "prds"
+    prds.mkdir(parents=True)
+    if dangling:
+        target = tmp_path / "does-not-exist"
+    else:
+        target = tmp_path / "real-backlog"
+        target.mkdir()
+    (prds / "backlog").symlink_to(target, target_is_directory=True)
+    result = subprocess.run(
+        [sys.executable, str(SCRIPT), str(tmp_path), "a-slug"],
+        capture_output=True,
+        text=True,
+    )
+    assert result.returncode == 2
+    lines = result.stderr.splitlines(keepends=True)
+    assert len(lines) == 1
+    assert "is a symlink; refusing" in lines[0]
+    assert "resolves outside" not in lines[0]
+
+
+def test_cli_read_only_backlog_error_names_full_path(tmp_path: Path) -> None:
+    """A permission error must name the full backlog path, not the bare
+    filename, so the user knows which directory to fix."""
+    subprocess.run(
+        ["git", "init", str(tmp_path)],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    prds = tmp_path / "docs" / "dev" / "project-management" / "prds"
+    backlog = prds / "backlog"
+    backlog.mkdir(parents=True)
+    backlog.chmod(0o555)
+    try:
+        result = subprocess.run(
+            [sys.executable, str(SCRIPT), str(tmp_path), "a-slug"],
+            capture_output=True,
+            text=True,
+        )
+    finally:
+        backlog.chmod(0o700)
+    assert result.returncode == 2
+    lines = result.stderr.splitlines(keepends=True)
+    assert len(lines) == 1
+    assert str(backlog.resolve()) in lines[0]
