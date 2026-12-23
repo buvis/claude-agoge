@@ -651,6 +651,26 @@ def test_v4_snapshot_refused_after_ignored_cap(
     assert str(stale) in lines[0]
 
 
+def test_split_index_shared_file_is_not_gitdir_violation(tmp_path, template_target):
+    target, env = _copy_target(template_target, tmp_path)
+    _git(target, env, "config", "core.splitIndex", "true")
+    before = _snap(tmp_path, target, env)
+    _git(target, env, "update-index", "--split-index")
+
+    shared = [p for p in (target / ".git").iterdir() if p.name.startswith("sharedindex.")]
+    assert shared, "git did not write a sharedindex.* file: fixture is inert"
+
+    code, report = _compare(tmp_path, target, before, env)
+    assert code == 0, report
+
+    (target / ".git" / "info").mkdir(exist_ok=True)
+    (target / ".git" / "info" / "sharedindex.x").write_text("not a real shared index\n")
+    code, report = _compare(tmp_path, target, before, env)
+    assert code == 1
+    [violation] = [v for v in report["violations"] if v["kind"] == "gitdir"]
+    assert violation["path"] == "info/sharedindex.x"
+
+
 def test_retargeted_directory_symlink_in_git_dir_is_reported(tmp_path, template_target):
     target, env = _copy_target(template_target, tmp_path)
     first = tmp_path / "first-hooks"
