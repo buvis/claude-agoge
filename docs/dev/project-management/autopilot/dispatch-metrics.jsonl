@@ -1085,3 +1085,5 @@
 {"id":"dc786ee2","ended_at":1797989308,"elapsed_s":701,"outcome":"error","detail":"gemini backend unavailable: Model gemini-3.8-flash not available (copilot), retried once, still failing"}
 {"id":"ef6d86cb","ended_at":1797989492,"elapsed_s":888,"outcome":"ok","detail":null}
 {"kind":"handoff","site":"build","edge":"leave","at":1797989825,"phase":"done","prd":"00052-snapshot-hangs-on-fifo-race-v1.md"}
+{"kind":"handoff","site":"done","edge":"resume","at":1797989875,"phase":"done","prd":"00052-snapshot-hangs-on-fifo-race-v1.md"}
+{"kind":"handoff","site":"done","edge":"leave","at":1797989954,"phase":"build","prd":"00052-snapshot-hangs-on-fifo-race-v1.md"}

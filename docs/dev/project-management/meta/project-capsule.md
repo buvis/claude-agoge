@@ -34,8 +34,8 @@ Generated: 2026-11-25; refreshed 2026-12-11 (component boundaries only; Active W
 - [x] 00048-non-utf8-filter-driver-still-runs-v1.md (fast-track, card_sized, 1 card)
 - [x] 00049-malformed-nested-snapshot-passes-compare-v1.md (fast-track, card_sized, 1 card)
 - [x] 00050-ignored-deletion-hidden-by-overflow-v1.md (fast-track, card_sized, 1 card + rework)
-- [ ] 00051-unreadable-untracked-directory-skipped-v1.md
-- [ ] 00052-snapshot-hangs-on-fifo-race-v1.md
+- [x] 00052-snapshot-hangs-on-fifo-race-v1.md (fast-track, card_sized, 1 card)
+- [ ] 00051-unreadable-untracked-directory-skipped-v1.md (parked in hold/)
 - [ ] 00053-linked-worktree-state-unchecked-v1.md
 - [ ] 00055-gitdir-error-names-wrong-path-v1.md
 - [ ] 00056-snapshot-format-break-unlabelled-v1.md
@@ -45,7 +45,7 @@ Generated: 2026-11-25; refreshed 2026-12-11 (component boundaries only; Active W
 - [ ] 00064-git-error-names-wrong-command-v1.md
 - [ ] 00065-allow-path-forms-silently-ignored-v1.md
 
-Observations: 00048 fixed non-UTF-8 filter-driver-name discovery in run-agoge; no deferred decisions or doubts raised. 00049 fixed `target compare` passing a malformed nested-snapshot field instead of rejecting it; no deferred decisions or doubts raised. 00050 (fast-track, 1 cycle + rework, committed): fixed `_ignored_violations` dropping the ignored-overflow cap case entirely to a type-blind `os.path.lexists` check, which hid a removed ignored path reoccupied by a different filesystem object, plus the module docstring's overclaim about nested-removal detection under cap and two missing CHANGELOG entries. All five lanes reported (consensus workflow, Blake, Eve, codex, gemini); 3 HIGH findings confirmed by victor (CHANGELOG, signature/lexists, docstring overclaim), 1 reworked round fixed all three. Delta review (Eve) verified all three resolved; 4 new MEDIUM/LOW findings plus 3 KNOWN items left unreworked (residual same-symptom branch, two unpinned guards, an over-worded docstring clause, a stale SKILL.md claim, a pre-existing false positive, a reviewer scratch-dir leak). Full suite 320 passed, 2 skipped.
+Observations: 00048 fixed non-UTF-8 filter-driver-name discovery in run-agoge; no deferred decisions or doubts raised. 00049 fixed `target compare` passing a malformed nested-snapshot field instead of rejecting it; no deferred decisions or doubts raised. 00050 (fast-track, 1 cycle + rework, committed): fixed `_ignored_violations` dropping the ignored-overflow cap case entirely to a type-blind `os.path.lexists` check, which hid a removed ignored path reoccupied by a different filesystem object, plus the module docstring's overclaim about nested-removal detection under cap and two missing CHANGELOG entries. All five lanes reported (consensus workflow, Blake, Eve, codex, gemini); 3 HIGH findings confirmed by victor (CHANGELOG, signature/lexists, docstring overclaim), 1 reworked round fixed all three. Delta review (Eve) verified all three resolved; 4 new MEDIUM/LOW findings plus 3 KNOWN items left unreworked (residual same-symptom branch, two unpinned guards, an over-worded docstring clause, a stale SKILL.md claim, a pre-existing false positive, a reviewer scratch-dir leak). Full suite 320 passed, 2 skipped. 00052 (fast-track, 1 cycle, committed): fixed snapshot hanging on a FIFO race or a blocked git call; no deferred decisions or doubts raised.
 
 ### Batch 202611282324 (closed)
 - [x] 00043-split-oversized-snapshot-test-modules-v1.md (full lane, stalled cycle 2 of cap 2 on an unresolved HIGH classified as a rework regression from commit 173cb45; `autopilot cap-check` exited 1 with site `cap_regression`; parked in hold/, 3 triage stubs minted: 00045-00047)
