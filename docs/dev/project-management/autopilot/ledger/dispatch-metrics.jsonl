@@ -1136,3 +1136,25 @@
 {"kind":"handoff","site":"build","edge":"leave","at":1797997509,"phase":"done","prd":"00056-snapshot-format-break-unlabelled-v1.md"}
 {"kind":"handoff","site":"done","edge":"resume","at":1797997531,"phase":"done","prd":"00056-snapshot-format-break-unlabelled-v1.md"}
 {"kind":"handoff","site":"done","edge":"leave","at":1797997581,"phase":"build","prd":"00056-snapshot-format-break-unlabelled-v1.md"}
+{"kind":"handoff","site":"build","edge":"resume","at":1797997594,"phase":"build","prd":"00059-splitindex-sharedindex-false-violation-v1.md"}
+{"id":"a90a77da","kind":"fast-track:tess","task":"00059-splitindex-sharedindex-false-violation-v1-c1","queued_at":1797997668,"prompt_bytes":101884}
+{"id":"a90a77da","ended_at":1797997746,"elapsed_s":78,"outcome":"ok","detail":null}
+{"id":"3d1cbeb6","kind":"fast-track:ivan","task":"00059-splitindex-sharedindex-false-violation-v1-c1","queued_at":1797997770,"prompt_bytes":30547}
+{"id":"3d1cbeb6","ended_at":1797997858,"elapsed_s":88,"outcome":"ok","detail":null}
+{"id":"332023cf","kind":"fast-track:fanout","task":"00059-splitindex-sharedindex-false-violation-v1-c1","queued_at":1797998061,"prompt_bytes":3012}
+{"id":"94125ba1","kind":"fast-track:blake","task":"00059-splitindex-sharedindex-false-violation-v1-c1","queued_at":1797998063,"prompt_bytes":8777}
+{"id":"1752a473","kind":"fast-track:eve","task":"00059-splitindex-sharedindex-false-violation-v1-c1","queued_at":1797998067,"prompt_bytes":7324}
+{"id":"af7f12f6","kind":"fast-track:bob","task":"00059-splitindex-sharedindex-false-violation-v1-c1","queued_at":1797998070,"prompt_bytes":16039}
+{"id":"c63260ac","kind":"fast-track:carl","task":"00059-splitindex-sharedindex-false-violation-v1-c1","queued_at":1797998072,"prompt_bytes":7126}
+{"id":"af7f12f6","ended_at":1797998188,"elapsed_s":118,"outcome":"ok","detail":null}
+{"id":"332023cf","ended_at":1797998188,"elapsed_s":127,"outcome":"ok","detail":null}
+{"id":"c63260ac","ended_at":1797998191,"elapsed_s":119,"outcome":"error","detail":"exit 1: gemini-3.8-flash and gemini-3-flash both unavailable via copilot backend"}
+{"id":"94125ba1","ended_at":1797998200,"elapsed_s":137,"outcome":"ok","detail":null}
+{"id":"1752a473","ended_at":1797998337,"elapsed_s":270,"outcome":"ok","detail":null}
+{"id":"5ebdeffc","kind":"fast-track:victor","task":"00059-splitindex-sharedindex-false-violation-v1-c1","queued_at":1797998360,"prompt_bytes":2513}
+{"id":"5ebdeffc","ended_at":1797998386,"elapsed_s":26,"outcome":"ok","detail":null}
+{"id":"513c9deb","kind":"fast-track:ivan","task":"00059-splitindex-sharedindex-false-violation-v1-c1","queued_at":1797998402,"prompt_bytes":5097}
+{"id":"513c9deb","ended_at":1797998437,"elapsed_s":35,"outcome":"ok","detail":null}
+{"id":"59e16741","kind":"fast-track:delta","task":"00059-splitindex-sharedindex-false-violation-v1-c1","queued_at":1797998472,"prompt_bytes":4877}
+{"id":"59e16741","ended_at":1797998594,"elapsed_s":122,"outcome":"ok","detail":null}
+{"kind":"handoff","site":"build","edge":"leave","at":1797998791,"phase":"done","prd":"00059-splitindex-sharedindex-false-violation-v1.md"}
