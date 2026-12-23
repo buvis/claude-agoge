@@ -89,6 +89,18 @@
         "lane_reason": "card_sized",
         "lane_effective": "fast-track",
         "lane_escalated": null
+      },
+      {
+        "filename": "00060-close-snapshot-test-speed-prd-v1.md",
+        "cycles": 1,
+        "autonomous_decisions": 0,
+        "escalated_decisions": 0,
+        "tasks_completed": 2,
+        "tasks_total": 2,
+        "lane": "solo",
+        "lane_reason": "no_production_code",
+        "lane_effective": "solo",
+        "lane_escalated": null
       }
     ],
     "plugin_versions": {
@@ -106,8 +118,8 @@
   "lane": "solo",
   "lane_reason": "no_production_code",
   "lane_effective": "solo",
-  "tasks_total": 2,
-  "tasks_completed": 2,
+  "tasks_total": 0,
+  "tasks_completed": 0,
   "phases_completed": [
     "review"
   ],
@@ -117,52 +129,5 @@
   "design_mode": "skip",
   "work_start_sha": "2f70149ecb612123a8309211b84e434aff8be632",
   "repo_root": "/Users/bob/git/src/github.com/buvis/claude-agoge",
-  "tasks": [
-    {
-      "name": "Append `## Closing evidence` to `docs/dev/project-management/prds/hold/00041-snapshot-tests-still-take-55-seconds-v1.md` with the evidence block from the Test Strategy and the sentence from Requirements. Premise: 00041 and 00045 are both still under `docs/dev/project-management/prds/hold/`; if either is not, skip both tasks and report - Acceptance: `rg -F \"Closed without meeting the 25% goal\" docs/dev/project-management/prds/hold/00041-snapshot-tests-still-take-55-seconds-v1.md` hits.",
-      "id": "1",
-      "status": "completed",
-      "usage_at_start": 100816,
-      "calls_at_start": 13,
-      "started_at": 1797998915,
-      "attempts": [
-        {
-          "attempt": 1,
-          "model": "sonnet",
-          "outcome": "completed",
-          "review_cycle": null,
-          "cause": null,
-          "implementor": "orchestrator",
-          "preflight_outcome": null,
-          "pipeline": "solo"
-        }
-      ],
-      "usage_at_done": 105609,
-      "calls_at_done": 21,
-      "done_at": 1797998948
-    },
-    {
-      "name": "`git mv` 00041 and 00045 from `prds/hold/` to `prds/done/` (depends on: previous task) - Acceptance: `ls docs/dev/project-management/prds/done/00041-snapshot-tests-still-take-55-seconds-v1.md docs/dev/project-management/prds/done/00045-triage-r1-the-prd-must-have-of-at-least-25-lowe-v1.md` lists both files and neither is under `prds/hold/`.",
-      "id": "2",
-      "status": "completed",
-      "usage_at_start": 105855,
-      "calls_at_start": 22,
-      "started_at": 1797998951,
-      "attempts": [
-        {
-          "attempt": 1,
-          "model": "sonnet",
-          "outcome": "completed",
-          "review_cycle": null,
-          "cause": null,
-          "implementor": "orchestrator",
-          "preflight_outcome": null,
-          "pipeline": "solo"
-        }
-      ],
-      "usage_at_done": 107490,
-      "calls_at_done": 27,
-      "done_at": 1797998967
-    }
-  ]
+  "tasks": []
 }
