@@ -1215,3 +1215,29 @@
 {"kind":"handoff","site":"build","edge":"leave","at":1798004928,"phase":"done","prd":"00064-git-error-names-wrong-command-v1.md"}
 {"kind":"handoff","site":"done","edge":"resume","at":1798004964,"phase":"done","prd":"00064-git-error-names-wrong-command-v1.md"}
 {"kind":"handoff","site":"done","edge":"leave","at":1798005020,"phase":"build","prd":"00064-git-error-names-wrong-command-v1.md"}
+{"kind":"handoff","site":"build","edge":"resume","at":1798005028,"phase":"build","prd":"00065-allow-path-forms-silently-ignored-v1.md"}
+{"id":"72952880","kind":"fast-track:tess","task":"00065-allow-path-forms-silently-ignored-v1-c1","queued_at":1798005136,"prompt_bytes":101744}
+{"id":"72952880","ended_at":1798005157,"elapsed_s":21,"outcome":"ok","detail":null}
+{"id":"d5cbcee3","kind":"fast-track:ivan","task":"00065-allow-path-forms-silently-ignored-v1-c1","queued_at":1798005225,"prompt_bytes":29736}
+{"id":"d5cbcee3","ended_at":1798005340,"elapsed_s":115,"outcome":"ok","detail":null}
+{"id":"e1e2f9c6","kind":"fast-track:fanout","task":"00065-allow-path-forms-silently-ignored-v1-c1","queued_at":1798005519,"prompt_bytes":6243}
+{"id":"3b906c7c","kind":"fast-track:blake","task":"00065-allow-path-forms-silently-ignored-v1-c1","queued_at":1798005522,"prompt_bytes":8785}
+{"id":"9b349985","kind":"fast-track:eve","task":"00065-allow-path-forms-silently-ignored-v1-c1","queued_at":1798005525,"prompt_bytes":6844}
+{"id":"b8365b51","kind":"fast-track:bob","task":"00065-allow-path-forms-silently-ignored-v1-c1","queued_at":1798005528,"prompt_bytes":17193}
+{"id":"c80a65ec","kind":"fast-track:carl","task":"00065-allow-path-forms-silently-ignored-v1-c1","queued_at":1798005531,"prompt_bytes":6599}
+{"id":"e1e2f9c6","ended_at":1798005590,"elapsed_s":71,"outcome":"error","detail":"workflow refused: INVALID_ARGS diff required"}
+{"id":"ee1f6915","kind":"fast-track:alice","task":"00065-allow-path-forms-silently-ignored-v1-c1","queued_at":1798005593,"prompt_bytes":6243}
+{"id":"ee1f6915","ended_at":1798006202,"elapsed_s":609,"outcome":"ok","detail":null}
+{"id":"3b906c7c","ended_at":1798006202,"elapsed_s":680,"outcome":"ok","detail":null}
+{"id":"9b349985","ended_at":1798006202,"elapsed_s":677,"outcome":"ok","detail":null}
+{"id":"b8365b51","ended_at":1798006202,"elapsed_s":674,"outcome":"ok","detail":null}
+{"id":"c80a65ec","ended_at":1798006211,"elapsed_s":680,"outcome":"error","detail":"gemini-run: model gemini-3.8-flash not available (retried once)"}
+{"id":"f8d429be","kind":"fast-track:victor","task":"00065-allow-path-forms-silently-ignored-v1-c1","queued_at":1798006349,"prompt_bytes":1978}
+{"id":"ca74b3a1","kind":"fast-track:victor","task":"00065-allow-path-forms-silently-ignored-v1-c1","queued_at":1798006352,"prompt_bytes":2736}
+{"id":"f8d429be","ended_at":1798006373,"elapsed_s":24,"outcome":"ok","detail":null}
+{"id":"ca74b3a1","ended_at":1798006380,"elapsed_s":28,"outcome":"ok","detail":null}
+{"id":"ed7674dc","kind":"fast-track:ivan","task":"00065-allow-path-forms-silently-ignored-v1-c1","queued_at":1798006399,"prompt_bytes":5827}
+{"id":"ed7674dc","ended_at":1798006478,"elapsed_s":79,"outcome":"ok","detail":null}
+{"id":"e6b96650","kind":"fast-track:delta","task":"00065-allow-path-forms-silently-ignored-v1-c1","queued_at":1798006496,"prompt_bytes":4664}
+{"id":"e6b96650","ended_at":1798006581,"elapsed_s":85,"outcome":"ok","detail":null}
+{"kind":"handoff","site":"build","edge":"leave","at":1798006873,"phase":"done","prd":"00065-allow-path-forms-silently-ignored-v1.md"}
