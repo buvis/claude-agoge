@@ -1069,3 +1069,19 @@
 {"id":"c309abd4","kind":"fast-track:delta","task":"00051-unreadable-untracked-directory-skipped-v1-c1","queued_at":1797987333,"prompt_bytes":9197}
 {"id":"c309abd4","ended_at":1797987851,"elapsed_s":518,"outcome":"ok","detail":null}
 {"kind":"handoff","site":"build","edge":"leave","at":1797987967,"phase":"build","prd":"00051-unreadable-untracked-directory-skipped-v1.md"}
+{"kind":"handoff","site":"build","edge":"resume","at":1797987993,"phase":"build","prd":"00052-snapshot-hangs-on-fifo-race-v1.md"}
+{"id":"d6f06e67","kind":"fast-track:tess","task":"00052-snapshot-hangs-on-fifo-race-v1-c1","queued_at":1797988109,"prompt_bytes":124289}
+{"id":"d6f06e67","ended_at":1797988235,"elapsed_s":126,"outcome":"ok","detail":null}
+{"id":"23930895","kind":"fast-track:ivan","task":"00052-snapshot-hangs-on-fifo-race-v1-c1","queued_at":1797988262,"prompt_bytes":59364}
+{"id":"23930895","ended_at":1797988342,"elapsed_s":80,"outcome":"ok","detail":null}
+{"id":"7079f700","kind":"fast-track:fanout","task":"00052-snapshot-hangs-on-fifo-race-v1-c1","queued_at":1797988600,"prompt_bytes":6231}
+{"id":"c255dc18","kind":"fast-track:blake","task":"00052-snapshot-hangs-on-fifo-race-v1-c1","queued_at":1797988602,"prompt_bytes":11011}
+{"id":"ef6d86cb","kind":"fast-track:eve","task":"00052-snapshot-hangs-on-fifo-race-v1-c1","queued_at":1797988604,"prompt_bytes":4881}
+{"id":"e4235f15","kind":"fast-track:bob","task":"00052-snapshot-hangs-on-fifo-race-v1-c1","queued_at":1797988606,"prompt_bytes":26609}
+{"id":"dc786ee2","kind":"fast-track:carl","task":"00052-snapshot-hangs-on-fifo-race-v1-c1","queued_at":1797988607,"prompt_bytes":6587}
+{"id":"7079f700","ended_at":1797989301,"elapsed_s":701,"outcome":"ok","detail":null}
+{"id":"c255dc18","ended_at":1797989303,"elapsed_s":701,"outcome":"ok","detail":null}
+{"id":"e4235f15","ended_at":1797989304,"elapsed_s":698,"outcome":"ok","detail":null}
+{"id":"dc786ee2","ended_at":1797989308,"elapsed_s":701,"outcome":"error","detail":"gemini backend unavailable: Model gemini-3.8-flash not available (copilot), retried once, still failing"}
+{"id":"ef6d86cb","ended_at":1797989492,"elapsed_s":888,"outcome":"ok","detail":null}
+{"kind":"handoff","site":"build","edge":"leave","at":1797989825,"phase":"done","prd":"00052-snapshot-hangs-on-fifo-race-v1.md"}

@@ -1,6 +1,6 @@
 {
-  "phase": "build",
-  "next_phase": "build",
+  "phase": "done",
+  "next_phase": "done",
   "schema_version": 1,
   "batch": {
     "id": "202612131002",
@@ -49,7 +49,7 @@
     },
     "parks_consecutive": 0
   },
-  "prd": "00051-unreadable-untracked-directory-skipped-v1.md",
+  "prd": "00052-snapshot-hangs-on-fifo-race-v1.md",
   "catchup_mode": "run",
   "doubt_reviewer": "codex",
   "consensus_engine": "legacy",
@@ -58,9 +58,41 @@
   "lane": "fast-track",
   "lane_reason": "card_sized",
   "lane_effective": "fast-track",
-  "tasks_total": 0,
-  "tasks_completed": 0,
-  "phases_completed": [],
+  "tasks_total": 1,
+  "tasks_completed": 1,
+  "phases_completed": [
+    "review"
+  ],
   "cycle": 1,
-  "replan_count": 0
+  "replan_count": 0,
+  "prd_budget_since": "2026-12-23T01:06:32Z",
+  "design_mode": "skip",
+  "work_start_sha": "de536a80588a88cd440f4f69b204b5d7f8440a16",
+  "repo_root": "/Users/bob/git/src/github.com/buvis/claude-agoge",
+  "tasks": [
+    {
+      "name": "00052-snapshot-hangs-on-fifo-race-v1-c1",
+      "id": "1",
+      "status": "completed",
+      "usage_at_start": 119218,
+      "calls_at_start": 20,
+      "started_at": 1797988047,
+      "attempts": [
+        {
+          "attempt": 1,
+          "model": "opus",
+          "outcome": "completed",
+          "review_cycle": null,
+          "cause": null,
+          "implementor": "claude",
+          "preflight_outcome": null,
+          "pipeline": "full"
+        }
+      ],
+      "usage_at_done": 135756,
+      "calls_at_done": 195,
+      "done_at": 1797989737
+    }
+  ],
+  "contract_card": "step: fast-track lane closed for PRD 00052 (lane_reviewed, 1 card committed) | invariants: next session is the done gate, finalize per phase-done.md | next: Phase 9 finalize (move PRD wip->done, render batch report/audit, check for more PRDs)"
 }
