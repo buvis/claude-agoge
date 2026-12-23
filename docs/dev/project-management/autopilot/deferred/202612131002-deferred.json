@@ -1,0 +1,12 @@
+{
+  "batch_id": "202612131002",
+  "items": [
+    {
+      "type": "stall",
+      "site": "fast_track_blocked",
+      "detail": "fast-track/00051-unreadable-untracked-directory-skipped-v1-c1: stopped: branch (confirmed HIGH: plain newline in directory name still bypasses the fail-closed check, survived delta review on branch fast-track/00051-unreadable-untracked-directory-skipped-v1-c1)",
+      "op_id": "975dac25d7bf",
+      "prd": "00051-unreadable-untracked-directory-skipped-v1.md"
+    }
+  ]
+}

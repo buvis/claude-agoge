@@ -49,7 +49,7 @@
     },
     "parks_consecutive": 0
   },
-  "prd": "00050-ignored-deletion-hidden-by-overflow-v1.md",
+  "prd": "00051-unreadable-untracked-directory-skipped-v1.md",
   "catchup_mode": "run",
   "doubt_reviewer": "codex",
   "consensus_engine": "legacy",
