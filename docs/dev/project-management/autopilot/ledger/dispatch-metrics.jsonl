@@ -1134,3 +1134,5 @@
 {"kind":"handoff","site":"done","edge":"leave","at":1797997136,"phase":"build","prd":"00055-gitdir-error-names-wrong-path-v1.md"}
 {"kind":"handoff","site":"build","edge":"resume","at":1797997142,"phase":"build","prd":"00056-snapshot-format-break-unlabelled-v1.md"}
 {"kind":"handoff","site":"build","edge":"leave","at":1797997509,"phase":"done","prd":"00056-snapshot-format-break-unlabelled-v1.md"}
+{"kind":"handoff","site":"done","edge":"resume","at":1797997531,"phase":"done","prd":"00056-snapshot-format-break-unlabelled-v1.md"}
+{"kind":"handoff","site":"done","edge":"leave","at":1797997581,"phase":"build","prd":"00056-snapshot-format-break-unlabelled-v1.md"}
