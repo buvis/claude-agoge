@@ -512,6 +512,30 @@ def test_allowed_path_is_not_tracked_removed_or_touched(tmp_path, template_targe
     assert report["touched"] == ["new.txt", "new.txt.extra"]
 
 
+def test_allow_accepts_leading_dot_slash(tmp_path, template_target):
+    target, env = _copy_target(template_target, tmp_path)
+    (target / "notes.txt").write_bytes(NOTES_V1)
+    (target / "scratch.txt").write_text("scratch\n")
+    before = _snap(tmp_path, target, env)
+    (target / "notes.txt").write_bytes(NOTES_V2)
+    (target / "scratch.txt").unlink()
+
+    code, report = _compare(
+        tmp_path, target, before, env, allow=("./notes.txt", "./scratch.txt")
+    )
+    assert code == 0
+    assert report == {"status": "unchanged", "violations": [], "touched": []}
+
+
+@pytest.mark.parametrize("entry", ["/abs/f", "../f", "a/../f", "."])
+def test_allow_rejects_absolute_and_parent_paths(tmp_path, template_target, entry):
+    target, env = _copy_target(template_target, tmp_path)
+    before = _snap(tmp_path, target, env)
+    result = _run(tmp_path, env, "compare", str(target), str(before), "--allow", entry)
+    _assert_exit2(result)
+    assert entry in result.stderr
+
+
 def test_allow_directory_exempts_its_removed_contents(tmp_path, template_target):
     target, env = _copy_target(template_target, tmp_path)
     (target / ".gitignore").write_text("igndir/\n")
