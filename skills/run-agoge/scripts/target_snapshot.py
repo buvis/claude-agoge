@@ -416,6 +416,7 @@ def _gitdir_files(repo: str) -> dict[str, str]:
         _git(repo, "rev-parse", "--path-format=absolute", "--git-common-dir")
     )
     files: dict[str, str] = {}
+    gitdir_from_repo = os.path.relpath(os.path.realpath(git_dir), repo)
     for root, dirs, names in os.walk(git_dir):
         # os.walk (followlinks=False) lists a symlinked directory in `dirs`
         # without descending into it, so it is never fingerprinted unless
@@ -426,14 +427,13 @@ def _gitdir_files(repo: str) -> dict[str, str]:
             top = rel.split(os.sep)[0]
             if top in GITDIR_UNCHECKED:
                 continue
-            shown = os.path.join(
-                os.path.relpath(os.path.realpath(git_dir), repo), rel
-            )
             try:
                 files[rel] = _fingerprint(git_dir, rel)
             except Fail:
+                shown = os.path.join(gitdir_from_repo, rel)
                 raise Fail(f"cannot read {shown}: permission denied") from None
             except OSError as exc:
+                shown = os.path.join(gitdir_from_repo, rel)
                 raise Fail(f"cannot read {shown}: {exc.strerror}") from exc
     return files
 

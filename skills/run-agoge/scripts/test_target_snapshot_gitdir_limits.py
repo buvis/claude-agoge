@@ -336,9 +336,7 @@ def test_unreadable_git_dir_file_names_the_file(tmp_path, template_target):
     assert "unexpected" not in lines[0]
 
 
-def test_unreadable_git_dir_file_error_names_path_from_repo(
-    tmp_path, template_target
-):
+def test_unreadable_git_dir_file_error_names_path_from_repo(tmp_path, template_target):
     if os.geteuid() == 0:
         pytest.skip("root reads mode-000 files")
     target, env = _copy_target(template_target, tmp_path)
@@ -350,8 +348,9 @@ def test_unreadable_git_dir_file_error_names_path_from_repo(
     os.chmod(locked, 0)
     try:
         snapshot_out = tmp_path / "snaps" / "after.json"
-        snapshot_out.parent.mkdir(exist_ok=True, parents=True)
-        snapshot_result = _run(tmp_path, env, "snapshot", str(target), str(snapshot_out))
+        snapshot_result = _run(
+            tmp_path, env, "snapshot", str(target), str(snapshot_out)
+        )
         compare_result = _run(tmp_path, env, "compare", str(target), str(before))
     finally:
         os.chmod(locked, 0o600)
