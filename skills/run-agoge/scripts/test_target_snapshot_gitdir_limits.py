@@ -657,7 +657,9 @@ def test_split_index_shared_file_is_not_gitdir_violation(tmp_path, template_targ
     before = _snap(tmp_path, target, env)
     _git(target, env, "update-index", "--split-index")
 
-    shared = [p for p in (target / ".git").iterdir() if p.name.startswith("sharedindex.")]
+    shared = [
+        p for p in (target / ".git").iterdir() if p.name.startswith("sharedindex.")
+    ]
     assert shared, "git did not write a sharedindex.* file: fixture is inert"
 
     code, report = _compare(tmp_path, target, before, env)
