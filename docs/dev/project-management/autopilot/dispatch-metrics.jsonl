@@ -1158,3 +1158,5 @@
 {"id":"59e16741","kind":"fast-track:delta","task":"00059-splitindex-sharedindex-false-violation-v1-c1","queued_at":1797998472,"prompt_bytes":4877}
 {"id":"59e16741","ended_at":1797998594,"elapsed_s":122,"outcome":"ok","detail":null}
 {"kind":"handoff","site":"build","edge":"leave","at":1797998791,"phase":"done","prd":"00059-splitindex-sharedindex-false-violation-v1.md"}
+{"kind":"handoff","site":"done","edge":"resume","at":1797998814,"phase":"done","prd":"00059-splitindex-sharedindex-false-violation-v1.md"}
+{"kind":"handoff","site":"done","edge":"leave","at":1797998868,"phase":"build","prd":"00059-splitindex-sharedindex-false-violation-v1.md"}
