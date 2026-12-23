@@ -1213,3 +1213,5 @@
 {"id":"5e24352f","kind":"fast-track:delta","task":"00064-git-error-names-wrong-command-v1-c1","queued_at":1798004483,"prompt_bytes":4932}
 {"id":"5e24352f","ended_at":1798004704,"elapsed_s":221,"outcome":"ok","detail":null}
 {"kind":"handoff","site":"build","edge":"leave","at":1798004928,"phase":"done","prd":"00064-git-error-names-wrong-command-v1.md"}
+{"kind":"handoff","site":"done","edge":"resume","at":1798004964,"phase":"done","prd":"00064-git-error-names-wrong-command-v1.md"}
+{"kind":"handoff","site":"done","edge":"leave","at":1798005020,"phase":"build","prd":"00064-git-error-names-wrong-command-v1.md"}
