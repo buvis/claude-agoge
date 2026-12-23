@@ -58,3 +58,15 @@ The suite is its own regression check: the pass and skip counts must match. For 
 ## Success Criteria
 
 - `dev/bin/release-checks` passes with the baseline's pass and skip counts, in at least 25% less wall time than the baseline run on the same machine, or the PRD is closed with the profile that shows why not.
+
+## Closing evidence
+
+Closed without meeting the 25% goal: the remaining cost is git process starts, and cutting them needs shared fixtures that lose test isolation.
+
+```
+A pytest plugin plus a `git` shim on PATH counted python 292 -> 26 and git execs 4677 -> 4677
+(a6d6767 -> 9316475), and 4687 at HEAD. Median unit costs, each measured twice: 30.5 / 30.1 ms per
+Python start and 8.7 / 8.2 ms per git exec. Saving is at most 266 x 30 ms, about 8 s, or 11-13% of
+the suite. Git execs cost at least 38 s. Wall times (HEAD 74.8 / 65.7 / 75.3 s, a6d6767
+66.2 / 76.8 / 67.1 s) are too noisy to show a difference either way.
+```
