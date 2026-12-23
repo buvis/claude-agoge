@@ -1132,3 +1132,5 @@
 {"id":"a23fb0a0","ended_at":1797997038,"elapsed_s":null,"outcome":"lost","detail":"open at build/leave handoff"}
 {"kind":"handoff","site":"build","edge":"leave","at":1797997038,"phase":"done","prd":"00055-gitdir-error-names-wrong-path-v1.md"}
 {"kind":"handoff","site":"done","edge":"leave","at":1797997136,"phase":"build","prd":"00055-gitdir-error-names-wrong-path-v1.md"}
+{"kind":"handoff","site":"build","edge":"resume","at":1797997142,"phase":"build","prd":"00056-snapshot-format-break-unlabelled-v1.md"}
+{"kind":"handoff","site":"build","edge":"leave","at":1797997509,"phase":"done","prd":"00056-snapshot-format-break-unlabelled-v1.md"}
