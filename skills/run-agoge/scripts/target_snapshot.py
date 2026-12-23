@@ -203,7 +203,10 @@ def _config_env(overrides: tuple[tuple[str, str], ...]) -> dict[str, str]:
 
 
 def _git_subcommand(args: tuple[str, ...]) -> str:
-    """The git subcommand in `args`, skipping leading `-c key=value` pairs."""
+    """The git subcommand in `args`: the first argument that is neither an
+    option nor a `-c` value; `args[0]` when none remains, `"?"` when `args`
+    is empty.
+    """
     if not args:
         return "?"
     i = 0
