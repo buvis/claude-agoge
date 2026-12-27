@@ -21,7 +21,14 @@
    - [ ] After 00060 closes, verify that 00041 and 00045 are in done.
    - [ ] Verify that the batch drains and agoge writes a new report before step 4.
 4. Repeat steps 1-3 on the new report and batch until a walk accepts no finding and prds/backlog/ stays empty
-5. Release
+5. Make each QA lane stop the processes that it starts
+   Why: on 2026-12-27 a heidi fuzz test of claude-aegis ran generated endless shell loops. The QA run was stopped (rc 143), and about 90 shells kept running for 8 hours.
+   They held the load at about 60. Time tests then failed in claude-aegis, and another session reported a failed gate in agent-skills.
+   Do: add a rule to the lane prompt in `skills/run-agoge/SKILL.md`. Generated commands run with a time limit, in a process group of their own, and the lane kills the group at the limit.
+   Do: before the report, the run looks for processes with a working folder below its scratch root and stops them.
+   Check: a lane that starts an endless loop leaves no process behind, also when the run itself is stopped.
+   Order: before the release, because the loops use the released plugin.
+6. Release
    1. git push, then wait for CI to pass on macOS and Ubuntu. Run 48729334818 (b4f135b, 2026-12-11) was green. Wait for CI on the changes from step 3.
    2. dev/bin/release minor  (snapshot format version 5 breaks old snapshots; PRD 00056 rewords the CHANGELOG entry for this, so check the [Unreleased] text before you tag)
       - The script needs buvis/claude-plugins beside this repo, and it pushes the marketplace. If the push fails in the sandbox, run it outside the sandbox.
