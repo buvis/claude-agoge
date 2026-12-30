@@ -25,18 +25,54 @@ Scope: Finish Agoge QA findings and the QA process cleanup, then release the nex
    Keep lane selection in Autopilot and run completion review in a fresh session with the full required roster.
    For Anthropic reviews, use Kiro or Copilot with the required model tier and effort. Verify the backend and model.
    If a required controller or reviewer is unavailable, pause the affected PRD and continue independent work.
-5. Make each QA lane stop the processes that it starts
+   Walked 2026-12-30. See the report minutes for 14 accepted, 1 deferred and 2 rejected findings.
+   The runner owns execution in steps 5-18. Check each PRD in prds/done with its review and test evidence.
+   Keep 00051, 00053, 00054, 00057, 00058, 00061 and 00063 held. Their blockers remain.
+   Preflight at 18:14 CET: Autopilot 0.10.0, 8 controller tests and 52 task tests passed.
+   drive-autopilot prepare returned build and zero pending custody for 00066-00079. No PRD started.
+   Kiro listed claude-opus-5.5 (configured xhigh). Copilot was held. Recheck before dispatch.
+   Require review receipts for the actual backend, model and effort. A model listing proves no review.
+   If a lane cannot hand off to fresh review, pause that PRD. See autopilot/reports/00048-host-lane-pause.md.
+5. Run PRD 00066 on Codex. Stop lazy fetches during target checks
+   run: prd 00066
+6. Run PRD 00067 on Codex. Fail on unreadable Git directories
+   run: prd 00067
+7. Run PRD 00068 on Codex. Check files in nested checkouts
+   run: prd 00068
+8. Run PRD 00069 on Codex. Check tracked files hidden by index flags
+   run: prd 00069
+9. Run PRD 00070 on Codex. Detect edits to saved snapshots
+   run: prd 00070
+10. Run PRD 00071 on Codex. Avoid false ignored directory removals
+   run: prd 00071
+11. Run PRD 00072 on Codex. Stop on unreadable PRD archives
+   run: prd 00072
+12. Run PRD 00073 on Codex. Document the ignored removal limit
+   run: prd 00073
+13. Run PRD 00074 on Codex. Fix direct install and update instructions
+   run: prd 00074
+14. Run PRD 00075 on Codex. Detect executable changes to hooks and tracked files
+   run: prd 00075
+15. Run PRD 00076 on Codex. Reject invalid --allow components
+   run: prd 00076
+16. Run PRD 00077 on Codex. Explain invalid --allow paths
+   run: prd 00077
+17. Run PRD 00078 on Codex. Refuse symlinked PRD archives
+   run: prd 00078
+18. Run PRD 00079 on Codex. Preserve Unicode separators in ref names
+   run: prd 00079
+19. Make each QA lane stop the processes that it starts
    Why: on 2026-12-27 a heidi fuzz test of claude-aegis ran generated endless shell loops. The QA run was stopped (rc 143), and about 90 shells kept running for 8 hours.
    They held the load at about 60. Time tests then failed in claude-aegis, and another session reported a failed gate in agent-skills.
    Do: add a rule to the lane prompt in `skills/run-agoge/SKILL.md`. Generated commands run with a time limit, in a process group of their own, and the lane kills the group at the limit.
    Do: before the report, the run looks for processes with a working folder below its scratch root and stops them.
    Check: a lane that starts an endless loop leaves no process behind, also when the run itself is stopped.
    Order: before the release, because the loops use the released plugin.
-6. Run live Agoge QA and repeat triage until the backlog stays empty (waiting for Claude Code)
+20. Run live Agoge QA and repeat triage until the backlog stays empty (waiting for Claude Code)
    Wait check: ask: Start an authorized Claude Code session. Confirm that Agoge is loaded and specialist dispatch is available.
    Run `/run-agoge` in a live Claude Code session with Agoge and its specialist dispatch available.
-   Verify the process cleanup from step 5. Walk each new report and complete accepted PRDs until a walk accepts no finding and the backlog stays empty.
-7. Release
+   Verify the process cleanup from step 19. Walk each new report and complete accepted PRDs until a walk accepts no finding and the backlog stays empty.
+21. Release
    1. git push, then wait for CI to pass on macOS and Ubuntu on the release candidate.
    2. dev/bin/release minor  (snapshot format version 5 breaks old snapshots; PRD 00056 rewords the CHANGELOG entry for this, so check the [Unreleased] text before you tag)
       - The script needs buvis/claude-plugins beside this repo, and it pushes the marketplace. If the push fails in the sandbox, run it outside the sandbox.
