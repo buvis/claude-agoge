@@ -53,8 +53,8 @@ Run the regression cases below in `skills/run-agoge/scripts/test_target_snapshot
 
 ### Phase 0: Fix
 - [ ] Add `test_reject_unreadable_git_directory` in `skills/run-agoge/scripts/test_target_snapshot_gitdir_limits.py`. Simulate a permission error listing .git/hooks during snapshot and during compare with a readable baseline. Require exit 2, empty stdout and one stderr line naming .git/hooks and the reason. Use an inert file. Check a readable control and an excluded subtree. No hook should execute. - Acceptance: `uv run --with pytest python -m pytest -q skills/run-agoge/scripts/test_target_snapshot_gitdir_limits.py -k reject_unreadable_git_directory` fails on the reported defect before the change. If the premise no longer holds, skip the edit and report the evidence.
-- [ ] Surface incomplete coverage of checked Git directories. Apply the solution above in `skills/run-agoge/scripts/target_snapshot.py`. (depends on: the regression test) - Acceptance: `uv run --with pytest python -m pytest -q skills/run-agoge/scripts/test_target_snapshot_gitdir_limits.py -k reject_unreadable_git_directory` passes.
-- [ ] Add the specified [Unreleased] entry (depends on: the fix) - Acceptance: `rg -F -- 'snapshot and compare stop when a checked Git directory cannot be listed' CHANGELOG.md` finds the entry.
+- [ ] In `skills/run-agoge/scripts/target_snapshot.py`, handle listing failures in the existing walk. Raise `Fail` for the common Git directory or any checked subtree. Report the failing path relative to the repo and the OS reason. Preserve GITDIR_UNCHECKED exclusions. Leave traversal cost and worktree coverage unchanged. (depends on: the regression test) - Acceptance: `uv run --with pytest python -m pytest -q skills/run-agoge/scripts/test_target_snapshot_gitdir_limits.py -k reject_unreadable_git_directory` passes.
+- [ ] Add `- **run-agoge**: snapshot and compare stop when a checked Git directory cannot be listed` under [Unreleased] / Fixed in CHANGELOG.md. (depends on: the fix) - Acceptance: `rg -F -- 'snapshot and compare stop when a checked Git directory cannot be listed' CHANGELOG.md` finds the entry.
 
 ## Success Criteria
 

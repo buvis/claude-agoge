@@ -53,8 +53,8 @@ Run the regression cases below in `skills/run-agoge/scripts/test_allocate_prd_nu
 
 ### Phase 0: Fix
 - [ ] Add `test_reject_symlinked_prd_archive` in `skills/run-agoge/scripts/test_allocate_prd_number.py`. Link done/ to an archive containing 00001 and 00007. Require exit 2, no stdout, a single diagnostic naming the link and no created PRD. Repeat with a dangling link and a linked hold/. A normal directory must allow 00008. Preserve test_cli_follows_symlink_inside_repo. - Acceptance: `uv run --with pytest python -m pytest -q skills/run-agoge/scripts/test_allocate_prd_number.py -k reject_symlinked_prd_archive` fails on the reported defect before the change. If the premise no longer holds, skip the edit and report the evidence.
-- [ ] Reject linked lifecycle directories while preserving supported parent links. Apply the solution above in `skills/run-agoge/scripts/allocate_prd_number.py`. (depends on: the regression test) - Acceptance: `uv run --with pytest python -m pytest -q skills/run-agoge/scripts/test_allocate_prd_number.py -k reject_symlinked_prd_archive` passes.
-- [ ] Add the specified [Unreleased] entry (depends on: the fix) - Acceptance: `rg -F -- 'PRD allocation refuses symlinked lifecycle directories that can hide reserved numbers' CHANGELOG.md` finds the entry.
+- [ ] In `skills/run-agoge/scripts/allocate_prd_number.py`, reject a symlink at a lifecycle directory directly under prds/ before any claim, including a dangling link. Report the full path and `is a symlink` and exit 2. Keep the current backlog refusal and the supported in-repo link at the prds root. Never follow the archive link. (depends on: the regression test) - Acceptance: `uv run --with pytest python -m pytest -q skills/run-agoge/scripts/test_allocate_prd_number.py -k reject_symlinked_prd_archive` passes.
+- [ ] Add `- **run-agoge**: PRD allocation refuses symlinked lifecycle directories that can hide reserved numbers` under [Unreleased] / Fixed in CHANGELOG.md. (depends on: the fix) - Acceptance: `rg -F -- 'PRD allocation refuses symlinked lifecycle directories that can hide reserved numbers' CHANGELOG.md` finds the entry.
 
 ## Success Criteria
 

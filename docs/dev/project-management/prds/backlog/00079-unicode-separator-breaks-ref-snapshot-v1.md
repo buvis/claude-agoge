@@ -53,8 +53,8 @@ Run the regression cases below in `skills/run-agoge/scripts/test_target_snapshot
 
 ### Phase 0: Fix
 - [ ] Add `test_preserve_unicode_ref_separator` in `skills/run-agoge/scripts/test_target_snapshot_fingerprint.py`. Create a local branch with U+2028 between x and y. Require snapshot success, one exact branch key with that character and the correct object ID, then exit 0 on unchanged compare. Delete the branch and require exit 1 with a ref violation preserving its full name. Cover an empty ref listing and retain the non-UTF-8 tests. - Acceptance: `uv run --with pytest python -m pytest -q skills/run-agoge/scripts/test_target_snapshot_fingerprint.py -k preserve_unicode_ref_separator` fails on the reported defect before the change. If the premise no longer holds, skip the edit and report the evidence.
-- [ ] Parse Git record delimiters without splitting valid names. Apply the solution above in `skills/run-agoge/scripts/target_snapshot.py`. (depends on: the regression test) - Acceptance: `uv run --with pytest python -m pytest -q skills/run-agoge/scripts/test_target_snapshot_fingerprint.py -k preserve_unicode_ref_separator` passes.
-- [ ] Add the specified [Unreleased] entry (depends on: the fix) - Acceptance: `rg -F -- 'snapshot preserves Unicode line separators inside Git ref names' CHANGELOG.md` finds the entry.
+- [ ] In `skills/run-agoge/scripts/target_snapshot.py`, parse `_snapshot_refs` records only at LF boundaries using `.split("\n")` and skip empty records. Keep the NUL field separator and filesystem decoding. Leave byte-oriented worktree parsing and diagnostic formatting alone. (depends on: the regression test) - Acceptance: `uv run --with pytest python -m pytest -q skills/run-agoge/scripts/test_target_snapshot_fingerprint.py -k preserve_unicode_ref_separator` passes.
+- [ ] Add `- **run-agoge**: snapshot preserves Unicode line separators inside Git ref names` under [Unreleased] / Fixed in CHANGELOG.md. (depends on: the fix) - Acceptance: `rg -F -- 'snapshot preserves Unicode line separators inside Git ref names' CHANGELOG.md` finds the entry.
 
 ## Success Criteria
 

@@ -30,6 +30,8 @@ Scope: Finish Agoge QA findings and the QA process cleanup, then release the nex
    Keep 00051, 00053, 00054, 00057, 00058, 00061 and 00063 held. Their blockers remain.
    Preflight at 18:14 CET: Autopilot 0.10.0, 8 controller tests and 52 task tests passed.
    drive-autopilot prepare returned build and zero pending custody for 00066-00079. No PRD started.
+   The installed classifier preview returned solo for 00073 and 00074. All 12 fast-track cards rendered.
+   The runner must verify Codex at each start. The PRD launcher defaults to Claude outside a limit.
    Kiro listed claude-opus-5.5 (configured xhigh). Copilot was held. Recheck before dispatch.
    Require review receipts for the actual backend, model and effort. A model listing proves no review.
    If a lane cannot hand off to fresh review, pause that PRD. See autopilot/reports/00048-host-lane-pause.md.

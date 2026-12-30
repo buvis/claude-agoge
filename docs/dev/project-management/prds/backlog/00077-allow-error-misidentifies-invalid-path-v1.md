@@ -53,8 +53,8 @@ Run the regression cases below in `skills/run-agoge/scripts/test_target_snapshot
 
 ### Phase 0: Fix
 - [ ] Add `test_explain_invalid_allow_path` in `skills/run-agoge/scripts/test_target_snapshot_compare.py`. Check /abs, an empty argument, .//abs and ../f. Require empty stdout, exit 2 and the exact single line `target_snapshot: --allow {entry!r} must be a repo-relative path without '..'` with each original value substituted. Verify the empty value appears as two quotes. Keep valid relative entries working. - Acceptance: `uv run --with pytest python -m pytest -q skills/run-agoge/scripts/test_target_snapshot_compare.py -k explain_invalid_allow_path` fails on the reported defect before the change. If the premise no longer holds, skip the edit and report the evidence.
-- [ ] Report the repo-relative rule for already rejected input. Apply the solution above in `skills/run-agoge/scripts/target_snapshot.py`. (depends on: the regression test) - Acceptance: `uv run --with pytest python -m pytest -q skills/run-agoge/scripts/test_target_snapshot_compare.py -k explain_invalid_allow_path` passes.
-- [ ] Add the specified [Unreleased] entry (depends on: the fix) - Acceptance: `rg -F -- 'compare identifies invalid repo-relative --allow paths and quotes empty input' CHANGELOG.md` finds the entry.
+- [ ] In `skills/run-agoge/scripts/target_snapshot.py`, use the following diagnostic for empty, absolute and parent paths. Raise `Fail(f"--allow {entry!r} must be a repo-relative path without '..'")` for these inputs. Keep exit 2. Leave the accepted path set unchanged. (depends on: the regression test) - Acceptance: `uv run --with pytest python -m pytest -q skills/run-agoge/scripts/test_target_snapshot_compare.py -k explain_invalid_allow_path` passes.
+- [ ] Add `- **run-agoge**: compare identifies invalid repo-relative --allow paths and quotes empty input` under [Unreleased] / Fixed in CHANGELOG.md. (depends on: the fix) - Acceptance: `rg -F -- 'compare identifies invalid repo-relative --allow paths and quotes empty input' CHANGELOG.md` finds the entry.
 
 ## Success Criteria
 

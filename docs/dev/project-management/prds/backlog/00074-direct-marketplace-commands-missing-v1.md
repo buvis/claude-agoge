@@ -51,7 +51,7 @@ Run the regression cases below in `skills/run-agoge/scripts/test_agoge_registry.
 
 ### Phase 0: Document
 - [ ] Add `test_match_direct_marketplace_commands` in `skills/run-agoge/scripts/test_agoge_registry.py`. Read the marketplace name and plugin name from `.claude-plugin/marketplace.json`. Require the direct section alone to contain the add, matching install and matching update commands in that order. Check that the normal route retains agoge@buvis-plugins. Do not install a plugin or change local settings. - Acceptance: `uv run --with pytest python -m pytest -q skills/run-agoge/scripts/test_agoge_registry.py -k match_direct_marketplace_commands` fails on the reported defect before the change. If the premise no longer holds, skip the edit and report the evidence.
-- [ ] Give each marketplace its own install and update instructions. Apply the solution above in `README.md`. (depends on: the regression test) - Acceptance: `uv run --with pytest python -m pytest -q skills/run-agoge/scripts/test_agoge_registry.py -k match_direct_marketplace_commands` passes.
+- [ ] In `README.md`, after `/plugin marketplace add buvis/claude-agoge` show `/plugin install agoge@claude-agoge` in that block. Then show `/plugin update agoge@claude-agoge` as the later update command. Keep the buvis-plugins route unchanged. (depends on: the regression test) - Acceptance: `uv run --with pytest python -m pytest -q skills/run-agoge/scripts/test_agoge_registry.py -k match_direct_marketplace_commands` passes.
 
 ## Success Criteria
 
