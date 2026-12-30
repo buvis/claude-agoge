@@ -1,3 +1,5 @@
+Scope: Finish Agoge QA findings and the QA process cleanup, then release the next minor version.
+
 1. Walk the agoge findings. DONE 2026-12-11.
    1. agoge-2026-11-25.md: 15 accepted, 3 rejected. PRDs 00048-00058.
    2. agoge-2026-11-29.md: 12 accepted, 1 rejected. PRDs 00059-00065, plus a depth test added to 00057. Findings 1, 5 and 6 got the 1.1 decisions.
@@ -8,19 +10,21 @@
       - Closed 00043 and stubs 00046 and 00047. The split is complete: 302 tests collect, and the largest module has 721 lines.
       - 00044 test question: accept the assumption that was recorded.
    2. Make sure that git status shows a clean tree before step 3.
->>> 3. Drain the backlog with autoclaude
-   There are 13 active PRDs in the 00048-00065 range. PRD 00048 is in wip. The other 12 are in backlog.
-   PRDs 00054, 00057, 00058, 00061, and 00063 are on hold as recorded in `meta/snapshot-threat-model.md`. PRD 00062 can proceed while 00058 is on hold.
+3. Drain batch 202612131002 and capture the Agoge report DONE 2026-12-23.
+   The batch completed 11 PRDs on 2026-12-23. The backlog and work in progress are empty.
+   PRDs 00051 and 00053 stalled and are in hold. The five holds from `meta/snapshot-threat-model.md` still apply.
    - [x] Clear the lane pause for PRD 00048 with attended Resume (`9027829`).
    - [x] Restart Autocodex on the full lane. The build reached Phase 0 and paused at the host task-tool check (`8c75b49`).
    - [x] Scope PRD 00048 to inert regression tests (`ae37ded`).
    - [x] 2026-12-22: move the aegis pin to 0.5.0 and clear the Autocodex task-tool pause.
-     The Autocodex host patch (warrant `11ef5167d816a3ea3f741d5ee90d9e3d`) is not needed for autoclaude.
-   - [ ] Run `autoclaude`.
-   - [ ] Complete 00048 before 00051. Keep completion review in a fresh session.
-   - [ ] After 00060 closes, verify that 00041 and 00045 are in done.
-   - [ ] Verify that the batch drains and agoge writes a new report before step 4.
-4. Repeat steps 1-3 on the new report and batch until a walk accepts no finding and prds/backlog/ stays empty
+   - [x] Verify that the batch drained and wrote `audit-results/agoge-2026-12-23.md` (`4cde830`, `7aa424a`).
+   - [x] Verify that 00048 is in done and that 00060 moved 00041 and 00045 to done.
+>>> 4. Walk the December 23 Agoge report and complete the accepted work
+   Use Codex in a fresh session to walk `audit-results/agoge-2026-12-23.md` from disk. Record decisions and file PRDs for accepted findings.
+   Run approved PRDs through Autopilot on a verified Codex host. Check the controller and task tools before starting.
+   Keep lane selection in Autopilot and run completion review in a fresh session with the full required roster.
+   For Anthropic reviews, use Kiro or Copilot with the required model tier and effort. Verify the backend and model.
+   If a required controller or reviewer is unavailable, pause the affected PRD and continue independent work.
 5. Make each QA lane stop the processes that it starts
    Why: on 2026-12-27 a heidi fuzz test of claude-aegis ran generated endless shell loops. The QA run was stopped (rc 143), and about 90 shells kept running for 8 hours.
    They held the load at about 60. Time tests then failed in claude-aegis, and another session reported a failed gate in agent-skills.
@@ -28,8 +32,12 @@
    Do: before the report, the run looks for processes with a working folder below its scratch root and stops them.
    Check: a lane that starts an endless loop leaves no process behind, also when the run itself is stopped.
    Order: before the release, because the loops use the released plugin.
-6. Release
-   1. git push, then wait for CI to pass on macOS and Ubuntu. Run 48729334818 (b4f135b, 2026-12-11) was green. Wait for CI on the changes from step 3.
+6. Run live Agoge QA and repeat triage until the backlog stays empty (waiting for Claude Code)
+   Wait check: ask: Start an authorized Claude Code session. Confirm that Agoge is loaded and specialist dispatch is available.
+   Run `/run-agoge` in a live Claude Code session with Agoge and its specialist dispatch available.
+   Verify the process cleanup from step 5. Walk each new report and complete accepted PRDs until a walk accepts no finding and the backlog stays empty.
+7. Release
+   1. git push, then wait for CI to pass on macOS and Ubuntu on the release candidate.
    2. dev/bin/release minor  (snapshot format version 5 breaks old snapshots; PRD 00056 rewords the CHANGELOG entry for this, so check the [Unreleased] text before you tag)
       - The script needs buvis/claude-plugins beside this repo, and it pushes the marketplace. If the push fails in the sandbox, run it outside the sandbox.
 
